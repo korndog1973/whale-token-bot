@@ -1,0 +1,136 @@
+{
+  "initial": 10000.0,
+  "cash": 10000.0,
+  "trades": [
+    {
+      "asset": "equity:NASDAQ:AAPL:USD",
+      "side": "LONG",
+      "score": 85,
+      "signal_bar": 1795996800,
+      "signal_time": "2026-12-01T08:43:50.358681+00:00",
+      "zone": [
+        352.1035717555455,
+        355.8964282444545
+      ],
+      "stop": 338.82857404436385,
+      "original_stop": 338.82857404436385,
+      "targets": [
+        369.17142595563615,
+        384.3428519112723,
+        399.5142778669085
+      ],
+      "status": "pending",
+      "last_bar": "2026-12-01T08:43:50.358681+00:00",
+      "hits": [],
+      "net": 0.0,
+      "provider": "yahoo"
+    },
+    {
+      "asset": "etf:NYSEARCA:SPY:USD",
+      "side": "SHORT",
+      "score": 85,
+      "signal_bar": 1795996800,
+      "signal_time": "2026-12-01T08:43:50.358681+00:00",
+      "zone": [
+        728.8690904889788,
+        736.9708753313337
+      ],
+      "stop": 765.3271222795759,
+      "original_stop": 765.3271222795759,
+      "targets": [
+        700.5128435407366,
+        668.1057041713169,
+        635.6985648018973
+      ],
+      "status": "pending",
+      "last_bar": "2026-12-01T08:43:50.358681+00:00",
+      "hits": [],
+      "net": 0.0,
+      "provider": "yahoo"
+    },
+    {
+      "asset": "etf:NYSEARCA:GLD:USD",
+      "side": "SHORT",
+      "score": 85,
+      "signal_bar": 1795996800,
+      "signal_time": "2026-12-01T08:43:50.358681+00:00",
+      "zone": [
+        329.978029523577,
+        334.32195826939176
+      ],
+      "stop": 349.5257088797433,
+      "original_stop": 349.5257088797433,
+      "targets": [
+        314.77427891322543,
+        297.39856392996654,
+        280.0228489467076
+      ],
+      "status": "pending",
+      "last_bar": "2026-12-01T08:43:50.358681+00:00",
+      "hits": [],
+      "net": 0.0,
+      "provider": "yahoo"
+    },
+    {
+      "asset": "etf:NYSEARCA:EWG:USD",
+      "side": "SHORT",
+      "score": 85,
+      "signal_bar": 1795996800,
+      "signal_time": "2026-12-01T08:43:50.358681+00:00",
+      "zone": [
+        40.04428700038365,
+        40.3957154410226
+      ],
+      "stop": 41.62571498325893,
+      "original_stop": 41.62571498325893,
+      "targets": [
+        38.81428745814732,
+        37.40857369559152,
+        36.002859933035715
+      ],
+      "status": "pending",
+      "last_bar": "2026-12-01T08:43:50.358681+00:00",
+      "hits": [],
+      "net": 0.0,
+      "provider": "yahoo"
+    },
+    {
+      "asset": "etf:NYSEARCA:SLV:USD",
+      "side": "SHORT",
+      "score": 85,
+      "signal_bar": 1795996800,
+      "signal_time": "2026-12-01T08:43:50.358681+00:00",
+      "zone": [
+        38.32196358272007,
+        39.27803489140102
+      ],
+      "stop": 42.62428447178432,
+      "original_stop": 42.62428447178432,
+      "targets": [
+        34.97571400233677,
+        31.151428767613,
+        27.32714353288923
+      ],
+      "status": "pending",
+      "last_bar": "2026-12-01T08:43:50.358681+00:00",
+      "hits": [],
+      "net": 0.0,
+      "provider": "yahoo"
+    }
+  ],
+  "events": [],
+  "peak": 10000.0,
+  "drawdown": 0.0,
+  "metrics": {
+    "realized_balance": 10000.0,
+    "net_profit": 0.0,
+    "closed": 0,
+    "win_rate": null,
+    "realized_drawdown": 0.0,
+    "target_hits": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
+  }
+}

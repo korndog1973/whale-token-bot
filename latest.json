@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T08:38:45.819895+00:00",
+  "generated_at": "2026-12-01T08:43:50.358681+00:00",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 43,
@@ -15,8 +15,8 @@
       "attempts": [
         {
           "provider": "stooq",
-          "error": "HTTPError",
-          "http_status": 404,
+          "error": "ConnectTimeout",
+          "http_status": null,
           "reason": null
         }
       ],
@@ -1134,8 +1134,8 @@
       "attempts": [
         {
           "provider": "stooq",
-          "error": "HTTPError",
-          "http_status": 404,
+          "error": "ConnectTimeout",
+          "http_status": null,
           "reason": null
         }
       ],
@@ -2285,35 +2285,35 @@
     },
     {
       "asset": "equity:Xetra:SAP.DE:EUR",
-      "timestamp": 1795737600,
+      "timestamp": 1795996800,
       "regime": "uptrend",
       "candidates": [],
       "ranking_score": 20,
       "provider": "yahoo",
       "attempts": [],
       "technical": {
-        "close": 195.63999938964844,
-        "sma50": 198.44939971923827,
-        "sma200": 167.7115500640869,
-        "ema9": 194.41145886598213,
-        "ema21": 198.71270277955648,
-        "ema55": 195.60266390235876,
-        "rsi": 45.73171222753189,
-        "macd": -3.231222230813529,
-        "macd_signal": -1.4190442872190883,
-        "bb_upper": 224.40013863436945,
-        "bb_lower": 180.8038591683649,
-        "atr": 5.761184461112679,
-        "adx": 25.38137335499507,
-        "obv": -25470631.0,
-        "relative_volume": 0.757605552062821,
-        "anchored_vwap": 197.31921135992897,
+        "close": 192.36000061035156,
+        "sma50": 198.63939971923827,
+        "sma200": 167.8064500427246,
+        "ema9": 194.00116721485603,
+        "ema21": 198.13518440053787,
+        "ema55": 195.4868544990728,
+        "rsi": 42.38245665672995,
+        "macd": -3.27658307218735,
+        "macd_signal": -1.7905520442127407,
+        "bb_upper": 223.61239662341652,
+        "bb_lower": 179.777601240353,
+        "atr": 5.69252864615876,
+        "adx": 25.01337464231306,
+        "obv": -33206180.0,
+        "relative_volume": 3.5402083984442125,
+        "anchored_vwap": 197.28683667997382,
         "support": 181.16000366210938,
         "resistance": 219.64999389648438,
-        "macd_histogram": -1.8121779435944407
+        "macd_histogram": -1.4860310279746092
       },
       "volume_available": true,
-      "bars": 504,
+      "bars": 505,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -2344,14 +2344,14 @@
       },
       "weekly_confirmation": null,
       "risk": {
-        "atr_pct": 2.944788631714497,
-        "drawdown_60_bar_pct": 9.320973631680907,
+        "atr_pct": 2.9593099543026438,
+        "drawdown_60_bar_pct": 10.84125116553809,
         "elevated_volatility": false
       },
       "historical_validation": {
         "status": "evaluated",
         "holdout_start_index": 336,
-        "holdout_bars": 168,
+        "holdout_bars": 169,
         "threshold": 60,
         "holding_bars": 5,
         "cost_per_side": 0.005,
@@ -3643,35 +3643,35 @@
     },
     {
       "asset": "equity:Amsterdam:ASML.AS:EUR",
-      "timestamp": 1795737600,
+      "timestamp": 1795996800,
       "regime": "unknown",
       "candidates": [],
       "ranking_score": 10,
       "provider": "yahoo",
       "attempts": [],
       "technical": {
-        "close": 1198.0,
-        "sma50": 1430.0919970703126,
-        "sma200": 1400.900004272461,
-        "ema9": 1218.629834177248,
-        "ema21": 1286.355295320187,
-        "ema55": 1383.0673688972074,
-        "rsi": 40.80514610040567,
-        "macd": -70.79274340771258,
-        "macd_signal": -62.77618644435947,
-        "bb_upper": 1448.9571041440731,
-        "bb_lower": 1123.0428958559269,
-        "atr": 69.04090982911126,
-        "adx": 32.28400109783533,
-        "obv": -2743601.0,
-        "relative_volume": 0.6468362672288553,
-        "anchored_vwap": 1001.9769374182194,
+        "close": 1222.0,
+        "sma50": 1424.9039965820311,
+        "sma200": 1400.7860040283203,
+        "ema9": 1219.3038673417987,
+        "ema21": 1280.5048139274427,
+        "ema55": 1377.3149628651643,
+        "rsi": 43.00774757541676,
+        "macd": -66.78132343646325,
+        "macd_signal": -63.577213842780225,
+        "bb_upper": 1431.7853242283818,
+        "bb_lower": 1121.6146757716183,
+        "atr": 67.13798944232207,
+        "adx": 31.69451187621611,
+        "obv": -1716297.0,
+        "relative_volume": 1.1827220103501876,
+        "anchored_vwap": 1002.6196098247264,
         "support": 1130.4000244140625,
-        "resistance": 1446.0,
-        "macd_histogram": -8.01655696335311
+        "resistance": 1431.5999755859375,
+        "macd_histogram": -3.204109593683029
       },
       "volume_available": true,
-      "bars": 508,
+      "bars": 509,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -3702,13 +3702,13 @@
       },
       "weekly_confirmation": null,
       "risk": {
-        "atr_pct": 5.7630141760526925,
-        "drawdown_60_bar_pct": 27.665738719993747,
+        "atr_pct": 5.494107155672837,
+        "drawdown_60_bar_pct": 26.216638327072083,
         "elevated_volatility": true
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 338,
+        "holdout_start_index": 339,
         "holdout_bars": 170,
         "threshold": 60,
         "holding_bars": 5,
@@ -3722,16 +3722,16 @@
         "short_score": 85,
         "direction": "SHORT",
         "plan": {
-          "reference": 1198.0,
+          "reference": 1222.0,
           "entry_zone": [
-            1180.6071406773158,
-            1215.3928593226842
+            1204.7749982561384,
+            1239.2250017438616
           ],
-          "stop": 1337.1428745814733,
+          "stop": 1359.800013950893,
           "targets": [
-            1058.8571254185267,
-            919.7142508370536,
-            780.5713762555804
+            1084.199986049107,
+            946.3999720982142,
+            808.5999581473214
           ],
           "reference_reward_risk": [
             1,
@@ -4542,8 +4542,8 @@
       "attempts": [
         {
           "provider": "stooq",
-          "error": "HTTPError",
-          "http_status": 404,
+          "error": "ConnectTimeout",
+          "http_status": null,
           "reason": null
         },
         {
@@ -4554,8 +4554,8 @@
         },
         {
           "provider": "dukascopy_spot_bid",
-          "error": "HTTPError",
-          "http_status": 429,
+          "error": "ConnectionError",
+          "http_status": null,
           "reason": null
         },
         {
@@ -4574,10 +4574,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3677.550049,
+        "price": 3676.5,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-01T08:38:31+00:00",
-        "age_seconds": 1.8594089999999999
+        "updated_at": "2026-12-01T08:43:31+00:00",
+        "age_seconds": 8.208174
       },
       "qualified": false
     }
