@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '17 */6 * * *'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: community-scan
   cancel-in-progress: false
@@ -19,6 +19,22 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: python community_scan.py
+      - name: Publish latest research snapshot to dedicated branch
+        run: |
+          cp scan-results.json "$RUNNER_TEMP/scan-results.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin research-data; then
+            git fetch origin research-data
+            git switch -C research-data FETCH_HEAD
+          else
+            git switch --orphan research-data
+          fi
+          cp "$RUNNER_TEMP/scan-results.json" latest.json
+          git add latest.json
+          git commit -m "Publish research snapshot"
+          git push origin HEAD:research-data
+          cp "$RUNNER_TEMP/scan-results.json" scan-results.json
       - uses: actions/upload-artifact@v4
         with:
           name: market-research
