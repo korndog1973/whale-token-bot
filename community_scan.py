@@ -14,7 +14,7 @@ UNIVERSE += [(Asset(symbol, 'Kraken', 'crypto', 'USD', symbol+'USD'), 'kraken')
 def snapshot(scanner=scan_universe):
     from datetime import datetime,timezone
     rows=scanner(UNIVERSE)
-    allowed=('asset','timestamp','regime','candidates','ranking_score','error','provider','attempts','technical','volume_available','bars','analysis_scope','score_components','reversal','weekly_confirmation','risk','historical_validation','spot_quote','spot_quote_error')
+    allowed=('asset','timestamp','regime','candidates','ranking_score','error','provider','attempts','technical','volume_available','bars','analysis_scope','score_components','reversal','weekly_confirmation','risk','historical_validation','spot_quote','spot_quote_error','directional')
     results=[dict({k:r[k] for k in allowed if k in r},qualified=False) for r in rows]
     return {'schema_version':2,'generated_at':datetime.now(timezone.utc).isoformat(),
             'mode':'research_only','order_execution':False,
