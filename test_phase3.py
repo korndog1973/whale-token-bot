@@ -35,3 +35,32 @@ def test_holdout_executes_only_at_future_opens_with_costs():
     result = validate(data, scores)
     assert result["trades"] == 1
     assert abs(result["net_return"] - (1.1 * .995 / 1.005 - 1)) < 1e-12
+
+
+def test_spot_quote_is_reported_without_counting_as_daily_coverage(monkeypatch):
+    import opportunity_scanner
+    from community_scan import snapshot
+    from global_market import Asset
+    from market_feeds import FeedUnavailable
+
+    now = pd.Timestamp("2026-11-30T20:00:00Z")
+
+    class QuoteResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"symbol": "XAU", "price": 4100, "updatedAt": "2026-11-30T19:59:00Z"}
+
+    def unavailable(*args):
+        raise FeedUnavailable([])
+
+    monkeypatch.setattr(opportunity_scanner, "fetch_with_fallback", unavailable)
+    monkeypatch.setattr(opportunity_scanner.requests, "get", lambda *args, **kwargs: QuoteResponse())
+    gold = Asset("XAUUSD", "spot", "commodity_spot", "USD", "xauusd")
+    report = snapshot(lambda _: opportunity_scanner.scan_universe([(gold, "stooq")], now=now))
+    row = report["results"][0]
+    assert report["successful_assets"] == 0
+    assert row["analysis_scope"] == "quote_only"
+    assert row["ranking_score"] is None
+    assert row["spot_quote"]["age_seconds"] == 60
