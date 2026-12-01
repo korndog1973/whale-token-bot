@@ -21,10 +21,14 @@ def stooq(asset,cache=None):
 
 def fetch_asset(asset,source,cache=None):
     if source=='stooq': return stooq(asset,cache)
+    if source=='yahoo': return yahoo(asset)
     return ingest(asset,source,cache=cache)
 
 # Explicit fallback mappings; never substitute futures or ETFs for spot gold.
-YAHOO={'AAPL':'AAPL','SPY':'SPY'}
+YAHOO={s:s for s in ('AAPL','SPY','MSFT','NVDA','QQQ','GLD','SLV','USO','EWJ','EWG','^GSPC','^N225','^FTSE','GC=F','SI=F','CL=F')}
+YAHOO['XAUUSD']='XAUUSD=X'
+PRICE_ONLY={'index','commodity_spot'}
+
 CRYPTO={'BTC':'BTC-USD','ETH':'ETH-USD','SOL':'SOL-USD'}
 def coinbase(asset):
     product=CRYPTO[asset.symbol]
@@ -37,6 +41,8 @@ def yahoo(asset):
     r.raise_for_status()
     d=r.json()['chart']['result'][0]
     q=d['indicators']['quote'][0]
+    if asset.kind in PRICE_ONLY:
+        q['volume']=[0 if v is None else v for v in q.get('volume',[None]*len(d['timestamp']))]
     rows=zip(d['timestamp'],q['open'],q['high'],q['low'],q['close'],q['volume'])
     # Use UTC date labels, discard current day conservatively.
     return normalize([[int(t)//86400*86400,o,h,l,c,v] for t,o,h,l,c,v in rows if None not in (t,o,h,l,c,v)],86400)
@@ -49,7 +55,7 @@ def fetch_with_fallback(asset,source,cache=None,now=None):
     providers=[(source,lambda:fetch_asset(asset,source,cache))]
     if source=='kraken' and asset.kind=='crypto' and asset.currency=='USD' and asset.venue=='Kraken' and asset.symbol in CRYPTO:
         providers.append(('coinbase',lambda:coinbase(asset)))
-    if source=='stooq' and asset.currency=='USD' and (asset.symbol,asset.venue,asset.kind,asset.provider_symbol.lower()) in [('AAPL','NASDAQ','equity','aapl.us'),('SPY','NYSEARCA','etf','spy.us')]:
+    if source=='stooq' and asset.currency=='USD' and (asset.symbol,asset.venue,asset.kind,asset.provider_symbol.lower()) in [('AAPL','NASDAQ','equity','aapl.us'),('SPY','NYSEARCA','etf','spy.us'),('XAUUSD','spot','commodity_spot','xauusd')]:
         providers.append(('yahoo',lambda:yahoo(asset)))
     attempts=[]
     for name,fn in providers:
@@ -58,7 +64,7 @@ def fetch_with_fallback(asset,source,cache=None,now=None):
             if len(d)<201: raise ValueError('Insufficient history')
             age=(now-pd.to_datetime(d.timestamp.iloc[-1],unit='s',utc=True)).total_seconds()
             if not 0<=age<=7*86400: raise ValueError('Stale or future bars')
-            if not (d.volume>0).any(): raise ValueError('No positive volume')
+            if asset.kind not in PRICE_ONLY and not (d.volume>0).any(): raise ValueError('No positive volume')
             d.attrs['provider']=name
             d.attrs['attempts']=attempts
             return d
