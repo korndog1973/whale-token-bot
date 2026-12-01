@@ -32,4 +32,4 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code); self.end_headers()
 if __name__=='__main__':
     if not re.fullmatch(r'[a-f0-9]{64}',os.getenv('TV_WEBHOOK_SECRET','')): raise SystemExit('Configure TV_WEBHOOK_SECRET')
-    ThreadingHTTPServer(('127.0.0.1',8080),Handler).serve_forever()
+    ThreadingHTTPServer((os.getenv('TV_BIND','127.0.0.1'),8080),Handler).serve_forever()
