@@ -7,10 +7,10 @@ import requests
 from historical_data import normalize
 from global_market import ingest
 
-def stooq(asset,cache=None,origin='https://stooq.com'):
+def stooq(asset,cache=None):
     symbol=asset.provider_symbol.lower()
     if not re.fullmatch(r'[a-z0-9.^_=-]+',symbol): raise ValueError('Invalid provider symbol')
-    response=requests.get(f'{origin}/q/d/l/',params={'s':symbol,'i':'d'},timeout=25)
+    response=requests.get('https://stooq.com/q/d/l/',params={'s':symbol,'i':'d'},timeout=25)
     response.raise_for_status()
     d=pd.read_csv(io.StringIO(response.text))
     d.columns=d.columns.str.lower()
@@ -23,21 +23,43 @@ def stooq(asset,cache=None,origin='https://stooq.com'):
     if cache is not None: cache.save('stooq',asset.key,86400,out)
     return out
 
-def dukascopy_spot():
+def dukascopy_spot(origin='https://datafeed.dukascopy.com'):
     year = pd.Timestamp.now(tz='UTC').year
     rows = []
     for archive_year in (year - 1, year):
-        url = f'https://datafeed.dukascopy.com/datafeed/XAUUSD/{archive_year}/BID_candles_day_1.bi5'
+        url = f'{origin}/datafeed/XAUUSD/{archive_year}/BID_candles_day_1.bi5'
         response = requests.get(url, timeout=15)
         response.raise_for_status()
-        origin = int(pd.Timestamp(year=archive_year, month=1, day=1, tz='UTC').timestamp())
+        year_start = int(pd.Timestamp(year=archive_year, month=1, day=1, tz='UTC').timestamp())
         for offset, opening, close, low, high, activity in struct.iter_unpack(
             '>5If', lzma.decompress(response.content)
         ):
             if activity > 0 and offset < 366 * 86400:
-                rows.append([origin + offset, opening / 1000, high / 1000,
+                rows.append([year_start + offset, opening / 1000, high / 1000,
                              low / 1000, close / 1000, 0])
     return normalize(rows, 86400)
+
+def algospecial_spot(now):
+    end = now.normalize() - pd.Timedelta(days=2)
+    rows = []
+    for _window in range(14):
+        start = end - pd.Timedelta(days=29)
+        response = requests.get('https://www.algospecial.com/api/ohlc.php', params={
+            'symbol': 'XAUUSD', 'tf': 'D1', 'from': start.date().isoformat(),
+            'to': end.date().isoformat(),
+        }, timeout=12)
+        response.raise_for_status()
+        payload = response.json()
+        if payload.get('symbol') != 'XAUUSD' or payload.get('timeframe') != 'D1':
+            raise ValueError('Unexpected spot instrument or timeframe')
+        for bar in payload['data']:
+            date = pd.to_datetime(bar['Timestamp'], format='%Y.%m.%d %H:%M:%S', utc=True).normalize()
+            if start <= date <= end:
+                rows.append([int(date.timestamp()), bar['Open'], bar['High'], bar['Low'], bar['Close'], 0])
+        if not rows:
+            raise ValueError('No recent spot bars')
+        end = start - pd.Timedelta(days=1)
+    return normalize(rows, 86400, now.timestamp())
 
 def fetch_asset(asset,source,cache=None):
     if source=='stooq': return stooq(asset,cache)
@@ -78,8 +100,9 @@ def fetch_with_fallback(asset,source,cache=None,now=None):
     if source=='stooq' and asset.currency=='USD' and (asset.symbol,asset.venue,asset.kind,asset.provider_symbol.lower()) in [('AAPL','NASDAQ','equity','aapl.us'),('SPY','NYSEARCA','etf','spy.us'),('XAUUSD','spot','commodity_spot','xauusd')]:
         providers.append(('yahoo',lambda:yahoo(asset)))
         if asset.kind == 'commodity_spot':
-            providers.append(('stooq_pl_spot', lambda: stooq(asset, origin='https://stooq.pl')))
             providers.append(('dukascopy_spot_bid', dukascopy_spot))
+            providers.append(('dukascopy_web_spot_bid', lambda: dukascopy_spot('https://www.dukascopy.com')))
+            providers.append(('algospecial_spot', lambda: algospecial_spot(now)))
     attempts=[]
     for name,fn in providers:
         try:
