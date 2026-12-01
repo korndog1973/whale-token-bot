@@ -7,10 +7,10 @@ import requests
 from historical_data import normalize
 from global_market import ingest
 
-def stooq(asset,cache=None):
+def stooq(asset,cache=None,origin='https://stooq.com'):
     symbol=asset.provider_symbol.lower()
     if not re.fullmatch(r'[a-z0-9.^_=-]+',symbol): raise ValueError('Invalid provider symbol')
-    response=requests.get('https://stooq.com/q/d/l/',params={'s':symbol,'i':'d'},timeout=25)
+    response=requests.get(f'{origin}/q/d/l/',params={'s':symbol,'i':'d'},timeout=25)
     response.raise_for_status()
     d=pd.read_csv(io.StringIO(response.text))
     d.columns=d.columns.str.lower()
@@ -78,6 +78,7 @@ def fetch_with_fallback(asset,source,cache=None,now=None):
     if source=='stooq' and asset.currency=='USD' and (asset.symbol,asset.venue,asset.kind,asset.provider_symbol.lower()) in [('AAPL','NASDAQ','equity','aapl.us'),('SPY','NYSEARCA','etf','spy.us'),('XAUUSD','spot','commodity_spot','xauusd')]:
         providers.append(('yahoo',lambda:yahoo(asset)))
         if asset.kind == 'commodity_spot':
+            providers.append(('stooq_pl_spot', lambda: stooq(asset, origin='https://stooq.pl')))
             providers.append(('dukascopy_spot_bid', dukascopy_spot))
     attempts=[]
     for name,fn in providers:
