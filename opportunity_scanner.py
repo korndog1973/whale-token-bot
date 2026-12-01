@@ -32,7 +32,8 @@ def spot_gold_quote(now):
             updated = pd.Timestamp(raw_timestamp)
             if not math.isfinite(price) or price <= 0:
                 raise ValueError('Invalid price')
-            age = now - updated if updated.tzinfo is not None else pd.NaT
+            checked_at = pd.Timestamp.now(tz='UTC') if now is None else now
+            age = checked_at - updated if updated.tzinfo is not None else pd.NaT
             if pd.isna(age) or not pd.Timedelta(0) <= age <= pd.Timedelta(days=4):
                 raise ValueError('Timestamp outside freshness window')
             return {'provider': provider, 'price': price, 'unit': 'USD/troy oz',
@@ -49,6 +50,7 @@ def spot_gold_quote(now):
     raise ValueError(' | '.join(errors))
 
 def scan_universe(universe,cache=None,now=None):
+    quote_as_of = None if now is None else pd.Timestamp(now)
     now=pd.Timestamp.now(tz='UTC') if now is None else pd.Timestamp(now)
     results=[]
     for asset,source in universe:
@@ -71,7 +73,7 @@ def scan_universe(universe,cache=None,now=None):
                 'XAUUSD', 'spot', 'commodity_spot', 'USD'
             ):
                 try:
-                    failure['spot_quote'] = spot_gold_quote(now)
+                    failure['spot_quote'] = spot_gold_quote(quote_as_of)
                     failure['analysis_scope'] = 'quote_only'
                 except (requests.RequestException, KeyError, TypeError, ValueError) as quote_error:
                     failure['spot_quote_error'] = str(quote_error)
