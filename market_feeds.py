@@ -13,6 +13,8 @@ def stooq(asset,cache=None):
     d=pd.read_csv(io.StringIO(response.text))
     d.columns=d.columns.str.lower()
     d['timestamp']=pd.to_datetime(d.date,utc=True).map(lambda x:int(x.timestamp()))
+    if asset.kind == 'commodity_spot':
+        d['volume'] = 0
     if 'volume' not in d: raise ValueError('OHLCV volume unavailable')
     out=normalize(d[['timestamp','open','high','low','close','volume']].values.tolist(),86400)
     if out.empty: raise ValueError('No completed bars')
