@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-01T05:49:54.605485+00:00",
+  "mode": "research_only",
+  "order_execution": false,
+  "successful_assets": 0,
+  "results": [
+    {
+      "asset": "equity:NASDAQ:AAPL:USD",
+      "ranking_score": null,
+      "error": "HTTPError",
+      "qualified": false
+    },
+    {
+      "asset": "etf:NYSEARCA:SPY:USD",
+      "ranking_score": null,
+      "error": "HTTPError",
+      "qualified": false
+    },
+    {
+      "asset": "crypto:Kraken:BTC:USD",
+      "ranking_score": null,
+      "error": "KeyError",
+      "qualified": false
+    },
+    {
+      "asset": "crypto:Kraken:ETH:USD",
+      "ranking_score": null,
+      "error": "KeyError",
+      "qualified": false
+    },
+    {
+      "asset": "crypto:Kraken:SOL:USD",
+      "ranking_score": null,
+      "error": "KeyError",
+      "qualified": false
+    },
+    {
+      "asset": "commodity_spot:spot:XAUUSD:USD",
+      "ranking_score": null,
+      "error": "HTTPError",
+      "qualified": false
+    }
+  ]
+}
