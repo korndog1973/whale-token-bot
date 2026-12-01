@@ -1,8 +1,24 @@
 """Research ranking only; never authorizes orders."""
+import math
+
 import pandas as pd
+import requests
 from global_market import scan
 from phase3 import assess
 from market_feeds import fetch_asset,fetch_with_fallback,FeedUnavailable
+
+def spot_gold_quote(now):
+    response = requests.get('https://api.gold-api.com/price/XAU', timeout=10)
+    response.raise_for_status()
+    payload = response.json()
+    price = float(payload['price'])
+    updated = pd.Timestamp(payload['updatedAt'])
+    if payload.get('symbol') != 'XAU' or not math.isfinite(price) or price <= 0:
+        raise ValueError('Invalid XAU quote')
+    if updated.tzinfo is None or not pd.Timedelta(0) <= now - updated <= pd.Timedelta(days=4):
+        raise ValueError('Stale or invalid XAU quote timestamp')
+    return {'provider': 'gold-api.com', 'price': price, 'unit': 'USD/troy oz',
+            'updated_at': updated.isoformat(), 'age_seconds': (now - updated).total_seconds()}
 
 def scan_universe(universe,cache=None,now=None):
     now=pd.Timestamp.now(tz='UTC') if now is None else pd.Timestamp(now)
@@ -21,5 +37,15 @@ def scan_universe(universe,cache=None,now=None):
             result['qualified']=False
             results.append(result)
         except Exception as exc:
-            results.append({'asset':asset.key,'qualified':False,'ranking_score':None,'error':type(exc).__name__,'attempts':getattr(exc,'attempts',[])})
+            failure = {'asset': asset.key, 'qualified': False, 'ranking_score': None,
+                       'error': type(exc).__name__, 'attempts': getattr(exc, 'attempts', [])}
+            if (asset.symbol, asset.venue, asset.kind, asset.currency) == (
+                'XAUUSD', 'spot', 'commodity_spot', 'USD'
+            ):
+                try:
+                    failure['spot_quote'] = spot_gold_quote(now)
+                    failure['analysis_scope'] = 'quote_only'
+                except (requests.RequestException, KeyError, TypeError, ValueError) as quote_error:
+                    failure['spot_quote_error'] = type(quote_error).__name__
+            results.append(failure)
     return sorted(results,key=lambda x:-1 if x['ranking_score'] is None else x['ranking_score'],reverse=True)
