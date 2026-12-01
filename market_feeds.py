@@ -68,6 +68,7 @@ def fetch_asset(asset,source,cache=None):
 
 # Explicit fallback mappings; never substitute futures or ETFs for spot gold.
 YAHOO={s:s for s in ('AAPL','SPY','MSFT','NVDA','QQQ','GLD','SLV','USO','EWJ','EWG','^GSPC','^N225','^FTSE','GC=F','SI=F','CL=F')}
+YAHOO.update({s:s for s in ('SHOP.TO','RY.TO','7203.T','9984.T','SAP.DE','ASML.AS','HSBA.L','BHP.AX','0700.HK','RELIANCE.NS','HG=F','NG=F','ZW=F','ZC=F')})
 YAHOO['XAUUSD']='XAUUSD=X'
 PRICE_ONLY={'index','commodity_spot'}
 
