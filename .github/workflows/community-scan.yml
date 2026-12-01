@@ -19,6 +19,12 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: python community_scan.py
+      - name: Send Telegram research report
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python telegram_report.py
+        continue-on-error: true
       - name: Publish latest research snapshot to dedicated branch
         run: |
           cp scan-results.json "$RUNNER_TEMP/scan-results.json"
