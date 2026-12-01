@@ -5,6 +5,7 @@ import pandas as pd
 import requests
 from global_market import scan
 from phase3 import assess
+from phase4 import assess_direction
 from market_feeds import fetch_asset,fetch_with_fallback,FeedUnavailable
 
 def gold_api_quote():
@@ -62,6 +63,7 @@ def scan_universe(universe,cache=None,now=None):
             result=scan(asset,d)
             result.update(assess(d, continuous=asset.kind=='crypto',
                                  executable_proxy=asset.kind in ('crypto','equity','etf')))
+            result['directional']=assess_direction(d,asset.kind)
             result['provider']=d.attrs.get('provider',source)
             result['attempts']=d.attrs.get('attempts',[])
             result['qualified']=False
