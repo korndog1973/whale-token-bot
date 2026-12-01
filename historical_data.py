@@ -14,7 +14,7 @@ def normalize(rows,seconds,now=None):
 def get(url,params):
     r=requests.get(url,params=params,timeout=30); r.raise_for_status(); return r.json()
 def kraken(asset,minutes=1440):
-    j=get('https://api.kraken.com/0/public/OHLC',{'pair':PAIRS[asset],'interval':minutes})
+    j=get('https://api.kraken.com/0/public/OHLC',{'pair':PAIRS.get(asset,asset),'interval':minutes})
     if j['error']: raise RuntimeError(str(j['error']))
     rows=next(v for k,v in j['result'].items() if k!='last')
     return normalize([[*x[:5],x[6]] for x in rows[:-1]],minutes*60)
