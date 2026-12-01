@@ -11,7 +11,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,6 +19,18 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: python community_scan.py
+      - name: Restore paper ledger
+        run: |
+          if git ls-remote --exit-code --heads origin research-data; then
+            git fetch origin research-data
+            if git cat-file -e FETCH_HEAD:paper-ledger.json; then
+              git show FETCH_HEAD:paper-ledger.json > paper-ledger.json
+            fi
+          fi
+      - name: Test and advance paper portfolio
+        run: |
+          python -m pytest -q test_paper_phase5.py
+          python paper_runner.py
       - name: Send Telegram research report
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -28,6 +40,8 @@ jobs:
       - name: Publish latest research snapshot to dedicated branch
         run: |
           cp scan-results.json "$RUNNER_TEMP/scan-results.json"
+          cp paper-ledger.json "$RUNNER_TEMP/paper-ledger.json"
+          cp paper-events.json "$RUNNER_TEMP/paper-events.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin research-data; then
@@ -37,10 +51,24 @@ jobs:
             git switch --orphan research-data
           fi
           cp "$RUNNER_TEMP/scan-results.json" latest.json
-          git add latest.json
+          cp "$RUNNER_TEMP/paper-ledger.json" paper-ledger.json
+          git add latest.json paper-ledger.json
           git commit -m "Publish research snapshot"
           git push origin HEAD:research-data
+          git switch --detach "$GITHUB_SHA"
           cp "$RUNNER_TEMP/scan-results.json" scan-results.json
+          cp "$RUNNER_TEMP/paper-ledger.json" paper-ledger.json
+          cp "$RUNNER_TEMP/paper-events.json" paper-events.json
+      - name: Publish paper updates
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GOOGLE_SHEETS_CREDENTIALS: ${{ secrets.GOOGLE_SHEETS_CREDENTIALS }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: |
+          pip install google-auth
+          python paper_publish.py
+        continue-on-error: true
       - uses: actions/upload-artifact@v4
         with:
           name: market-research
