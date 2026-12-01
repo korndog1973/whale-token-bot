@@ -1,0 +1,17 @@
+//@version=6
+indicator("Whale Token Bot Global - research alerts", overlay=true)
+daily200 = request.security(syminfo.tickerid, "D", ta.sma(close,200)[1], lookahead=barmerge.lookahead_on)
+daily50 = request.security(syminfo.tickerid, "D", ta.sma(close,50)[1], lookahead=barmerge.lookahead_on)
+r = ta.rsi(close,14)
+v = ta.sma(volume,20)
+body = math.abs(close-open)
+hammer = body>0 and math.min(open,close)-low>=2*body and high-math.max(open,close)<=body*0.5
+engulf = close>open and close[1]<open[1] and open<=close[1] and close>=open[1]
+bear = close<open and close[1]>open[1] and open>=close[1] and close<=open[1]
+bull = close>daily200 and daily50>daily200 and r>r[1] and volume>=1.5*v and (hammer or engulf)
+warning = bear and r<r[1]
+plot(daily200,"Confirmed daily SMA200",color=color.orange)
+plot(daily50,"Confirmed daily SMA50",color=color.blue)
+if barstate.isconfirmed and (timeframe.isintraday or timeframe.isdaily) and (bull or warning)
+    event = bull ? "bull_candidate" : "bear_warning"
+    alert('{"symbol":"'+syminfo.prefix+':'+syminfo.ticker+'","interval":"'+timeframe.period+'","event":"'+event+'","time":'+str.tostring(time_close)+',"price":'+str.tostring(close,format.mintick)+'}',alert.freq_once_per_bar_close)
