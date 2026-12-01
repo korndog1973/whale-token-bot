@@ -22,3 +22,47 @@ def stooq(asset,cache=None):
 def fetch_asset(asset,source,cache=None):
     if source=='stooq': return stooq(asset,cache)
     return ingest(asset,source,cache=cache)
+
+# Explicit fallback mappings; never substitute futures or ETFs for spot gold.
+YAHOO={'AAPL':'AAPL','SPY':'SPY'}
+CRYPTO={'BTC':'BTC-USD','ETH':'ETH-USD','SOL':'SOL-USD'}
+def coinbase(asset):
+    product=CRYPTO[asset.symbol]
+    r=requests.get(f'https://api.exchange.coinbase.com/products/{product}/candles',params={'granularity':86400},timeout=25)
+    r.raise_for_status()
+    return normalize([[t,o,h,l,c,v] for t,l,h,o,c,v in r.json()],86400)
+def yahoo(asset):
+    symbol=YAHOO[asset.symbol]
+    r=requests.get(f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}',params={'range':'2y','interval':'1d'},headers={'User-Agent':'Mozilla/5.0'},timeout=25)
+    r.raise_for_status()
+    d=r.json()['chart']['result'][0]
+    q=d['indicators']['quote'][0]
+    rows=zip(d['timestamp'],q['open'],q['high'],q['low'],q['close'],q['volume'])
+    # Use UTC date labels, discard current day conservatively.
+    return normalize([[int(t)//86400*86400,o,h,l,c,v] for t,o,h,l,c,v in rows if None not in (t,o,h,l,c,v)],86400)
+class FeedUnavailable(RuntimeError):
+    def __init__(self,attempts):
+        super().__init__('All configured feeds unavailable')
+        self.attempts=attempts
+def fetch_with_fallback(asset,source,cache=None,now=None):
+    now=pd.Timestamp.now(tz='UTC') if now is None else pd.Timestamp(now)
+    providers=[(source,lambda:fetch_asset(asset,source,cache))]
+    if source=='kraken' and asset.kind=='crypto' and asset.currency=='USD' and asset.venue=='Kraken' and asset.symbol in CRYPTO:
+        providers.append(('coinbase',lambda:coinbase(asset)))
+    if source=='stooq' and asset.currency=='USD' and (asset.symbol,asset.venue,asset.kind,asset.provider_symbol.lower()) in [('AAPL','NASDAQ','equity','aapl.us'),('SPY','NYSEARCA','etf','spy.us')]:
+        providers.append(('yahoo',lambda:yahoo(asset)))
+    attempts=[]
+    for name,fn in providers:
+        try:
+            d=fn()
+            if len(d)<201: raise ValueError('Insufficient history')
+            age=(now-pd.to_datetime(d.timestamp.iloc[-1],unit='s',utc=True)).total_seconds()
+            if not 0<=age<=7*86400: raise ValueError('Stale or future bars')
+            if not (d.volume>0).any(): raise ValueError('No positive volume')
+            d.attrs['provider']=name
+            d.attrs['attempts']=attempts
+            return d
+        except Exception as exc:
+            status=getattr(getattr(exc,'response',None),'status_code',None)
+            attempts.append({'provider':name,'error':type(exc).__name__,'http_status':status,'reason':str(exc) if isinstance(exc,ValueError) and str(exc) in ('Insufficient history','Stale or future bars','No positive volume','OHLCV volume unavailable') else None})
+    raise FeedUnavailable(attempts)
