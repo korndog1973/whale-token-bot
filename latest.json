@@ -1,44 +1,86 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T05:50:22.379591+00:00",
+  "generated_at": "2026-12-01T05:53:45.762607+00:00",
   "mode": "research_only",
   "order_execution": false,
-  "successful_assets": 0,
+  "successful_assets": 5,
   "results": [
     {
       "asset": "equity:NASDAQ:AAPL:USD",
-      "ranking_score": null,
-      "error": "HTTPError",
+      "timestamp": 1795996800,
+      "regime": "range",
+      "candidates": [],
+      "ranking_score": 0,
+      "provider": "yahoo",
+      "attempts": [
+        {
+          "provider": "stooq",
+          "error": "HTTPError",
+          "http_status": 404,
+          "reason": null
+        }
+      ],
       "qualified": false
     },
     {
       "asset": "etf:NYSEARCA:SPY:USD",
-      "ranking_score": null,
-      "error": "HTTPError",
+      "timestamp": 1795996800,
+      "regime": "unknown",
+      "candidates": [],
+      "ranking_score": 0,
+      "provider": "yahoo",
+      "attempts": [
+        {
+          "provider": "stooq",
+          "error": "HTTPError",
+          "http_status": 404,
+          "reason": null
+        }
+      ],
       "qualified": false
     },
     {
       "asset": "crypto:Kraken:BTC:USD",
-      "ranking_score": null,
-      "error": "KeyError",
+      "timestamp": 1795996800,
+      "regime": "downtrend",
+      "candidates": [],
+      "ranking_score": 0,
+      "provider": "kraken",
+      "attempts": [],
       "qualified": false
     },
     {
       "asset": "crypto:Kraken:ETH:USD",
-      "ranking_score": null,
-      "error": "KeyError",
+      "timestamp": 1795996800,
+      "regime": "downtrend",
+      "candidates": [],
+      "ranking_score": 0,
+      "provider": "kraken",
+      "attempts": [],
       "qualified": false
     },
     {
       "asset": "crypto:Kraken:SOL:USD",
-      "ranking_score": null,
-      "error": "KeyError",
+      "timestamp": 1795996800,
+      "regime": "downtrend",
+      "candidates": [],
+      "ranking_score": 0,
+      "provider": "kraken",
+      "attempts": [],
       "qualified": false
     },
     {
       "asset": "commodity_spot:spot:XAUUSD:USD",
       "ranking_score": null,
-      "error": "HTTPError",
+      "error": "FeedUnavailable",
+      "attempts": [
+        {
+          "provider": "stooq",
+          "error": "HTTPError",
+          "http_status": 404,
+          "reason": null
+        }
+      ],
       "qualified": false
     }
   ]
