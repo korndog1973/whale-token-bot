@@ -1,0 +1,15 @@
+{$DOMAIN} {
+    @hook path /tv/*
+    handle @hook {
+        request_body {
+            max_size 4KB
+        }
+        reverse_proxy webhook:8080
+    }
+    handle {
+        basic_auth {
+            {$DASHBOARD_USER} {$DASHBOARD_HASH}
+        }
+        reverse_proxy dashboard:8501
+    }
+}
