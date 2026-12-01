@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T08:28:39.119301+00:00",
+  "generated_at": "2026-12-01T08:31:20.736171+00:00",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 43,
@@ -15,8 +15,8 @@
       "attempts": [
         {
           "provider": "stooq",
-          "error": "ConnectTimeout",
-          "http_status": null,
+          "error": "HTTPError",
+          "http_status": 404,
           "reason": null
         }
       ],
@@ -1134,8 +1134,8 @@
       "attempts": [
         {
           "provider": "stooq",
-          "error": "ConnectTimeout",
-          "http_status": null,
+          "error": "HTTPError",
+          "http_status": 404,
           "reason": null
         }
       ],
@@ -4542,8 +4542,8 @@
       "attempts": [
         {
           "provider": "stooq",
-          "error": "ConnectTimeout",
-          "http_status": null,
+          "error": "HTTPError",
+          "http_status": 404,
           "reason": null
         },
         {
@@ -4574,10 +4574,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3670.350098,
+        "price": 3670.969971,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-01T08:28:01+00:00",
-        "age_seconds": 27.913456
+        "updated_at": "2026-12-01T08:31:01+00:00",
+        "age_seconds": 9.324177
       },
       "qualified": false
     }
