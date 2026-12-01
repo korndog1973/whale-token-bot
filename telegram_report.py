@@ -17,6 +17,19 @@ def report(data):
     warnings = [x["asset"] for x in rows if x.get("error") or not isinstance(x.get("ranking_score"), (int,float)) or x.get("analysis_scope") == "quote_only"]
     volatile = [x["asset"] for x in rows if (x.get("risk") or {}).get("elevated_volatility")]
     lines += ["Unscored / unavailable: " + (", ".join(warnings) or "none"), "Elevated volatility: " + (", ".join(volatile) or "none"), "Daily data; scores are not probabilities."]
+    directional=[x for x in rows if x.get("directional")]
+    if directional:
+        lines[0]="🐋 Whale Token Bot | Phase 4"
+        for side in ("LONG","SHORT"):
+            key=side.lower()+"_score"
+            lines.append(side+" research leaders:")
+            for x in sorted(directional,key=lambda x:-x["directional"][key])[:3]:
+                q=x["directional"]
+                lines.append(f"{x['asset']} {q[key]}/100 | {q['direction']}")
+                if q["direction"]==side and q["plan"]:
+                    p=q["plan"]
+                    lines.append(f"Zone {p['entry_zone']} Stop {p['stop']:.6g} Targets "+", ".join(f"{v:.6g}" for v in p["targets"])+" | reference R 1/2/3")
+        lines.append("NO TRADE: "+str(sum(x["directional"]["direction"]=="NO TRADE" for x in directional)))
     return "\n".join(lines)
 
 def send(message):
