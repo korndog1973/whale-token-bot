@@ -5,4 +5,4 @@ def test_snapshot_safety():
     assert d['successful_assets']==1
     assert all(r['qualified'] is False for r in d['results'])
     assert 'secret' not in d['results'][0]
-    assert d['schema_version']==1
+    assert d['schema_version']==2
