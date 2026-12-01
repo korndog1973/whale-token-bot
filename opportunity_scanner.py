@@ -1,6 +1,7 @@
 """Research ranking only; never authorizes orders."""
 import pandas as pd
 from global_market import scan
+from phase3 import assess
 from market_feeds import fetch_asset,fetch_with_fallback,FeedUnavailable
 
 def scan_universe(universe,cache=None,now=None):
@@ -13,7 +14,8 @@ def scan_universe(universe,cache=None,now=None):
             age=(now-pd.to_datetime(d.timestamp.iloc[-1],unit='s',utc=True)).total_seconds()
             if not 0<=age<=7*86400: raise ValueError('Stale bars')
             result=scan(asset,d)
-            result['ranking_score']=sum(k!='bearish_exit' for k in result['candidates'])
+            result.update(assess(d, continuous=asset.kind=='crypto',
+                                 executable_proxy=asset.kind in ('crypto','equity','etf')))
             result['provider']=d.attrs.get('provider',source)
             result['attempts']=d.attrs.get('attempts',[])
             result['qualified']=False
