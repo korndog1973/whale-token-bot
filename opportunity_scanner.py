@@ -1,0 +1,21 @@
+"""Research ranking only; never authorizes orders."""
+import pandas as pd
+from global_market import scan
+from market_feeds import fetch_asset
+
+def scan_universe(universe,cache=None,now=None):
+    now=pd.Timestamp.now(tz='UTC') if now is None else pd.Timestamp(now)
+    results=[]
+    for asset,source in universe:
+        try:
+            d=fetch_asset(asset,source,cache)
+            if len(d)<201: raise ValueError('Insufficient daily history')
+            age=(now-pd.to_datetime(d.timestamp.iloc[-1],unit='s',utc=True)).total_seconds()
+            if not 0<=age<=7*86400: raise ValueError('Stale bars')
+            result=scan(asset,d)
+            result['ranking_score']=sum(k!='bearish_exit' for k in result['candidates'])
+            result['qualified']=False
+            results.append(result)
+        except Exception as exc:
+            results.append({'asset':asset.key,'qualified':False,'ranking_score':None,'error':type(exc).__name__})
+    return sorted(results,key=lambda x:-1 if x['ranking_score'] is None else x['ranking_score'],reverse=True)
