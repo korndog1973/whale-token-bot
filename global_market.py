@@ -1,6 +1,7 @@
 """Research-only multi-asset ingestion. Explicit provider symbols, no order API."""
 from dataclasses import dataclass
 import pandas as pd
+import math
 from historical_data import kraken,pool,normalize,Cache
 from strategy_library import features,strategies
 from portfolio import ranked_walk_forward
@@ -38,8 +39,15 @@ def scan(asset,candles):
     if d.empty: return None
     s=strategies(d).iloc[-1]
     row=d.iloc[-1]
-    return {'asset':asset.key,'timestamp':int(row.timestamp),'regime':row.regime,
-            'candidates':[k for k,v in s.items() if bool(v)],
+    volume_available=asset.kind not in ('index','commodity_spot') and bool((candles.volume>0).any())
+    fields=('close','sma50','sma200','ema9','ema21','ema55','rsi','macd','macd_signal','bb_upper','bb_lower','atr','adx','obv','relative_volume','anchored_vwap','support','resistance')
+    technical={}
+    for k in fields:
+        v=float(row[k])
+        technical[k]=v if math.isfinite(v) and (volume_available or k not in ('obv','relative_volume','anchored_vwap')) else None
+    technical['macd_histogram']=technical['macd']-technical['macd_signal'] if technical['macd'] is not None and technical['macd_signal'] is not None else None
+    return {'technical':technical,'volume_available':volume_available,'bars':len(d),'analysis_scope':'price_only' if not volume_available else 'ohlcv','asset':asset.key,'timestamp':int(row.timestamp),'regime':row.regime,
+            'candidates':[k for k,v in s.items() if bool(v)] if volume_available else [],
             'security':None,'liquidity':None,'qualified':False}
 
 def research(asset,candles,**kwargs):
