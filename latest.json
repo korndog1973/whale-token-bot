@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T08:14:14.779311+00:00",
+  "generated_at": "2026-12-01T08:16:30.951795+00:00",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 43,
@@ -4574,10 +4574,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3673.350098,
+        "price": 3672.149902,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-01T08:14:02+00:00",
-        "age_seconds": 3.591521
+        "updated_at": "2026-12-01T08:16:02+00:00",
+        "age_seconds": 19.701469
       },
       "qualified": false
     }
