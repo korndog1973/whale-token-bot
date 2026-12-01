@@ -11,6 +11,15 @@ UNIVERSE += [(Asset(sym,venue,kind,currency,sym),'yahoo') for sym,venue,kind,cur
 ('GC=F','COMEX','futures_continuous','USD'),('SI=F','COMEX','futures_continuous','USD'),('CL=F','NYMEX','futures_continuous','USD')]]
 UNIVERSE += [(Asset(symbol, 'Kraken', 'crypto', 'USD', symbol+'USD'), 'kraken')
              for symbol in ('ADA', 'AVAX', 'DOT', 'LINK', 'XRP')]
+UNIVERSE += [(Asset(sym,venue,kind,currency,sym),'yahoo') for sym,venue,kind,currency in [
+('SHOP.TO','Toronto','equity','CAD'),('RY.TO','Toronto','equity','CAD'),
+('7203.T','Tokyo','equity','JPY'),('9984.T','Tokyo','equity','JPY'),
+('SAP.DE','Xetra','equity','EUR'),('ASML.AS','Amsterdam','equity','EUR'),
+('HSBA.L','London','equity','GBP'),('BHP.AX','ASX','equity','AUD'),
+('0700.HK','Hong Kong','equity','HKD'),('RELIANCE.NS','NSE','equity','INR'),
+('HG=F','COMEX','futures_continuous','USD'),('NG=F','NYMEX','futures_continuous','USD'),
+('ZW=F','CBOT','futures_continuous','USD'),('ZC=F','CBOT','futures_continuous','USD')]]
+UNIVERSE += [(Asset(s,'Kraken','crypto','USD',s+'USD'),'kraken') for s in ('DOGE','LTC','BCH','ATOM','UNI')]
 def snapshot(scanner=scan_universe):
     from datetime import datetime,timezone
     rows=scanner(UNIVERSE)
