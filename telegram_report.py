@@ -5,6 +5,42 @@ import re
 import urllib.request
 from pathlib import Path
 
+def readable_phase4(data, rows, directional):
+    names={'AAPL':'Apple','SPY':'S&P 500 ETF','MSFT':'Microsoft','NVDA':'Nvidia','NG=F':'Natural gas futures','HG=F':'Copper futures','^GSPC':'S&P 500 index','7203.T':'Toyota','XAUUSD':'Spot gold','BTC':'Bitcoin','ETH':'Ethereum','SOL':'Solana'}
+    def label(x):
+        parts=x['asset'].split(':')
+        symbol=parts[-2] if len(parts)>=4 else x['asset']
+        return f"{names[symbol]} ({symbol})" if symbol in names else symbol
+    def price(v):
+        return f"{v:,.2f}" if abs(v)>=1 else f"{v:.6g}"
+    lines=['🐋 Whale Token Bot | Phase 4','Research only • No orders','UTC: '+data['generated_at'],f"Daily coverage: {data['successful_assets']}/{len(rows)}"]
+    for side,emoji in [('LONG','🟢'),('SHORT','🔴')]:
+        key=side.lower()+'_score'
+        candidates=sorted([x for x in directional if x['directional']['direction']==side and x['directional'].get('plan')],key=lambda x:-x['directional'][key])
+        lines+=['',emoji+' '+side+' RESEARCH']
+        if not candidates:
+            lines.append('No eligible research setups')
+        for x in candidates[:3]:
+            q=x['directional']; p=q['plan']; score=q[key]
+            currency=x['asset'].split(':')[-1] if ':' in x['asset'] else ''
+            lines += ['',f"{label(x)} | {score}/100", 'Priority research' if score>=85 else 'Watch for confirmation',
+                      f"Entry: {price(p['entry_zone'][0])} – {price(p['entry_zone'][1])} {currency}",
+                      f"🛑 Stop: {price(p['stop'])}",
+                      '🎯 Targets: '+ ' / '.join(price(v) for v in p['targets']),
+                      'Reference reward/risk: 1R / 2R / 3R']
+            if side=='SHORT': lines.append('Short access not verified')
+        if len(candidates)>3: lines.append(f"+{len(candidates)-3} more in full snapshot")
+    blocked=sorted([x for x in directional if x['directional']['direction']=='NO TRADE'],key=lambda x:-max(x['directional']['long_score'],x['directional']['short_score']))
+    warnings=[label(x) for x in rows if x.get('error') or not x.get('directional')]
+    volatile=[label(x) for x in rows if (x.get('risk') or {}).get('elevated_volatility')]
+    lines+=['','📊 MARKET SUMMARY',f"NO TRADE: {len(blocked)}",f"Qualified: {sum(x.get('qualified') is True for x in rows)}"]
+    for x in blocked[:3]:
+        q=x['directional']
+        lines.append(f"Watch: {label(x)} | L {q['long_score']} / S {q['short_score']} | NO TRADE")
+    lines += ['Unavailable / unscored: '+(', '.join(warnings[:5]) or 'none')+(f" (+{len(warnings)-5} more)" if len(warnings)>5 else ''),
+              f"Elevated volatility: {len(volatile)} assets", 'Daily + weekly analysis. Scores are not probabilities. Full details in research snapshot.']
+    return '\n'.join(lines)
+
 def report(data):
     if data.get("mode") != "research_only" or data.get("order_execution") is not False:
         raise ValueError("Unexpected research mode")
@@ -19,17 +55,7 @@ def report(data):
     lines += ["Unscored / unavailable: " + (", ".join(warnings) or "none"), "Elevated volatility: " + (", ".join(volatile) or "none"), "Daily data; scores are not probabilities."]
     directional=[x for x in rows if x.get("directional")]
     if directional:
-        lines[0]="🐋 Whale Token Bot | Phase 4"
-        for side in ("LONG","SHORT"):
-            key=side.lower()+"_score"
-            lines.append(side+" research leaders:")
-            for x in sorted(directional,key=lambda x:-x["directional"][key])[:3]:
-                q=x["directional"]
-                lines.append(f"{x['asset']} {q[key]}/100 | {q['direction']}")
-                if q["direction"]==side and q["plan"]:
-                    p=q["plan"]
-                    lines.append(f"Zone {p['entry_zone']} Stop {p['stop']:.6g} Targets "+", ".join(f"{v:.6g}" for v in p["targets"])+" | reference R 1/2/3")
-        lines.append("NO TRADE: "+str(sum(x["directional"]["direction"]=="NO TRADE" for x in directional)))
+        return readable_phase4(data, rows, directional)
     return "\n".join(lines)
 
 def send(message):
