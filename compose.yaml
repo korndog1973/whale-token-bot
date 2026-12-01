@@ -1,0 +1,37 @@
+services:
+  dashboard:
+    build: .
+    env_file: .env
+    volumes: [state:/data]
+    restart: unless-stopped
+  webhook:
+    build: .
+    env_file: .env
+    environment:
+      TV_DB: /data/tv.db
+      TV_BIND: 0.0.0.0
+    command: ["python","tv_webhook.py"]
+    volumes: [state:/data]
+    restart: unless-stopped
+  worker:
+    build: .
+    env_file: .env
+    command: ["python","cloud_worker.py"]
+    volumes: [state:/data]
+    restart: unless-stopped
+  proxy:
+    image: caddy:2
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN}
+      DASHBOARD_USER: ${DASHBOARD_USER:?set DASHBOARD_USER}
+      DASHBOARD_HASH: ${DASHBOARD_HASH:?set DASHBOARD_HASH}
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+volumes:
+  state:
+  caddy_data:
+  caddy_config:
