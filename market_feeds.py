@@ -1,5 +1,7 @@
 """Explicit-symbol public daily data adapters; provider terms apply."""
 import io,re,time,os
+import lzma
+import struct
 import pandas as pd
 import requests
 from historical_data import normalize
@@ -20,6 +22,22 @@ def stooq(asset,cache=None):
     if out.empty: raise ValueError('No completed bars')
     if cache is not None: cache.save('stooq',asset.key,86400,out)
     return out
+
+def dukascopy_spot():
+    year = pd.Timestamp.now(tz='UTC').year
+    rows = []
+    for archive_year in (year - 1, year):
+        url = f'https://datafeed.dukascopy.com/datafeed/XAUUSD/{archive_year}/BID_candles_day_1.bi5'
+        response = requests.get(url, timeout=15)
+        response.raise_for_status()
+        origin = int(pd.Timestamp(year=archive_year, month=1, day=1, tz='UTC').timestamp())
+        for offset, opening, close, low, high, activity in struct.iter_unpack(
+            '>5If', lzma.decompress(response.content)
+        ):
+            if activity > 0 and offset < 366 * 86400:
+                rows.append([origin + offset, opening / 1000, high / 1000,
+                             low / 1000, close / 1000, 0])
+    return normalize(rows, 86400)
 
 def fetch_asset(asset,source,cache=None):
     if source=='stooq': return stooq(asset,cache)
@@ -59,6 +77,8 @@ def fetch_with_fallback(asset,source,cache=None,now=None):
         providers.append(('coinbase',lambda:coinbase(asset)))
     if source=='stooq' and asset.currency=='USD' and (asset.symbol,asset.venue,asset.kind,asset.provider_symbol.lower()) in [('AAPL','NASDAQ','equity','aapl.us'),('SPY','NYSEARCA','etf','spy.us'),('XAUUSD','spot','commodity_spot','xauusd')]:
         providers.append(('yahoo',lambda:yahoo(asset)))
+        if asset.kind == 'commodity_spot':
+            providers.append(('dukascopy_spot_bid', dukascopy_spot))
     attempts=[]
     for name,fn in providers:
         try:
