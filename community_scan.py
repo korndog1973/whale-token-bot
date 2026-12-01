@@ -6,7 +6,7 @@ UNIVERSE=[(Asset('AAPL','NASDAQ','equity','USD','aapl.us'),'stooq'),(Asset('SPY'
 def snapshot(scanner=scan_universe):
     from datetime import datetime,timezone
     rows=scanner(UNIVERSE)
-    allowed=('asset','timestamp','regime','candidates','ranking_score','error')
+    allowed=('asset','timestamp','regime','candidates','ranking_score','error','provider','attempts')
     results=[dict({k:r[k] for k in allowed if k in r},qualified=False) for r in rows]
     return {'schema_version':1,'generated_at':datetime.now(timezone.utc).isoformat(),
             'mode':'research_only','order_execution':False,
