@@ -12,5 +12,9 @@ def test_price_only():
     assert r['technical']['resistance']==max(d.high.iloc[-21:-1])
     assert r['qualified'] is False and not r['candidates']
 def test_expanded_universe():
-    assert len(UNIVERSE)==25
-    assert len({a.key for a,s in UNIVERSE})==25
+    assets = [a for a, _ in UNIVERSE]
+    assert len({a.key for a in assets}) == len(assets)
+    assert {'QQQ', 'SPY', '^GSPC', '^KS11', '^HSI', '^N225', '^FTSE'} <= {a.symbol for a in assets}
+    assert {'BTC', 'ETH', 'SOL', 'ADA', 'AVAX', 'DOT', 'LINK', 'XRP', 'DOGE', 'LTC', 'BCH', 'ATOM', 'UNI'} <= {
+        a.symbol for a in assets if a.kind == 'crypto'
+    }
