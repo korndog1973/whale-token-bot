@@ -22,6 +22,14 @@ UNIVERSE += [(Asset(sym,venue,kind,currency,sym),'yahoo') for sym,venue,kind,cur
 ('HG=F','COMEX','futures_continuous','USD'),('NG=F','NYMEX','futures_continuous','USD'),
 ('ZW=F','CBOT','futures_continuous','USD'),('ZC=F','CBOT','futures_continuous','USD')]]
 UNIVERSE += [(Asset(s,'Kraken','crypto','USD',s+'USD'),'kraken') for s in ('DOGE','LTC','BCH','ATOM','UNI')]
+UNIVERSE += [(Asset(s, 'Kraken', 'crypto', 'USD', s+'USD'), 'kraken')
+             for s in ('ZEC', 'XLM', 'AAVE', 'NEAR', 'FIL', 'ALGO')]
+UNIVERSE += [(Asset(s, 'NASDAQ', 'equity', 'USD', s), 'yahoo')
+             for s in ('GOOGL', 'AMZN', 'AMD', 'TSLA', 'META', 'AVGO')]
+UNIVERSE += [(Asset(s, venue, 'futures_continuous', currency, s), 'yahoo')
+             for s, venue, currency in [('BZ=F', 'NYMEX', 'USD'), ('PL=F', 'NYMEX', 'USD'),
+                                        ('PA=F', 'NYMEX', 'USD'), ('ZS=F', 'CBOT', 'US cents')]]
+
 def snapshot(scanner=scan_universe):
     from datetime import datetime,timezone
     rows=scanner(UNIVERSE)

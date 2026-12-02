@@ -45,6 +45,10 @@ def scan(asset,candles):
     for k in fields:
         v=float(row[k])
         technical[k]=v if math.isfinite(v) and (volume_available or k not in ('obv','relative_volume','anchored_vwap')) else None
+    closes = candles.loc[candles.timestamp <= row.timestamp, 'close'].tail(2)
+    previous = float(closes.iloc[0]) if len(closes) == 2 else 0
+    technical['daily_change_pct'] = ((technical['close'] - previous) / abs(previous) * 100
+                                     if technical['close'] is not None and previous and math.isfinite(previous) else None)
     recent = candles.volume.tail(21)
     baseline = recent.iloc[:-1].mean() if len(recent) == 21 and recent.notna().all() else 0
     ratio = float(recent.iloc[-1] / baseline) if volume_available and baseline > 0 else None
