@@ -1,5 +1,8 @@
 name: Community market scan
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/community-scan.yml']
   workflow_dispatch:
   schedule:
     - cron: '17 */6 * * *'
@@ -21,11 +24,17 @@ jobs:
       - run: python community_scan.py
       - name: Restore paper ledger
         run: |
+          data_dir="$RUNNER_TEMP/research-data"
           if git ls-remote --exit-code --heads origin research-data; then
-            git fetch origin research-data
-            if git cat-file -e FETCH_HEAD:paper-ledger.json; then
-              git show FETCH_HEAD:paper-ledger.json > paper-ledger.json
+            git fetch origin refs/heads/research-data
+            git worktree add --detach "$data_dir" FETCH_HEAD
+            if [ -f "$data_dir/paper-ledger.json" ]; then
+              cp "$data_dir/paper-ledger.json" paper-ledger.json
             fi
+          elif [ "$?" -eq 2 ]; then
+            git worktree add --orphan -b research-data "$data_dir"
+          else
+            exit 1
           fi
       - name: Test and advance paper portfolio
         run: |
@@ -39,26 +48,16 @@ jobs:
         continue-on-error: true
       - name: Publish latest research snapshot to dedicated branch
         run: |
-          cp scan-results.json "$RUNNER_TEMP/scan-results.json"
-          cp paper-ledger.json "$RUNNER_TEMP/paper-ledger.json"
-          cp paper-events.json "$RUNNER_TEMP/paper-events.json"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin research-data; then
-            git fetch origin research-data
-            git switch -C research-data FETCH_HEAD
-          else
-            git switch --orphan research-data
+          data_dir="$RUNNER_TEMP/research-data"
+          cp scan-results.json "$data_dir/latest.json"
+          cp paper-ledger.json "$data_dir/paper-ledger.json"
+          git -C "$data_dir" add latest.json paper-ledger.json
+          if ! git -C "$data_dir" diff --cached --quiet; then
+            git -C "$data_dir" -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Publish research snapshot"
+            git -C "$data_dir" push origin HEAD:refs/heads/research-data
           fi
-          cp "$RUNNER_TEMP/scan-results.json" latest.json
-          cp "$RUNNER_TEMP/paper-ledger.json" paper-ledger.json
-          git add latest.json paper-ledger.json
-          git commit -m "Publish research snapshot"
-          git push origin HEAD:research-data
-          git switch --detach "$GITHUB_SHA"
-          cp "$RUNNER_TEMP/scan-results.json" scan-results.json
-          cp "$RUNNER_TEMP/paper-ledger.json" paper-ledger.json
-          cp "$RUNNER_TEMP/paper-events.json" paper-events.json
       - name: Publish paper updates
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
