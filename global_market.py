@@ -45,6 +45,12 @@ def scan(asset,candles):
     for k in fields:
         v=float(row[k])
         technical[k]=v if math.isfinite(v) and (volume_available or k not in ('obv','relative_volume','anchored_vwap')) else None
+    recent = candles.volume.tail(21)
+    baseline = recent.iloc[:-1].mean() if len(recent) == 21 and recent.notna().all() else 0
+    ratio = float(recent.iloc[-1] / baseline) if volume_available and baseline > 0 else None
+    technical['daily_volume'] = float(recent.iloc[-1]) if volume_available and pd.notna(recent.iloc[-1]) else None
+    technical['volume_vs_prior_20'] = ratio
+    technical['high_volume'] = ratio >= 1.5 if ratio is not None else None
     technical['macd_histogram']=technical['macd']-technical['macd_signal'] if technical['macd'] is not None and technical['macd_signal'] is not None else None
     return {'technical':technical,'volume_available':volume_available,'bars':len(d),'analysis_scope':'price_only' if not volume_available else 'ohlcv','asset':asset.key,'timestamp':int(row.timestamp),'regime':row.regime,
             'candidates':[k for k,v in s.items() if bool(v)] if volume_available else [],

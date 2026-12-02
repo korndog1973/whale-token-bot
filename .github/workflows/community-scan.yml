@@ -5,14 +5,38 @@ on:
     paths: ['.github/workflows/community-scan.yml']
   workflow_dispatch:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '0 0 * * *'
+    - cron: '0 1 * * 1-5'
+    - cron: '30 1 * * 1-5'
+    - cron: '0 8 * * 1-5'
+      timezone: Europe/London
+    - cron: '30 9 * * 1-5'
+      timezone: America/New_York
 permissions:
   contents: write
 concurrency:
   group: community-scan
   cancel-in-progress: false
 jobs:
+  session:
+    runs-on: ubuntu-latest
+    outputs:
+      sessions: ${{ steps.calendar.outputs.sessions }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'exchange-calendars>=4.13,<5'
+      - id: calendar
+        env:
+          SCAN_CRON: ${{ github.event.schedule }}
+        run: python market_sessions.py
   scan:
+    needs: session
+    if: needs.session.outputs.sessions != ''
+    env:
+      SCAN_SESSIONS: ${{ needs.session.outputs.sessions }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -38,7 +62,7 @@ jobs:
           fi
       - name: Test and advance paper portfolio
         run: |
-          python -m pytest -q test_paper_phase5.py
+          python -m pytest -q test_paper_phase5.py test_market_sessions.py
           python paper_runner.py
       - name: Send Telegram research report
         env:
