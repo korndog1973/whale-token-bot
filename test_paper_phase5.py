@@ -35,3 +35,27 @@ def test_partial_targets():
     assert t['hits']==[0,1,2]
     assert metrics(l)['win_rate']==1
     assert metrics(l)['net_profit']>0
+
+
+def test_us_session_replays_preopen_signal_without_filling_after_open_signal():
+    from datetime import datetime, timezone
+    from global_market import Asset
+    from paper_runner import bar_times
+
+    def stamp(date):
+        return datetime.fromisoformat(date).replace(tzinfo=timezone.utc).timestamp()
+
+    stock = Asset('TEST', 'NASDAQ', 'equity', 'USD', 'TEST')
+    start, end = bar_times(stock, stamp('2026-12-01'))
+    assert (start.hour, start.minute, end.hour) == (14, 30, 21)
+    for hour, expected in [(8, 'open'), (16, 'pending')]:
+        ledger = new_ledger()
+        queue(ledger, row(), f'2026-12-01T{hour:02}:00:00+00:00')
+        trade = ledger['trades'][0]
+        advance(ledger, trade, dict(start=start.isoformat(), end=end.isoformat(),
+                                     open=100, high=105, low=99, close=102))
+        assert trade['status'] == expected
+    assert bar_times(stock, stamp('2026-11-26')) is None
+    assert bar_times(stock, stamp('2026-11-27'))[1].hour == 18
+    crypto = Asset('BTC', 'Kraken', 'crypto', 'USD', 'XBTUSD')
+    assert bar_times(crypto, stamp('2026-12-01'))[0].hour == 0
