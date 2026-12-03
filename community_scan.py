@@ -5,6 +5,7 @@ from global_market import Asset
 from opportunity_scanner import scan_universe
 UNIVERSE=[(Asset('AAPL','NASDAQ','equity','USD','aapl.us'),'stooq'),(Asset('SPY','NYSEARCA','etf','USD','spy.us'),'stooq'),(Asset('BTC','Kraken','crypto','USD','XBTUSD'),'kraken'),(Asset('ETH','Kraken','crypto','USD','ETHUSD'),'kraken'),(Asset('SOL','Kraken','crypto','USD','SOLUSD'),'kraken'),(Asset('XAUUSD','spot','commodity_spot','USD','xauusd'),'stooq')]
 UNIVERSE += [(Asset(sym,venue,kind,currency,sym),'yahoo') for sym,venue,kind,currency in [
+('UMAC','NYSE American','equity','USD'),
 ('MSFT','NASDAQ','equity','USD'),('NVDA','NASDAQ','equity','USD'),('QQQ','NASDAQ','etf','USD'),
 ('GLD','NYSEARCA','etf','USD'),('SLV','NYSEARCA','etf','USD'),('USO','NYSEARCA','etf','USD'),
 ('EWJ','NYSEARCA','etf','USD'),('EWG','NYSEARCA','etf','USD'),
