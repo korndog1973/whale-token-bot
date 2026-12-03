@@ -2,18 +2,20 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from paper_phase5 import new_ledger, queue, advance, metrics
-from community_scan import UNIVERSE
+from community_scan import UNIVERSE, RETIRED_CRYPTO
 from market_feeds import fetch_with_fallback
 
 def run(state, snapshot, fetch=fetch_with_fallback):
     assets={a.key:(a,s) for a,s in UNIVERSE}
+    position_feeds = {a.key: (a, s) for a, s in RETIRED_CRYPTO}
+    position_feeds.update(assets)
     before=len(state['events'])
     for t in state['trades']:
         if t['status'] not in ('pending','open'):
             continue
-        if t['asset'] not in assets:
+        if t['asset'] not in position_feeds:
             continue
-        a,s=assets[t['asset']]
+        a,s=position_feeds[t['asset']]
         try:
             d=fetch(a,s)
         except Exception:
