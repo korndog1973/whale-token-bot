@@ -1,6 +1,6 @@
 {
   "initial": 10000.0,
-  "cash": 10000.0,
+  "cash": 9989.327272099783,
   "trades": [
     {
       "asset": "equity:NASDAQ:AAPL:USD",
@@ -19,8 +19,8 @@
         384.3428519112723,
         399.5142778669085
       ],
-      "status": "pending",
-      "last_bar": "2026-12-01T08:43:50.358681+00:00",
+      "status": "expired",
+      "last_bar": "2026-12-01T21:00:00+00:00",
       "hits": [],
       "net": 0.0,
       "provider": "yahoo"
@@ -42,11 +42,15 @@
         668.1057041713169,
         635.6985648018973
       ],
-      "status": "pending",
-      "last_bar": "2026-12-01T08:43:50.358681+00:00",
+      "status": "open",
+      "last_bar": "2026-12-02T21:00:00+00:00",
       "hits": [],
-      "net": 0.0,
-      "provider": "yahoo"
+      "net": -3.4414722588393336,
+      "provider": "yahoo",
+      "entry": 735.52001953125,
+      "entry_time": "2026-12-01T14:30:00+00:00",
+      "quantity": 3.1193098465061477,
+      "remaining": 3.1193098465061477
     },
     {
       "asset": "etf:NYSEARCA:GLD:USD",
@@ -65,11 +69,15 @@
         297.39856392996654,
         280.0228489467076
       ],
-      "status": "pending",
-      "last_bar": "2026-12-01T08:43:50.358681+00:00",
+      "status": "open",
+      "last_bar": "2026-12-02T21:00:00+00:00",
       "hits": [],
-      "net": 0.0,
-      "provider": "yahoo"
+      "net": -2.8745139948200804,
+      "provider": "yahoo",
+      "entry": 333.1700134277344,
+      "entry_time": "2026-12-01T14:30:00+00:00",
+      "quantity": 5.751846162557026,
+      "remaining": 5.751846162557026
     },
     {
       "asset": "etf:NYSEARCA:EWG:USD",
@@ -88,11 +96,15 @@
         37.40857369559152,
         36.002859933035715
       ],
-      "status": "pending",
-      "last_bar": "2026-12-01T08:43:50.358681+00:00",
+      "status": "open",
+      "last_bar": "2026-12-02T21:00:00+00:00",
       "hits": [],
-      "net": 0.0,
-      "provider": "yahoo"
+      "net": -4.356741646558041,
+      "provider": "yahoo",
+      "entry": 40.36000061035156,
+      "entry_time": "2026-12-01T14:30:00+00:00",
+      "quantity": 71.96467757965661,
+      "remaining": 71.96467757965661
     },
     {
       "asset": "etf:NYSEARCA:SLV:USD",
@@ -111,22 +123,96 @@
         31.151428767613,
         27.32714353288923
       ],
-      "status": "pending",
-      "last_bar": "2026-12-01T08:43:50.358681+00:00",
+      "status": "expired",
+      "last_bar": "2026-12-01T21:00:00+00:00",
       "hits": [],
       "net": 0.0,
       "provider": "yahoo"
+    },
+    {
+      "asset": "equity:NASDAQ:TSLA:USD",
+      "side": "LONG",
+      "score": 85,
+      "signal_bar": 1796169600,
+      "signal_time": "2026-12-03T08:39:17.547963+00:00",
+      "zone": [
+        419.6916046142578,
+        429.48838806152344
+      ],
+      "stop": 385.4028625488281,
+      "original_stop": 385.4028625488281,
+      "targets": [
+        463.7771301269531,
+        502.9642639160156,
+        542.1513977050781
+      ],
+      "status": "pending",
+      "last_bar": "2026-12-03T08:39:17.547963+00:00",
+      "hits": [],
+      "net": 0.0,
+      "provider": "yahoo"
+    },
+    {
+      "asset": "crypto:Kraken:XRP:USD",
+      "side": "SHORT",
+      "score": 85,
+      "signal_bar": 1796169600,
+      "signal_time": "2026-12-03T08:39:17.547963+00:00",
+      "zone": [
+        0.9135533928571429,
+        0.9387066071428571
+      ],
+      "stop": 1.0267428571428572,
+      "original_stop": 1.0267428571428572,
+      "targets": [
+        0.8255171428571428,
+        0.7249042857142857,
+        0.6242914285714285
+      ],
+      "status": "pending",
+      "last_bar": "2026-12-03T08:39:17.547963+00:00",
+      "hits": [],
+      "net": 0.0,
+      "provider": "kraken"
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "asset": "etf:NYSEARCA:SPY:USD",
+      "signal_time": "2026-12-01T08:43:50.358681+00:00",
+      "kind": "ENTRY",
+      "bar_end": "2026-12-01T21:00:00+00:00",
+      "price": 735.52001953125,
+      "quantity": 3.1193098465061477,
+      "net": -3.4414722588393336
+    },
+    {
+      "asset": "etf:NYSEARCA:GLD:USD",
+      "signal_time": "2026-12-01T08:43:50.358681+00:00",
+      "kind": "ENTRY",
+      "bar_end": "2026-12-01T21:00:00+00:00",
+      "price": 333.1700134277344,
+      "quantity": 5.751846162557026,
+      "net": -2.8745139948200804
+    },
+    {
+      "asset": "etf:NYSEARCA:EWG:USD",
+      "signal_time": "2026-12-01T08:43:50.358681+00:00",
+      "kind": "ENTRY",
+      "bar_end": "2026-12-01T21:00:00+00:00",
+      "price": 40.36000061035156,
+      "quantity": 71.96467757965661,
+      "net": -4.356741646558041
+    }
+  ],
   "peak": 10000.0,
-  "drawdown": 0.0,
+  "drawdown": 0.0010672727900217069,
   "metrics": {
-    "realized_balance": 10000.0,
-    "net_profit": 0.0,
+    "realized_balance": 9989.327272099783,
+    "net_profit": -10.672727900217069,
     "closed": 0,
     "win_rate": null,
-    "realized_drawdown": 0.0,
+    "realized_drawdown": 0.0010672727900217069,
     "target_hits": {
       "1": 0,
       "2": 0,
