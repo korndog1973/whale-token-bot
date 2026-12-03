@@ -1,5 +1,6 @@
 """Public-safe, stateless research dashboard. No account secrets or private databases."""
 import streamlit as st
+from etf_flows import show_etf_flows
 from dollar_context import show_dollar_context
 import pandas as pd
 from community_scan import UNIVERSE
@@ -16,6 +17,7 @@ def prices(i):
 def ranking():
     return scan_universe(UNIVERSE)
 show_dollar_context()
+show_etf_flows()
 i=st.selectbox('Market',range(len(UNIVERSE)),format_func=lambda i:UNIVERSE[i][0].key)
 if st.button('Load daily chart'):
     try:
