@@ -1,5 +1,6 @@
 """Public-safe, stateless research dashboard. No account secrets or private databases."""
 import streamlit as st
+from dollar_context import show_dollar_context
 import pandas as pd
 from community_scan import UNIVERSE
 from market_feeds import fetch_with_fallback
@@ -14,6 +15,7 @@ def prices(i):
 @st.cache_data(ttl=3600)
 def ranking():
     return scan_universe(UNIVERSE)
+show_dollar_context()
 i=st.selectbox('Market',range(len(UNIVERSE)),format_func=lambda i:UNIVERSE[i][0].key)
 if st.button('Load daily chart'):
     try:
