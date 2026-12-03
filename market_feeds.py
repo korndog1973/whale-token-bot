@@ -81,7 +81,10 @@ def coinbase(asset):
     r.raise_for_status()
     return normalize([[t,o,h,l,c,v] for t,l,h,o,c,v in r.json()],86400)
 def yahoo(asset):
-    symbol=YAHOO[asset.symbol]
+    if asset.kind == 'crypto' and asset.venue == 'Yahoo':
+        symbol = {'GRVT': 'GRVT-USD', 'BP': 'BP39686-USD'}[asset.symbol]
+    else:
+        symbol = YAHOO[asset.symbol]
     r=requests.get(f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}',params={'range':'2y','interval':'1d'},headers={'User-Agent':'Mozilla/5.0'},timeout=25)
     r.raise_for_status()
     d=r.json()['chart']['result'][0]

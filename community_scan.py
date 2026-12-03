@@ -12,7 +12,7 @@ UNIVERSE += [(Asset(sym,venue,kind,currency,sym),'yahoo') for sym,venue,kind,cur
 ('^GSPC','S&P','index','USD'),('^N225','Tokyo','index','JPY'),('^FTSE','London','index','GBP'),
 ('GC=F','COMEX','futures_continuous','USD'),('SI=F','COMEX','futures_continuous','USD'),('CL=F','NYMEX','futures_continuous','USD')]]
 UNIVERSE += [(Asset(symbol, 'Kraken', 'crypto', 'USD', symbol+'USD'), 'kraken')
-             for symbol in ('ADA', 'AVAX', 'DOT', 'LINK', 'XRP')]
+             for symbol in ('HYPE', 'AVAX', 'DRV', 'LINK', 'XRP')]
 UNIVERSE += [(Asset(sym,venue,kind,currency,sym),'yahoo') for sym,venue,kind,currency in [
 ('SHOP.TO','Toronto','equity','CAD'),('RY.TO','Toronto','equity','CAD'),
 ('7203.T','Tokyo','equity','JPY'),('9984.T','Tokyo','equity','JPY'),
@@ -21,14 +21,21 @@ UNIVERSE += [(Asset(sym,venue,kind,currency,sym),'yahoo') for sym,venue,kind,cur
 ('0700.HK','Hong Kong','equity','HKD'),('RELIANCE.NS','NSE','equity','INR'),
 ('HG=F','COMEX','futures_continuous','USD'),('NG=F','NYMEX','futures_continuous','USD'),
 ('ZW=F','CBOT','futures_continuous','USD'),('ZC=F','CBOT','futures_continuous','USD')]]
-UNIVERSE += [(Asset(s,'Kraken','crypto','USD',s+'USD'),'kraken') for s in ('DOGE','LTC','BCH','ATOM','UNI')]
+UNIVERSE += [(Asset(s,'Kraken','crypto','USD',s+'USD'),'kraken') for s in ('LTC','ATOM','UNI')]
 UNIVERSE += [(Asset(s, 'Kraken', 'crypto', 'USD', s+'USD'), 'kraken')
-             for s in ('ZEC', 'XLM', 'AAVE', 'NEAR', 'FIL', 'ALGO')]
+             for s in ('ZEC', 'XLM', 'AAVE', 'NEAR', 'FIL')]
 UNIVERSE += [(Asset(s, 'NASDAQ', 'equity', 'USD', s), 'yahoo')
              for s in ('GOOGL', 'AMZN', 'AMD', 'TSLA', 'META', 'AVGO')]
 UNIVERSE += [(Asset(s, venue, 'futures_continuous', currency, s), 'yahoo')
              for s, venue, currency in [('BZ=F', 'NYMEX', 'USD'), ('PL=F', 'NYMEX', 'USD'),
                                         ('PA=F', 'NYMEX', 'USD'), ('ZS=F', 'CBOT', 'US cents')]]
+
+UNIVERSE += [(Asset(symbol, 'Yahoo', 'crypto', 'USD', ticker), 'yahoo')
+             for symbol, ticker in [('GRVT', 'GRVT-USD'), ('BP', 'BP39686-USD')]]
+
+# Existing paper trades keep their original feed until they close.
+RETIRED_CRYPTO = [(Asset(symbol, 'Kraken', 'crypto', 'USD', symbol+'USD'), 'kraken')
+                  for symbol in ('ADA', 'DOT', 'DOGE', 'BCH', 'ALGO')]
 
 def snapshot(scanner=scan_universe):
     from datetime import datetime,timezone

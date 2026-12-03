@@ -15,6 +15,7 @@ def test_expanded_universe():
     assets = [a for a, _ in UNIVERSE]
     assert len({a.key for a in assets}) == len(assets)
     assert {'QQQ', 'SPY', '^GSPC', '^KS11', '^HSI', '^N225', '^FTSE'} <= {a.symbol for a in assets}
-    assert {'BTC', 'ETH', 'SOL', 'ADA', 'AVAX', 'DOT', 'LINK', 'XRP', 'DOGE', 'LTC', 'BCH', 'ATOM', 'UNI'} <= {
-        a.symbol for a in assets if a.kind == 'crypto'
-    }
+    crypto = {a.symbol for a in assets if a.kind == 'crypto'}
+    assert {'BTC', 'ETH', 'SOL', 'HYPE', 'DRV', 'GRVT', 'BP', 'ZEC',
+            'AVAX', 'LINK', 'XRP', 'LTC', 'ATOM', 'UNI'} <= crypto
+    assert not crypto.intersection({'ADA', 'DOT', 'DOGE', 'BCH', 'ALGO'})
