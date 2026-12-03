@@ -1,6 +1,7 @@
 import os
 import pandas as pd
 import streamlit as st
+from dollar_context import show_dollar_context
 from global_market import Asset
 from historical_data import Cache
 from market_feeds import fetch_asset
@@ -26,6 +27,7 @@ def show(fn):
 
 page=st.sidebar.radio('Command center',['Markets & watchlist','Opportunity scanner','TradingView alerts','Whale tracker','Fundamentals & institutions','Macro & commodities','Paper portfolio','Backtest laboratory'])
 if page=='Markets & watchlist':
+    show_dollar_context()
     with st.form('watch'):
         symbol=st.text_input('Symbol','AAPL'); venue=st.text_input('Venue','NASDAQ')
         kind=st.selectbox('Asset class',['equity','crypto','commodity_spot','etf','index'])
