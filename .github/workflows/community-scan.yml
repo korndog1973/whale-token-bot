@@ -62,7 +62,7 @@ jobs:
           fi
       - name: Test and advance paper portfolio
         run: |
-          python -m pytest -q test_paper_phase5.py test_market_sessions.py
+          python -m pytest -q test_paper_phase5.py test_market_sessions.py test_slot_study.py
           python paper_runner.py
       - name: Send Telegram research report
         env:
