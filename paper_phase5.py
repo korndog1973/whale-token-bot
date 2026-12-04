@@ -6,25 +6,61 @@ FEE = .0015
 def new_ledger():
     return dict(initial=10000., cash=10000., trades=[], events=[], peak=10000., drawdown=0.)
 
-def queue(ledger, row, generated_at):
+def candidate(row, generated_at):
     q = row.get('directional') or {}
     side = q.get('direction')
     p = q.get('plan')
     asset = row['asset']
     if row.get('error') or not asset.endswith(':USD') or side not in ('LONG','SHORT') or not p:
-        return False
+        return None
     score = q.get(side.lower()+'_score',0)
     if score <= 76:
-        return False
-    active = [t for t in ledger['trades'] if t['status'] in ('pending','open')]
-    if len(active)>=5 or any(t['asset']==asset for t in active):
-        return False
-    if any(t['asset']==asset and t['signal_bar']==row['timestamp'] for t in ledger['trades']):
-        return False
-    ledger['trades'].append(dict(asset=asset,side=side,score=score,signal_bar=row['timestamp'],
+        return None
+    return dict(asset=asset,side=side,score=score,signal_bar=row['timestamp'],
         signal_time=generated_at,zone=p['entry_zone'],stop=p['stop'],original_stop=p['stop'],
-        targets=p['targets'],status='pending',last_bar=generated_at,hits=[],net=0.))
+        targets=p['targets'],status='pending',last_bar=generated_at,hits=[],net=0.)
+
+
+def admission(ledger, trade, reserve_slots=True):
+    trades = ledger['trades']
+    if any(t['asset'] == trade['asset'] and t['signal_bar'] == trade['signal_bar'] for t in trades):
+        return 'duplicate'
+    active = [t for t in trades if t['status'] in ('open', 'pending')]
+    if any(t['asset'] == trade['asset'] for t in active):
+        return 'asset active'
+    if reserve_slots and len(active) >= 5:
+        return 'slots full'
+    return 'accepted'
+
+
+def queue(ledger, row, generated_at):
+    trade = candidate(row, generated_at)
+    if trade is None or admission(ledger, trade) != 'accepted':
+        return False
+    ledger['trades'].append(trade)
     return True
+
+def enter(ledger, t, o, start, bar_end):
+    s = 1 if t['side'] == 'LONG' else -1
+    if not t['zone'][0]<=o<=t['zone'][1]:
+        t['status']='expired'
+        return
+    risk=s*(o-t['stop'])
+    if risk<=0 or any(s*(v-o)<=0 for v in t['targets']):
+        t['status']='expired'
+        return
+    reserved=sum(x.get('remaining',0)*x.get('entry',0) for x in ledger['trades'] if x['status']=='open')
+    qty=min(max(0,ledger['cash'])*.01/(risk+FEE*(o+t['stop'])),
+            max(0,ledger['cash']-reserved)/(o*(1+FEE)))
+    if qty<=0:
+        t['status']='expired'
+        return
+    fee=qty*o*FEE
+    t.update(status='open',entry=o,entry_time=start,quantity=qty,remaining=qty,net=-fee)
+    ledger['cash']-=fee
+    ledger['events'].append(dict(asset=t['asset'], signal_time=t['signal_time'], kind='ENTRY',
+                                 bar_end=bar_end, price=o, quantity=qty, net=-fee))
+
 
 def advance(ledger,t,bar):
     """Bar has ISO UTC start/end, open/high/low/close; completed bars only.
@@ -40,23 +76,9 @@ def advance(ledger,t,bar):
         ledger['events'].append(dict(asset=t['asset'],signal_time=t['signal_time'],kind=kind,
             bar_end=bar['end'],price=price,quantity=qty,net=net))
     if t['status']=='pending':
-        if not t['zone'][0]<=o<=t['zone'][1]:
-            t['status']='expired'
+        enter(ledger, t, o, bar['start'], bar['end'])
+        if t['status'] != 'open':
             return
-        risk=s*(o-t['stop'])
-        if risk<=0 or any(s*(v-o)<=0 for v in t['targets']):
-            t['status']='expired'
-            return
-        reserved=sum(x.get('remaining',0)*x.get('entry',0) for x in ledger['trades'] if x['status']=='open')
-        qty=min(max(0,ledger['cash'])*.01/(risk+FEE*(o+t['stop'])),
-                max(0,ledger['cash']-reserved)/(o*(1+FEE)))
-        if qty<=0:
-            t['status']='expired'
-            return
-        fee=qty*o*FEE
-        t.update(status='open',entry=o,entry_time=bar['start'],quantity=qty,remaining=qty,net=-fee)
-        ledger['cash']-=fee
-        event('ENTRY',o,qty,-fee)
     def exit_part(kind,price,qty):
         net=qty*(s*(price-t['entry'])-price*FEE)
         t['net']+=net
