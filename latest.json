@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-04T02:25:09.670590+00:00",
-  "sessions": "XHKG",
+  "generated_at": "2026-12-04T02:29:33.093576+00:00",
+  "sessions": "On demand",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 60,
@@ -6449,8 +6449,8 @@
         },
         {
           "provider": "dukascopy_spot_bid",
-          "error": "HTTPError",
-          "http_status": 429,
+          "error": "ConnectTimeout",
+          "http_status": null,
           "reason": null
         },
         {
@@ -6469,10 +6469,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3724.679932,
+        "price": 3721.360107,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-04T02:24:44+00:00",
-        "age_seconds": 12.149495
+        "updated_at": "2026-12-04T02:29:14+00:00",
+        "age_seconds": 4.138653
       },
       "qualified": false
     },

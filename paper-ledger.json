@@ -218,5 +218,77 @@
       "2": 0,
       "3": 0
     }
+  },
+  "slot_study": {
+    "started": "2026-12-04T02:29:33.093576+00:00",
+    "next_day": "2026-12-04",
+    "signals": [
+      {
+        "asset": "etf:NYSEARCA:GLD:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1796169600,
+        "signal_time": "2026-12-04T02:29:33.093576+00:00",
+        "zone": [
+          333.3335745675223,
+          337.48643275669644
+        ],
+        "stop": 352.0214364188058,
+        "original_stop": 352.0214364188058,
+        "targets": [
+          318.79857090541293,
+          302.18713814871654,
+          285.5757053920201
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-04T02:29:33.093576+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "asset active"
+      },
+      {
+        "asset": "etf:NYSEARCA:EWG:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1796169600,
+        "signal_time": "2026-12-04T02:29:33.093576+00:00",
+        "zone": [
+          40.37107236044748,
+          40.70892947060721
+        ],
+        "stop": 41.89142935616629,
+        "original_stop": 41.89142935616629,
+        "targets": [
+          39.188572474888396,
+          37.83714403424944,
+          36.48571559361049
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-04T02:29:33.093576+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "asset active"
+      }
+    ],
+    "waiting": [],
+    "reserved": {
+      "initial": 10000.0,
+      "cash": 10000.0,
+      "trades": [],
+      "events": [],
+      "peak": 10000.0,
+      "drawdown": 0.0
+    },
+    "at_open": {
+      "initial": 10000.0,
+      "cash": 10000.0,
+      "trades": [],
+      "events": [],
+      "peak": 10000.0,
+      "drawdown": 0.0
+    },
+    "blocked": []
   }
 }
