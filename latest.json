@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-07T10:21:40.766925+00:00",
-  "sessions": "XHKG",
+  "generated_at": "2026-12-07T21:39:51.343531+00:00",
+  "sessions": "XLON, XETR",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 60,
@@ -311,6 +311,114 @@
       "qualified": false
     },
     {
+      "asset": "equity:ASX:BHP.AX:AUD",
+      "timestamp": 1796515200,
+      "regime": "range",
+      "candidates": [],
+      "ranking_score": 45,
+      "provider": "yahoo",
+      "attempts": [],
+      "technical": {
+        "close": 57.849998474121094,
+        "sma50": 57.843400115966794,
+        "sma200": 58.576900024414066,
+        "ema9": 56.22012217519989,
+        "ema21": 56.10362541675251,
+        "ema55": 57.66138625259983,
+        "rsi": 55.97579494471994,
+        "macd": -0.29752329574176173,
+        "macd_signal": -0.8748213457000196,
+        "bb_upper": 61.0916648944558,
+        "bb_lower": 50.445335761672126,
+        "atr": 1.4952629267961395,
+        "adx": 17.306563858729092,
+        "obv": 144391096.0,
+        "relative_volume": 0.7978492266579182,
+        "anchored_vwap": 48.307634075244,
+        "support": 50.939998626708984,
+        "resistance": 60.47999954223633,
+        "daily_change_pct": 1.3312284454403744,
+        "daily_volume": 7664819.0,
+        "volume_vs_prior_20": 0.7978492266579182,
+        "high_volume": false,
+        "macd_histogram": 0.5772980499582578
+      },
+      "volume_available": true,
+      "bars": 506,
+      "analysis_scope": "ohlcv",
+      "score_components": {
+        "trend": {
+          "earned": 15,
+          "maximum": 25
+        },
+        "momentum": {
+          "earned": 20,
+          "maximum": 20
+        },
+        "reversal": {
+          "earned": 0,
+          "maximum": 25
+        },
+        "weekly": {
+          "earned": 0,
+          "maximum": 20
+        },
+        "risk": {
+          "earned": 10,
+          "maximum": 10
+        }
+      },
+      "reversal": {
+        "support_sweep_confirmed": false,
+        "rsi_divergence_confirmed": false,
+        "rsi_oversold_recovery": false
+      },
+      "weekly_confirmation": null,
+      "risk": {
+        "atr_pct": 2.5847242285840992,
+        "drawdown_60_bar_pct": 7.970095589540039,
+        "elevated_volatility": false
+      },
+      "historical_validation": {
+        "status": "evaluated",
+        "holdout_start_index": 337,
+        "holdout_bars": 169,
+        "threshold": 60,
+        "holding_bars": 5,
+        "cost_per_side": 0.005,
+        "trades": 0,
+        "net_return": null,
+        "win_rate": null
+      },
+      "directional": {
+        "long_score": 30,
+        "short_score": 55,
+        "direction": "NO TRADE",
+        "plan": null,
+        "bullish_reversal": false,
+        "bearish_reversal": false,
+        "weekly_bull": false,
+        "weekly_bear": true,
+        "historical_long": {
+          "trades": 20,
+          "mean_net_return": 0.005812969706493176,
+          "win_rate": 0.55,
+          "round_trip_cost": 0.003,
+          "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
+        },
+        "historical_short": {
+          "trades": 1,
+          "mean_net_return": -0.012066182886058072,
+          "win_rate": 0.0,
+          "round_trip_cost": 0.003,
+          "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
+        },
+        "short_access_verified": false,
+        "qualified": false
+      },
+      "qualified": false
+    },
+    {
       "asset": "futures_continuous:NYMEX:NG=F:USD",
       "timestamp": 1796342400,
       "regime": "uptrend",
@@ -422,17 +530,17 @@
         "sma200": 381.1548490905762,
         "ema9": 407.2793440853317,
         "ema21": 395.892700815889,
-        "ema55": 384.01590110516787,
+        "ema55": 384.0159013626899,
         "rsi": 56.62257243429917,
         "macd": 10.046452404735533,
         "macd_signal": 5.968062306771522,
         "bb_upper": 431.7576033598665,
         "bb_lower": 348.92539529736007,
         "atr": 17.969856191753777,
-        "adx": 10.832784420365202,
-        "obv": 1417398900.0,
+        "adx": 10.832784420365213,
+        "obv": 1239583900.0,
         "relative_volume": 0.9051353751489464,
-        "anchored_vwap": 362.82716104760505,
+        "anchored_vwap": 362.771184529679,
         "support": 338.1499938964844,
         "resistance": 430.5,
         "daily_change_pct": -3.321879542503608,
@@ -442,7 +550,7 @@
         "macd_histogram": 4.078390097964011
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -479,7 +587,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -517,8 +625,8 @@
         "weekly_bear": false,
         "historical_long": {
           "trades": 7,
-          "mean_net_return": -0.02622503493999162,
-          "win_rate": 0.42857142857142855,
+          "mean_net_return": -0.03332669987395027,
+          "win_rate": 0.2857142857142857,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
         },
@@ -548,17 +656,17 @@
         "sma200": 92.00185020446777,
         "ema9": 90.02095923432454,
         "ema21": 90.19253803290997,
-        "ema55": 92.20445542984922,
+        "ema55": 92.2044554224616,
         "rsi": 50.458646328324484,
         "macd": -0.680203466839032,
         "macd_signal": -1.336178438699262,
-        "bb_upper": 93.8255170008282,
-        "bb_lower": 84.87748516591984,
+        "bb_upper": 93.82551700082817,
+        "bb_lower": 84.87748516591986,
         "atr": 1.6775027114240226,
-        "adx": 23.528457877086236,
-        "obv": 21202600.0,
+        "adx": 23.528457877086225,
+        "obv": 21035700.0,
         "relative_volume": 0.6755782460492408,
-        "anchored_vwap": 82.58476255144083,
+        "anchored_vwap": 82.60722267607464,
         "support": 83.27999877929688,
         "resistance": 92.12000274658203,
         "daily_change_pct": -1.2082296475090282,
@@ -568,7 +676,7 @@
         "macd_histogram": 0.6559749718602299
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -605,7 +713,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -663,17 +771,17 @@
         "sma200": 307.03005020141603,
         "ema9": 350.1323039778439,
         "ema21": 349.5944201246768,
-        "ema55": 342.883048699751,
+        "ema55": 342.8830487486017,
         "rsi": 46.86609795433215,
         "macd": 1.4800797413674331,
         "macd_signal": 2.5674750975730216,
         "bb_upper": 359.7545680301548,
         "bb_lower": 342.5844334346889,
-        "atr": 7.519735444911098,
-        "adx": 12.293167071612935,
-        "obv": 1324182100.0,
+        "atr": 7.5197354449111,
+        "adx": 12.293167071612928,
+        "obv": 1316403500.0,
         "relative_volume": 0.7716854063789127,
-        "anchored_vwap": 260.4531655649726,
+        "anchored_vwap": 260.5050565015103,
         "support": 338.29998779296875,
         "resistance": 360.8299865722656,
         "daily_change_pct": -0.2825460484598192,
@@ -683,7 +791,7 @@
         "macd_histogram": -1.0873953562055885
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -714,13 +822,13 @@
       },
       "weekly_confirmation": null,
       "risk": {
-        "atr_pct": 2.1741508517855865,
+        "atr_pct": 2.174150851785587,
         "drawdown_60_bar_pct": 3.533779529697012,
         "elevated_volatility": false
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -740,7 +848,7 @@
         "weekly_bear": false,
         "historical_long": {
           "trades": 14,
-          "mean_net_return": 0.0031035962187927306,
+          "mean_net_return": 0.00277234357465173,
           "win_rate": 0.5,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
@@ -994,17 +1102,17 @@
         "sma200": 734.6497494506835,
         "ema9": 731.6792811761412,
         "ema21": 736.1115207355606,
-        "ema55": 747.55195973276,
+        "ema55": 747.5519597061995,
         "rsi": 44.74679335911689,
         "macd": -6.475822227650156,
         "macd_signal": -8.574600054169823,
-        "bb_upper": 766.8426482561727,
-        "bb_lower": 701.322348081718,
+        "bb_upper": 766.8426482561728,
+        "bb_lower": 701.3223480817179,
         "atr": 13.172236519497119,
         "adx": 25.04062378839648,
-        "obv": -6307900.0,
+        "obv": -2806700.0,
         "relative_volume": 0.8603312546216455,
-        "anchored_vwap": 659.1698686902533,
+        "anchored_vwap": 659.2634341842061,
         "support": 686.75,
         "resistance": 765.969970703125,
         "daily_change_pct": -1.501660718082526,
@@ -1014,7 +1122,7 @@
         "macd_histogram": 2.098777826519667
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -1051,7 +1159,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -1102,17 +1210,17 @@
         "sma200": 685.2277001953125,
         "ema9": 658.6018148437018,
         "ema21": 664.8902951549248,
-        "ema55": 686.4068925484718,
+        "ema55": 686.4068925537712,
         "rsi": 45.23298566075302,
         "macd": -10.070911953520067,
         "macd_signal": -14.007587570044334,
         "bb_upper": 697.8619158634849,
         "bb_lower": 621.6770794978431,
         "atr": 18.701372064980422,
-        "adx": 27.220966528253104,
-        "obv": 448571700.0,
+        "adx": 27.220966528253122,
+        "obv": 445483500.0,
         "relative_volume": 0.8776526117466252,
-        "anchored_vwap": 602.1959826990485,
+        "anchored_vwap": 602.3322514978502,
         "support": 606.22998046875,
         "resistance": 695.5700073242188,
         "daily_change_pct": -2.640740405436684,
@@ -1122,7 +1230,7 @@
         "macd_histogram": 3.9366756165242673
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -1159,7 +1267,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -1179,7 +1287,7 @@
         "weekly_bear": true,
         "historical_long": {
           "trades": 11,
-          "mean_net_return": -0.011526041391598381,
+          "mean_net_return": -0.013483019319068453,
           "win_rate": 0.18181818181818182,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
@@ -1210,17 +1318,17 @@
         "sma200": 131.9471001434326,
         "ema9": 140.2530654856235,
         "ema21": 142.58022780102812,
-        "ema55": 144.92657555626465,
+        "ema55": 144.92657555289932,
         "rsi": 43.64299263578368,
         "macd": -2.9317005582943523,
         "macd_signal": -3.5046888806446526,
-        "bb_upper": 148.0989886918525,
-        "bb_lower": 133.04401362748345,
+        "bb_upper": 148.09898869185255,
+        "bb_lower": 133.0440136274834,
         "atr": 4.902523154742127,
-        "adx": 29.972785175640357,
-        "obv": 478311100.0,
+        "adx": 29.972785175640364,
+        "obv": 479333200.0,
         "relative_volume": 0.9085149116207804,
-        "anchored_vwap": 104.59509477473853,
+        "anchored_vwap": 104.62927150725012,
         "support": 132.27999877929688,
         "resistance": 149.41000366210938,
         "daily_change_pct": -1.1413831704408353,
@@ -1230,7 +1338,7 @@
         "macd_histogram": 0.5729883223503003
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -1267,7 +1375,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -1286,9 +1394,9 @@
         "weekly_bull": true,
         "weekly_bear": false,
         "historical_long": {
-          "trades": 13,
-          "mean_net_return": -0.00812821596676281,
-          "win_rate": 0.38461538461538464,
+          "trades": 12,
+          "mean_net_return": -0.005105879918361088,
+          "win_rate": 0.4166666666666667,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
         },
@@ -1318,14 +1426,14 @@
         "sma200": 7367.26041015625,
         "ema9": 7331.835797061921,
         "ema21": 7378.129101485068,
-        "ema55": 7495.351572830076,
+        "ema55": 7495.351572530423,
         "rsi": 44.68483754347721,
         "macd": -66.97619172115174,
         "macd_signal": -88.00733862962025,
-        "bb_upper": 7689.877736192004,
-        "bb_lower": 7026.1141583392455,
+        "bb_upper": 7689.877736192132,
+        "bb_lower": 7026.114158339117,
         "atr": 130.6120734334264,
-        "adx": 27.283854534116717,
+        "adx": 27.283854534116728,
         "obv": null,
         "relative_volume": null,
         "anchored_vwap": null,
@@ -1338,7 +1446,7 @@
         "macd_histogram": 21.031146908468514
       },
       "volume_available": false,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "price_only",
       "score_components": {
         "trend": {
@@ -1622,17 +1730,17 @@
         "sma200": 268.45490058898923,
         "ema9": 269.13603839337344,
         "ema21": 273.20521530378744,
-        "ema55": 278.34681032342945,
-        "rsi": 42.2713910797583,
+        "ema55": 278.34681035110947,
+        "rsi": 42.271391079758295,
         "macd": -4.232514964067093,
         "macd_signal": -3.8596357539730612,
         "bb_upper": 293.5713682705435,
         "bb_lower": 256.3776399081675,
         "atr": 5.263599774699776,
-        "adx": 27.894415955338424,
-        "obv": 252846500.0,
+        "adx": 27.89441595533843,
+        "obv": 247279900.0,
         "relative_volume": 1.072043488872024,
-        "anchored_vwap": 216.2173979274697,
+        "anchored_vwap": 216.4471210960955,
         "support": 260.6000061035156,
         "resistance": 290.989990234375,
         "daily_change_pct": 0.7288947841097789,
@@ -1642,7 +1750,7 @@
         "macd_histogram": -0.3728792100940317
       },
       "volume_available": true,
-      "bars": 503,
+      "bars": 500,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -1679,8 +1787,8 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 335,
-        "holdout_bars": 168,
+        "holdout_start_index": 333,
+        "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
         "cost_per_side": 0.005,
@@ -1708,114 +1816,6 @@
           "trades": 1,
           "mean_net_return": 0.0006498117414078888,
           "win_rate": 1.0,
-          "round_trip_cost": 0.003,
-          "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
-        },
-        "short_access_verified": false,
-        "qualified": false
-      },
-      "qualified": false
-    },
-    {
-      "asset": "equity:ASX:BHP.AX:AUD",
-      "timestamp": 1796256000,
-      "regime": "range",
-      "candidates": [],
-      "ranking_score": 30,
-      "provider": "yahoo",
-      "attempts": [],
-      "technical": {
-        "close": 57.09000015258789,
-        "sma50": 57.88240013122559,
-        "sma200": 58.570200023651125,
-        "ema9": 55.81265310046959,
-        "ema21": 55.92898811101565,
-        "ema55": 57.65440061476571,
-        "rsi": 53.3214589781497,
-        "macd": -0.5075504202458632,
-        "macd_signal": -1.019145858189584,
-        "bb_upper": 61.29552130789168,
-        "bb_lower": 50.37647957711808,
-        "atr": 1.5079756122145025,
-        "adx": 17.775805396314937,
-        "obv": 136726277.0,
-        "relative_volume": 1.0680749200678008,
-        "anchored_vwap": 48.29052119274554,
-        "support": 50.939998626708984,
-        "resistance": 60.47999954223633,
-        "daily_change_pct": -0.5573936521071834,
-        "daily_volume": 10343860.0,
-        "volume_vs_prior_20": 1.0680749200678008,
-        "high_volume": false,
-        "macd_histogram": 0.5115954379437209
-      },
-      "volume_available": true,
-      "bars": 505,
-      "analysis_scope": "ohlcv",
-      "score_components": {
-        "trend": {
-          "earned": 0,
-          "maximum": 25
-        },
-        "momentum": {
-          "earned": 20,
-          "maximum": 20
-        },
-        "reversal": {
-          "earned": 0,
-          "maximum": 25
-        },
-        "weekly": {
-          "earned": 0,
-          "maximum": 20
-        },
-        "risk": {
-          "earned": 10,
-          "maximum": 10
-        }
-      },
-      "reversal": {
-        "support_sweep_confirmed": false,
-        "rsi_divergence_confirmed": false,
-        "rsi_oversold_recovery": false
-      },
-      "weekly_confirmation": null,
-      "risk": {
-        "atr_pct": 2.6414006098862237,
-        "drawdown_60_bar_pct": 9.179128860545205,
-        "elevated_volatility": false
-      },
-      "historical_validation": {
-        "status": "evaluated",
-        "holdout_start_index": 336,
-        "holdout_bars": 169,
-        "threshold": 60,
-        "holding_bars": 5,
-        "cost_per_side": 0.005,
-        "trades": 0,
-        "net_return": null,
-        "win_rate": null
-      },
-      "directional": {
-        "long_score": 30,
-        "short_score": 70,
-        "direction": "NO TRADE",
-        "plan": null,
-        "bullish_reversal": false,
-        "bearish_reversal": true,
-        "weekly_bull": false,
-        "weekly_bear": true,
-        "historical_long": {
-          "trades": 20,
-          "mean_net_return": 0.005812969706493176,
-          "win_rate": 0.55,
-          "round_trip_cost": 0.003,
-          "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
-        },
-        "historical_short": {
-          "trades": 1,
-          "mean_net_return": -0.012066182886058072,
-          "win_rate": 0.0,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
         },
@@ -2034,17 +2034,17 @@
         "sma200": 627.1532476806641,
         "ema9": 626.096286645201,
         "ema21": 626.6920033384534,
-        "ema55": 639.2935001064328,
+        "ema55": 639.2935001604466,
         "rsi": 48.76281904145946,
         "macd": -4.819678162278365,
         "macd_signal": -10.225203854423212,
         "bb_upper": 663.1279336444969,
         "bb_lower": 578.1640646465188,
         "atr": 24.407699737808564,
-        "adx": 21.402481135508094,
-        "obv": -39699400.0,
+        "adx": 21.402481135508108,
+        "obv": -45208900.0,
         "relative_volume": 0.872131374758408,
-        "anchored_vwap": 643.5583150677165,
+        "anchored_vwap": 643.636294843695,
         "support": 558.6799926757812,
         "resistance": 655.75,
         "daily_change_pct": -0.2884412249088718,
@@ -2054,7 +2054,7 @@
         "macd_histogram": 5.405525692144847
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -2091,7 +2091,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -2250,17 +2250,17 @@
         "sma200": 447.11874893188474,
         "ema9": 477.9876801410681,
         "ema21": 494.74579495676704,
-        "ema55": 502.6716018066683,
+        "ema55": 502.67160185090523,
         "rsi": 27.05390445359319,
         "macd": -15.088418206305334,
         "macd_signal": -10.165777605002985,
-        "bb_upper": 548.7487317716751,
-        "bb_lower": 453.2532610261765,
+        "bb_upper": 548.7487317716749,
+        "bb_lower": 453.25326102617674,
         "atr": 15.658664877506666,
-        "adx": 24.06739580975392,
-        "obv": 127904700.0,
+        "adx": 24.06739580975393,
+        "obv": 89939300.0,
         "relative_volume": 1.0002090139531463,
-        "anchored_vwap": 446.5144864998026,
+        "anchored_vwap": 446.52680024711293,
         "support": 465.510009765625,
         "resistance": 557.6199951171875,
         "daily_change_pct": -3.6629457489942023,
@@ -2270,7 +2270,7 @@
         "macd_histogram": -4.92264060130235
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -2307,7 +2307,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -2327,7 +2327,7 @@
         "weekly_bear": false,
         "historical_long": {
           "trades": 8,
-          "mean_net_return": -0.00630838759046889,
+          "mean_net_return": -0.005979145155608452,
           "win_rate": 0.375,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
@@ -2358,7 +2358,7 @@
         "sma200": 400.207149810791,
         "ema9": 338.6281833001494,
         "ema21": 345.13501596874806,
-        "ema55": 362.0049539538691,
+        "ema55": 362.0049539866817,
         "rsi": 48.591299051976165,
         "macd": -8.597613186061892,
         "macd_signal": -10.350476434077216,
@@ -2366,9 +2366,9 @@
         "bb_lower": 312.9630774475269,
         "atr": 7.829944227570721,
         "adx": 31.34180297091344,
-        "obv": 634283200.0,
+        "obv": 626031000.0,
         "relative_volume": 1.2025552902379586,
-        "anchored_vwap": 366.56272003688156,
+        "anchored_vwap": 366.74288719087957,
         "support": 313.9599914550781,
         "resistance": 380.17999267578125,
         "daily_change_pct": 1.1930448195873673,
@@ -2378,7 +2378,7 @@
         "macd_histogram": 1.7528632480153234
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -2415,7 +2415,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -2662,17 +2662,17 @@
         "sma200": 183.2500498199463,
         "ema9": 199.410507811842,
         "ema21": 202.3656760635604,
-        "ema55": 206.559999435726,
+        "ema55": 206.55999947997415,
         "rsi": 48.13036630317794,
         "macd": -4.318989023431499,
         "macd_signal": -5.908013191416131,
-        "bb_upper": 219.08401160940102,
-        "bb_lower": 181.5099901606185,
+        "bb_upper": 219.084011609401,
+        "bb_lower": 181.50999016061854,
         "atr": 10.610338711092583,
-        "adx": 40.2801595758528,
-        "obv": 11253900.0,
+        "adx": 40.28015957585282,
+        "obv": 9049000.0,
         "relative_volume": 0.9739507418619426,
-        "anchored_vwap": 175.63841745982538,
+        "anchored_vwap": 175.73059673710364,
         "support": 176.19000244140625,
         "resistance": 215.35000610351562,
         "daily_change_pct": 0.29353051636349503,
@@ -2682,7 +2682,7 @@
         "macd_histogram": 1.5890241679846326
       },
       "volume_available": true,
-      "bars": 503,
+      "bars": 500,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -2719,8 +2719,8 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 335,
-        "holdout_bars": 168,
+        "holdout_start_index": 333,
+        "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
         "cost_per_side": 0.005,
@@ -2738,9 +2738,9 @@
         "weekly_bull": true,
         "weekly_bear": false,
         "historical_long": {
-          "trades": 10,
-          "mean_net_return": -0.005955262720396587,
-          "win_rate": 0.6,
+          "trades": 9,
+          "mean_net_return": 0.0007589424453476781,
+          "win_rate": 0.6666666666666666,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
         },
@@ -3408,17 +3408,17 @@
         "sma200": 335.8406497192383,
         "ema9": 287.1932119551042,
         "ema21": 289.64369862283064,
-        "ema55": 306.9616266702438,
-        "rsi": 45.56154705883276,
+        "ema55": 306.9616267051498,
+        "rsi": 45.561547058832765,
         "macd": -5.339339822480838,
         "macd_signal": -8.458659094735834,
-        "bb_upper": 303.524448639529,
-        "bb_lower": 267.0375569757054,
+        "bb_upper": 303.5244486395292,
+        "bb_lower": 267.0375569757052,
         "atr": 11.17355779332658,
-        "adx": 16.770915611878603,
-        "obv": 471637300.0,
+        "adx": 16.7709156118786,
+        "obv": 424785300.0,
         "relative_volume": 0.7476471630466502,
-        "anchored_vwap": 261.9790779478376,
+        "anchored_vwap": 262.20082146245755,
         "support": 262.7300109863281,
         "resistance": 304.9700012207031,
         "daily_change_pct": -2.1665273702542582,
@@ -3428,7 +3428,7 @@
         "macd_histogram": 3.1193192722549963
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -3465,7 +3465,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -3516,17 +3516,17 @@
         "sma200": 247.47029998779297,
         "ema9": 257.31413760779174,
         "ema21": 257.3016820015632,
-        "ema55": 256.36581822260985,
-        "rsi": 48.02787700993698,
+        "ema55": 256.3658182923749,
+        "rsi": 48.02787700993697,
         "macd": 0.14421156443160044,
         "macd_signal": 0.25823690621973505,
         "bb_upper": 273.1960045120332,
         "bb_lower": 245.61999432829882,
         "atr": 9.651714991811293,
-        "adx": 8.37153802931911,
-        "obv": 517560200.0,
+        "adx": 8.371538029319131,
+        "obv": 520201500.0,
         "relative_volume": 0.7930557493154248,
-        "anchored_vwap": 229.1301397130278,
+        "anchored_vwap": 229.15505155992597,
         "support": 235.9600067138672,
         "resistance": 275.3399963378906,
         "daily_change_pct": -1.6461838345045812,
@@ -3536,7 +3536,7 @@
         "macd_histogram": -0.11402534178813462
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -3573,7 +3573,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -3624,17 +3624,17 @@
         "sma200": 440.3695001220703,
         "ema9": 457.9934921398359,
         "ema21": 474.6689265293299,
-        "ema55": 503.25470430503816,
+        "ema55": 503.25470416847867,
         "rsi": 45.56558999359309,
         "macd": -20.371614708261177,
         "macd_signal": -22.72607201661684,
         "bb_upper": 576.4829779741922,
         "bb_lower": 381.97702873967506,
         "atr": 41.082653188203444,
-        "adx": 19.012066915046535,
-        "obv": 1796070300.0,
+        "adx": 19.012066915046542,
+        "obv": 1886702700.0,
         "relative_volume": 0.7686595288412688,
-        "anchored_vwap": 243.36097073177467,
+        "anchored_vwap": 243.67912851283467,
         "support": 370.3999938964844,
         "resistance": 594.0,
         "daily_change_pct": -8.011332629347976,
@@ -3644,7 +3644,7 @@
         "macd_histogram": 2.354457308355663
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -3681,7 +3681,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -3701,7 +3701,7 @@
         "weekly_bear": false,
         "historical_long": {
           "trades": 16,
-          "mean_net_return": -0.007145675991553077,
+          "mean_net_return": -0.007023575200182608,
           "win_rate": 0.4375,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
@@ -4674,17 +4674,17 @@
         "sma200": 18.798199977874756,
         "ema9": 11.329363648492237,
         "ema21": 11.799750032715265,
-        "ema55": 15.116125782576951,
-        "rsi": 46.62565831541884,
+        "ema55": 15.116125763455377,
+        "rsi": 46.625658315418846,
         "macd": -1.05046134152618,
         "macd_signal": -1.7042126093628525,
         "bb_upper": 14.024788419799224,
         "bb_lower": 7.866211183472261,
         "atr": 1.4191674335666842,
-        "adx": 37.211523723898274,
-        "obv": 152715600.0,
+        "adx": 37.21152372389828,
+        "obv": 152344200.0,
         "relative_volume": 1.1744972600058714,
-        "anchored_vwap": 15.850456014355723,
+        "anchored_vwap": 15.891626216108225,
         "support": 7.940000057220459,
         "resistance": 14.270000457763672,
         "daily_change_pct": -16.522366656407442,
@@ -4694,7 +4694,7 @@
         "macd_histogram": 0.6537512678366724
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -4731,7 +4731,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -4751,8 +4751,8 @@
         "weekly_bear": true,
         "historical_long": {
           "trades": 8,
-          "mean_net_return": 0.10200792615157728,
-          "win_rate": 0.5,
+          "mean_net_return": 0.05778066180298578,
+          "win_rate": 0.375,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
         },
@@ -4782,17 +4782,17 @@
         "sma200": 201.7749003601074,
         "ema9": 150.37478632059614,
         "ema21": 161.55108712782575,
-        "ema55": 184.7310839178933,
+        "ema55": 184.73108383698568,
         "rsi": 34.557533724199104,
         "macd": -13.556835987620957,
         "macd_signal": -14.677761882943338,
         "bb_upper": 184.01759459853466,
         "bb_lower": 130.1404086363286,
         "atr": 11.555374234217252,
-        "adx": 43.46848288593827,
-        "obv": -2216727100.0,
+        "adx": 43.468482885938286,
+        "obv": -1838912900.0,
         "relative_volume": 0.9012039831580305,
-        "anchored_vwap": 165.04179925567675,
+        "anchored_vwap": 165.11909707359223,
         "support": 124.5,
         "resistance": 196.25,
         "daily_change_pct": -7.810326886882894,
@@ -4802,7 +4802,7 @@
         "macd_histogram": 1.1209258953223813
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -4839,7 +4839,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -4859,8 +4859,8 @@
         "weekly_bear": true,
         "historical_long": {
           "trades": 14,
-          "mean_net_return": -0.021649482884739748,
-          "win_rate": 0.21428571428571427,
+          "mean_net_return": -0.014930725904315456,
+          "win_rate": 0.2857142857142857,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
         },
@@ -4890,17 +4890,17 @@
         "sma200": 59.6376000213623,
         "ema9": 40.31870426647859,
         "ema21": 41.92196658164285,
-        "ema55": 46.992493487333924,
+        "ema55": 46.99249349299906,
         "rsi": 45.74411712705304,
         "macd": -2.2486781487910292,
         "macd_signal": -2.812712895237207,
         "bb_upper": 48.559697720707895,
         "bb_lower": 34.77030220299816,
-        "atr": 1.7212370135529733,
-        "adx": 34.46936007820849,
-        "obv": 2054707700.0,
+        "atr": 1.7212370135529735,
+        "adx": 34.4693600782085,
+        "obv": 2030422100.0,
         "relative_volume": 0.9263743739484153,
-        "anchored_vwap": 58.28928448935261,
+        "anchored_vwap": 58.340649964496954,
         "support": 34.47999954223633,
         "resistance": 48.31999969482422,
         "daily_change_pct": 0.45750649407909005,
@@ -4910,7 +4910,7 @@
         "macd_histogram": 0.5640347464461777
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -4947,7 +4947,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -4966,9 +4966,9 @@
         "weekly_bull": false,
         "weekly_bear": true,
         "historical_long": {
-          "trades": 14,
-          "mean_net_return": 0.012504989815753986,
-          "win_rate": 0.42857142857142855,
+          "trades": 13,
+          "mean_net_return": 0.017787750819602804,
+          "win_rate": 0.46153846153846156,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
         },
@@ -4998,17 +4998,17 @@
         "sma200": 41.97784997940064,
         "ema9": 40.535490304325094,
         "ema21": 40.93893477034103,
-        "ema55": 41.52262081094548,
+        "ema55": 41.52262080781491,
         "rsi": 44.32157082699727,
         "macd": -0.42516916386395565,
         "macd_signal": -0.39638839636031653,
-        "bb_upper": 43.588545624601124,
-        "bb_lower": 38.777454741609816,
+        "bb_upper": 43.58854562460113,
+        "bb_lower": 38.77745474160981,
         "atr": 0.6015124378657495,
-        "adx": 17.107511995149483,
-        "obv": 15754500.0,
+        "adx": 17.10751199514949,
+        "obv": 20207800.0,
         "relative_volume": 0.5576221556984181,
-        "anchored_vwap": 40.467007190508646,
+        "anchored_vwap": 40.47831566755458,
         "support": 39.099998474121094,
         "resistance": 43.79999923706055,
         "daily_change_pct": -0.024656773665399208,
@@ -5018,7 +5018,7 @@
         "macd_histogram": -0.028780767503639115
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -5055,7 +5055,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -5868,17 +5868,17 @@
         "sma200": 367.2135498046875,
         "ema9": 327.8681095365621,
         "ema21": 328.9193709324132,
-        "ema55": 339.03067661321046,
+        "ema55": 339.0306767202706,
         "rsi": 45.88304265079868,
         "macd": -2.358177864280151,
         "macd_signal": -3.747847949510773,
-        "bb_upper": 368.0568104643408,
-        "bb_lower": 289.6891795258936,
+        "bb_upper": 368.056810464341,
+        "bb_lower": 289.6891795258934,
         "atr": 18.886127213786544,
-        "adx": 15.14419894071503,
-        "obv": 831838300.0,
+        "adx": 15.144198940715038,
+        "obv": 824893800.0,
         "relative_volume": 0.8729349131712852,
-        "anchored_vwap": 306.8715211915697,
+        "anchored_vwap": 307.32859872831153,
         "support": 278.0,
         "resistance": 369.82000732421875,
         "daily_change_pct": -7.817947845343422,
@@ -5888,7 +5888,7 @@
         "macd_histogram": 1.3896700852306219
       },
       "volume_available": true,
-      "bars": 501,
+      "bars": 499,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -5925,7 +5925,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 334,
+        "holdout_start_index": 332,
         "holdout_bars": 167,
         "threshold": 60,
         "holding_bars": 5,
@@ -6433,10 +6433,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3783.870117,
+        "price": 3778.189941,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-07T10:21:20+00:00",
-        "age_seconds": 5.893744
+        "updated_at": "2026-12-07T21:39:24+00:00",
+        "age_seconds": 15.37544
       },
       "qualified": false
     },
