@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-08T08:45:39.229634+00:00",
-  "sessions": "Crypto daily close, XKRX, XTKS",
+  "generated_at": "2026-12-08T12:13:37.981447+00:00",
+  "sessions": "XHKG",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 60,
@@ -2650,39 +2650,39 @@
     },
     {
       "asset": "equity:London:HSBA.L:GBP",
-      "timestamp": 1796342400,
+      "timestamp": 1796601600,
       "regime": "downtrend",
       "candidates": [],
       "ranking_score": 20,
       "provider": "yahoo",
       "attempts": [],
       "technical": {
-        "close": 1278.199951171875,
-        "sma50": 1348.1319946289063,
-        "sma200": 1391.010001220703,
-        "ema9": 1276.967993361718,
-        "ema21": 1290.9091486897976,
-        "ema55": 1348.1919781451822,
-        "rsi": 45.2241030311429,
-        "macd": -21.12066890662709,
-        "macd_signal": -27.333670173863364,
-        "bb_upper": 1378.4138415446293,
-        "bb_lower": 1207.8461560139642,
-        "atr": 30.4976451532967,
-        "adx": 26.30916923862063,
-        "obv": 1419763847.0,
-        "relative_volume": 0.5673206919510712,
-        "anchored_vwap": 1123.9662865965058,
+        "close": 1261.199951171875,
+        "sma50": 1343.0279931640625,
+        "sma200": 1390.8660009765624,
+        "ema9": 1273.8143849237495,
+        "ema21": 1288.2083125518045,
+        "ema55": 1345.0851200389927,
+        "rsi": 42.293277456019524,
+        "macd": -20.94937556482023,
+        "macd_signal": -26.05681125205474,
+        "bb_upper": 1373.1813391626652,
+        "bb_lower": 1205.4786583959285,
+        "atr": 30.004954469913898,
+        "adx": 25.948798847672098,
+        "obv": 1402412481.0,
+        "relative_volume": 0.749687573937382,
+        "anchored_vwap": 1124.1669457176824,
         "support": 1214.5999755859375,
         "resistance": 1363.199951171875,
-        "daily_change_pct": -1.068115234375,
-        "daily_volume": 13594816.0,
-        "volume_vs_prior_20": 0.5673206919510712,
+        "daily_change_pct": -1.329995356705664,
+        "daily_volume": 17351366.0,
+        "volume_vs_prior_20": 0.749687573937382,
         "high_volume": false,
-        "macd_histogram": 6.213001267236276
+        "macd_histogram": 5.10743568723451
       },
       "volume_available": true,
-      "bars": 503,
+      "bars": 504,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -2713,13 +2713,13 @@
       },
       "weekly_confirmation": null,
       "risk": {
-        "atr_pct": 2.3859839084906826,
-        "drawdown_60_bar_pct": 16.859637643168014,
+        "atr_pct": 2.3790798946696796,
+        "drawdown_60_bar_pct": 17.965400602062143,
         "elevated_volatility": false
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 335,
+        "holdout_start_index": 336,
         "holdout_bars": 168,
         "threshold": 60,
         "holding_bars": 5,
@@ -2745,8 +2745,8 @@
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
         },
         "historical_short": {
-          "trades": 1,
-          "mean_net_return": -0.030824712660933895,
+          "trades": 2,
+          "mean_net_return": -0.02786530695171971,
           "win_rate": 0.0,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
@@ -6431,8 +6431,8 @@
         },
         {
           "provider": "dukascopy_spot_bid",
-          "error": "HTTPError",
-          "http_status": 429,
+          "error": "ConnectionError",
+          "http_status": null,
           "reason": null
         },
         {
@@ -6451,10 +6451,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3780.810059,
+        "price": 3778.969971,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-08T08:44:54+00:00",
-        "age_seconds": 28.724397
+        "updated_at": "2026-12-08T12:12:55+00:00",
+        "age_seconds": 25.191839
       },
       "qualified": false
     },
