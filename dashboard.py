@@ -97,6 +97,30 @@ elif page in ('TradingView alerts', 'Whale tracker'):
         st.dataframe(d)
         if table == 'events':
             st.bar_chart(d.groupby('side').usd.sum())
+    if page == 'Whale tracker':
+        st.subheader('Binance Spot whale activity')
+        st.caption('Research only. Latest 500 aggregate trades per pair; visible walls may be canceled. Not wallet identification.')
+        try:
+            whale = research_data('latest.json').get('binance_whales')
+            if not whale:
+                st.info('Waiting for the next scheduled Binance snapshot.')
+            else:
+                st.caption('Snapshot UTC: ' + str(whale.get('generated_at', 'unknown')))
+                for asset in whale.get('assets', []):
+                    with st.expander(asset['symbol'], expanded=True):
+                        if asset.get('error'):
+                            st.warning('Binance feed unavailable: ' + asset['error'])
+                            continue
+                        a, b, c = st.columns(3)
+                        a.metric('Large buys (USDT)', f"{asset['large_buy_notional_usdt']:,.2f}")
+                        b.metric('Large sells (USDT)', f"{asset['large_sell_notional_usdt']:,.2f}")
+                        c.metric('Net flow (USDT)', f"{asset['large_trade_net_usdt']:,.2f}")
+                        st.caption(f"Threshold: {asset['whale_threshold_usdt']:,.0f} USDT | Large trades: {asset['large_trade_count']}")
+                        for label, key in [('Bid walls', 'largest_bid_walls'), ('Ask walls', 'largest_ask_walls'), ('Largest trades', 'largest_trades')]:
+                            st.write(label)
+                            st.dataframe(pd.DataFrame(asset.get(key, [])), hide_index=True)
+        except Exception as exc:
+            st.warning('Binance snapshot unavailable: ' + type(exc).__name__)
 elif page == 'Fundamentals & institutions':
     company = st.text_input('SEC CIK', '320193')
     symbol = st.text_input('Ticker', 'AAPL')
