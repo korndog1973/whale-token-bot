@@ -38,7 +38,10 @@ UNIVERSE += [(Asset(symbol, 'Yahoo', 'crypto', 'USD', ticker), 'yahoo')
 RETIRED_CRYPTO = [(Asset(symbol, 'Kraken', 'crypto', 'USD', symbol+'USD'), 'kraken')
                   for symbol in ('ADA', 'DOT', 'DOGE', 'BCH', 'ALGO')]
 
-def snapshot(scanner=scan_universe):
+def snapshot(scanner=scan_universe, whale_scanner=None):
+    from binance_whales import snapshot as binance_snapshot
+    if whale_scanner is None:
+        whale_scanner = binance_snapshot
     from datetime import datetime,timezone
     rows=scanner(UNIVERSE)
     allowed=('asset','timestamp','regime','candidates','ranking_score','error','provider','attempts','technical','volume_available','bars','analysis_scope','score_components','reversal','weekly_confirmation','risk','historical_validation','spot_quote','spot_quote_error','directional')
@@ -46,7 +49,7 @@ def snapshot(scanner=scan_universe):
     return {'schema_version':2,'generated_at':datetime.now(timezone.utc).isoformat(),
             'sessions':os.getenv('SCAN_SESSIONS','On demand'), 'mode':'research_only','order_execution':False,
             'successful_assets':sum('error' not in r for r in results),
-            'results':results}
+            'results':results, 'binance_whales':whale_scanner()}
 if __name__=='__main__':
     with open('scan-results.json','w') as f:
         json.dump(snapshot(),f,default=str,indent=2,allow_nan=False)
