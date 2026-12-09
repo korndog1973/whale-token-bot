@@ -21,3 +21,21 @@ The fixed-rule holdout uses the last chronological third after at least 200 warm
 Spot XAU/USD is price-only. The scan tries explicit spot symbols and surfaces failures without substituting a futures contract or ETF. Public feeds can be delayed or unavailable.
 
 Never commit credentials. Use environment variables.
+
+
+## Binance public whale-flow research
+
+Run `python binance_whales.py` to write `binance-whales.json`. This is an
+**optional read-only** Binance Spot snapshot for BTCUSDT, ETHUSDT, and SOLUSDT,
+with the existing $10,000 notional threshold. It reports recent large
+aggressive buys/sells from Binance aggregate trades and visible bid/ask
+liquidity walls from the public order book. Network errors are reported
+per symbol. It requires no Binance credentials and **never places orders**.
+
+Important limitations: the latest 500 aggregate trades are not a fixed
+time window, order-book depth is only a snapshot, and neither source can
+prove a trader's identity or measure on-chain wallet transfers. Binance
+USDT-quoted notional is not guaranteed to equal USD. These observations
+are kept separate from the bot's existing daily scoring and paper ledger.
+The script must be invoked separately or added to the scan schedule to
+refresh the JSON file; dashboard publishing is not yet wired.
