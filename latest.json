@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-11T12:26:47.089014+00:00",
-  "sessions": "Crypto daily close, XKRX, XTKS",
+  "generated_at": "2026-12-11T16:58:50.013337+00:00",
+  "sessions": "XHKG",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 59,
@@ -1060,17 +1060,17 @@
         "sma200": 184.23539985656737,
         "ema9": 208.07481738840238,
         "ema21": 206.06039085725848,
-        "ema55": 207.5632638387161,
+        "ema55": 207.56326390352584,
         "rsi": 52.78543401049574,
         "macd": 0.05533233876096233,
         "macd_signal": -3.033416369509739,
         "bb_upper": 221.14775904753074,
         "bb_lower": 180.5232431497349,
         "atr": 11.33298816747385,
-        "adx": 30.902873346338165,
-        "obv": 16068900.0,
+        "adx": 30.902873346338154,
+        "obv": 14285400.0,
         "relative_volume": 0.9365061400033954,
-        "anchored_vwap": 176.053120617242,
+        "anchored_vwap": 176.09257111087322,
         "support": 176.19000244140625,
         "resistance": 224.67999267578125,
         "daily_change_pct": -4.18407762101526,
@@ -1080,7 +1080,7 @@
         "macd_histogram": 3.0887487082707015
       },
       "volume_available": true,
-      "bars": 503,
+      "bars": 502,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -1117,7 +1117,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 335,
+        "holdout_start_index": 334,
         "holdout_bars": 168,
         "threshold": 60,
         "holding_bars": 5,
@@ -2356,7 +2356,7 @@
         "sma200": 269.084850692749,
         "ema9": 267.3738543337383,
         "ema21": 271.0922396055079,
-        "ema55": 276.7714044512175,
+        "ema55": 276.7714044523959,
         "rsi": 34.1398836941236,
         "macd": -4.047250245895896,
         "macd_signal": -3.8795210845010875,
@@ -2364,9 +2364,9 @@
         "bb_lower": 257.30539557258,
         "atr": 5.233733772011934,
         "adx": 30.158840722571778,
-        "obv": 245622300.0,
+        "obv": 243642500.0,
         "relative_volume": 1.1959746755625995,
-        "anchored_vwap": 216.8480030008705,
+        "anchored_vwap": 216.9305299109326,
         "support": 260.6000061035156,
         "resistance": 290.75,
         "daily_change_pct": -2.4008634530418784,
@@ -2376,7 +2376,7 @@
         "macd_histogram": -0.1677291613948082
       },
       "volume_available": true,
-      "bars": 503,
+      "bars": 502,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -2413,7 +2413,7 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 335,
+        "holdout_start_index": 334,
         "holdout_bars": 168,
         "threshold": 60,
         "holding_bars": 5,
@@ -6479,10 +6479,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3728.22998,
+        "price": 3709.620117,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-11T12:26:24+00:00",
-        "age_seconds": 10.548037
+        "updated_at": "2026-12-11T16:58:25+00:00",
+        "age_seconds": 12.690854999999999
       },
       "qualified": false
     },
@@ -6519,7 +6519,7 @@
     "source": "binance_public_spot",
     "research_only": true,
     "order_execution": false,
-    "generated_at": "2026-12-11T12:26:47.089043+00:00",
+    "generated_at": "2026-12-11T16:58:50.013365+00:00",
     "assets": [
       {
         "symbol": "BTCUSDT",
