@@ -1,6 +1,6 @@
 {
   "initial": 10000.0,
-  "cash": 9750.023411534221,
+  "cash": 9653.393900468513,
   "trades": [
     {
       "asset": "equity:NASDAQ:AAPL:USD",
@@ -199,7 +199,7 @@
         0.3533700000000001
       ],
       "status": "open",
-      "last_bar": "2026-12-11T00:00:00+00:00",
+      "last_bar": "2026-12-12T00:00:00+00:00",
       "hits": [],
       "net": -0.8677869608180868,
       "provider": "kraken",
@@ -225,15 +225,16 @@
         23.785714285714285,
         18.16857142857143
       ],
-      "status": "open",
-      "last_bar": "2026-12-11T00:00:00+00:00",
+      "status": "closed",
+      "last_bar": "2026-12-12T00:00:00+00:00",
       "hits": [],
-      "net": -0.879518231952972,
+      "net": -97.50902929766175,
       "provider": "kraken",
       "entry": 34.94,
       "entry_time": "2026-12-09T00:00:00+00:00",
       "quantity": 16.781496507402633,
-      "remaining": 16.781496507402633
+      "remaining": 0.0,
+      "exit_time": "2026-12-12T00:00:00+00:00"
     },
     {
       "asset": "crypto:Kraken:BTC:USD",
@@ -252,8 +253,54 @@
         34600.02857142857,
         26685.042857142853
       ],
+      "status": "expired",
+      "last_bar": "2026-12-12T00:00:00+00:00",
+      "hits": [],
+      "net": 0.0,
+      "provider": "kraken"
+    },
+    {
+      "asset": "equity:NASDAQ:AMD:USD",
+      "side": "SHORT",
+      "score": 85,
+      "signal_bar": 1796860800,
+      "signal_time": "2026-12-12T01:22:50.502587+00:00",
+      "zone": [
+        398.0739413670131,
+        416.8260830470494
+      ],
+      "stop": 482.45857892717635,
+      "original_stop": 482.45857892717635,
+      "targets": [
+        332.44144548688615,
+        257.43287876674106,
+        182.42431204659601
+      ],
       "status": "pending",
-      "last_bar": "2026-12-10T05:10:48.418335+00:00",
+      "last_bar": "2026-12-12T01:22:50.502587+00:00",
+      "hits": [],
+      "net": 0.0,
+      "provider": "yahoo"
+    },
+    {
+      "asset": "crypto:Kraken:LINK:USD",
+      "side": "SHORT",
+      "score": 85,
+      "signal_bar": 1796947200,
+      "signal_time": "2026-12-12T01:22:50.502587+00:00",
+      "zone": [
+        7.078970892857143,
+        7.375729107142858
+      ],
+      "stop": 8.414382857142858,
+      "original_stop": 8.414382857142858,
+      "targets": [
+        6.040317142857143,
+        4.853284285714285,
+        3.666251428571427
+      ],
+      "status": "pending",
+      "last_bar": "2026-12-12T01:22:50.502587+00:00",
       "hits": [],
       "net": 0.0,
       "provider": "kraken"
@@ -331,16 +378,25 @@
       "price": 34.94,
       "quantity": 16.781496507402633,
       "net": -0.879518231952972
+    },
+    {
+      "asset": "crypto:Kraken:LTC:USD",
+      "signal_time": "2026-12-08T03:42:49.597827+00:00",
+      "kind": "SL",
+      "bar_end": "2026-12-12T00:00:00+00:00",
+      "price": 40.63714285714286,
+      "quantity": 16.781496507402633,
+      "net": -96.62951106570878
     }
   ],
   "peak": 10000.0,
-  "drawdown": 0.024997658846577907,
+  "drawdown": 0.03466060995314874,
   "metrics": {
-    "realized_balance": 9750.023411534221,
-    "net_profit": -249.97658846577906,
-    "closed": 2,
+    "realized_balance": 9653.393900468513,
+    "net_profit": -346.6060995314874,
+    "closed": 3,
     "win_rate": 0.0,
-    "realized_drawdown": 0.024997658846577907,
+    "realized_drawdown": 0.03466060995314874,
     "target_hits": {
       "1": 0,
       "2": 0,
@@ -1141,7 +1197,8 @@
         "hits": [],
         "net": 0.0,
         "provider": "yahoo",
-        "decision": "slots full"
+        "decision": "slots full",
+        "later_accepted_at": "2026-12-12T01:22:50.502587+00:00"
       },
       {
         "asset": "equity:NASDAQ:NVDA:USD",
@@ -1190,9 +1247,112 @@
         "net": 0.0,
         "provider": "yahoo",
         "decision": "slots full"
+      },
+      {
+        "asset": "crypto:Kraken:LINK:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1796947200,
+        "signal_time": "2026-12-12T01:22:50.502587+00:00",
+        "zone": [
+          7.078970892857143,
+          7.375729107142858
+        ],
+        "stop": 8.414382857142858,
+        "original_stop": 8.414382857142858,
+        "targets": [
+          6.040317142857143,
+          4.853284285714285,
+          3.666251428571427
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-12T01:22:50.502587+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "kraken",
+        "decision": "accepted"
+      },
+      {
+        "asset": "crypto:Kraken:BTC:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1796947200,
+        "signal_time": "2026-12-12T01:22:50.502587+00:00",
+        "zone": [
+          45934.56785714285,
+          47930.83214285714
+        ],
+        "stop": 54917.75714285714,
+        "original_stop": 54917.75714285714,
+        "targets": [
+          38947.642857142855,
+          30962.585714285713,
+          22977.528571428567
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-12T01:22:50.502587+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "kraken",
+        "decision": "slots full"
+      },
+      {
+        "asset": "crypto:Kraken:SOL:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1796947200,
+        "signal_time": "2026-12-12T01:22:50.502587+00:00",
+        "zone": [
+          55.98607142857143,
+          58.59392857142857
+        ],
+        "stop": 67.72142857142858,
+        "original_stop": 67.72142857142858,
+        "targets": [
+          46.85857142857142,
+          36.427142857142854,
+          25.995714285714282
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-12T01:22:50.502587+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "kraken",
+        "decision": "slots full"
+      },
+      {
+        "asset": "crypto:Kraken:ATOM:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1796947200,
+        "signal_time": "2026-12-12T01:22:50.502587+00:00",
+        "zone": [
+          0.9826375,
+          1.0201625
+        ],
+        "stop": 1.1515,
+        "original_stop": 1.1515,
+        "targets": [
+          0.8513000000000001,
+          0.7012,
+          0.5511000000000001
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-12T01:22:50.502587+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "kraken",
+        "decision": "slots full"
       }
     ],
-    "waiting": [],
+    "waiting": [
+      "equity:NASDAQ:AMD:USD",
+      "equity:NASDAQ:AVGO:USD",
+      "equity:NASDAQ:META:USD",
+      "equity:NASDAQ:NVDA:USD",
+      "etf:NYSEARCA:EWG:USD",
+      "etf:NYSEARCA:SPY:USD"
+    ],
     "reserved": {
       "initial": 10000.0,
       "cash": 9849.100803952253,
