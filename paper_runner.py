@@ -20,6 +20,42 @@ def bar_times(asset, timestamp):
     return day, day + timedelta(days=1)
 
 
+def exposure_group(asset):
+    kind, _, symbol, _ = asset.split(':')
+    if kind == 'crypto':
+        return 'crypto'
+    if symbol in {'QQQ', 'MSFT', 'NVDA', 'AAPL', 'AMD', 'AVGO', 'GOOGL', 'META', 'AMZN', 'TSLA'}:
+        return 'technology'
+    if symbol in {'GLD', 'GC=F', 'XAUUSD', 'SLV', 'SI=F'}:
+        return 'metals'
+    if symbol in {'USO', 'CL=F', 'BZ=F'}:
+        return 'oil'
+    return asset
+
+
+def risk_admission(state, trade, snapshot):
+    from cross_asset import limits
+    decision = admission(state, trade)
+    if decision != 'accepted':
+        return decision
+    monitor = snapshot.get('cross_asset') or {}
+    score = monitor.get('score')
+    if not isinstance(score, (float, int)) or isinstance(score, bool) or not monitor.get('as_of'):
+        return 'risk unavailable'
+    age = datetime.fromisoformat(snapshot['generated_at']) - datetime.fromisoformat(monitor['as_of'])
+    if not timedelta(0) <= age <= timedelta(hours=1):
+        return 'risk stale'
+    fraction, cap = limits(score)
+    active = [t for t in state['trades'] if t['status'] in ('pending', 'open')]
+    if len(active) >= cap:
+        return 'risk cap'
+    group = exposure_group(trade['asset'])
+    if sum(exposure_group(t['asset']) == group for t in active) >= 2:
+        return 'group cap'
+    trade.update(risk_fraction=fraction, appetite_score=score)
+    return 'accepted'
+
+
 def run(state, snapshot, fetch=fetch_with_fallback):
     assets={a.key:(a,s) for a,s in UNIVERSE}
     position_feeds = {a.key: (a, s) for a, s in RETIRED_CRYPTO}
@@ -82,6 +118,7 @@ def run(state, snapshot, fetch=fetch_with_fallback):
             if end>datetime.now(timezone.utc):
                 continue
             advance(state,t,dict(start=start.isoformat(),end=end.isoformat(),open=b.open,high=b.high,low=b.low,close=b.close))
+    state['last_admissions'] = {}
     rows=sorted(snapshot['results'],key=lambda r:-max((r.get('directional') or {}).get('long_score',0),(r.get('directional') or {}).get('short_score',0)))
     for r in rows:
         if r['asset'] not in assets or not r.get('provider'):
@@ -90,8 +127,11 @@ def run(state, snapshot, fetch=fetch_with_fallback):
         if trade is None:
             continue
         trade['provider'] = r['provider']
-        decision = admission(state, trade)
-        observe(study, trade, decision)
+        # Keep the original fixed-risk slot experiment independent.
+        observe(study, trade, admission(state, trade))
+        decision = risk_admission(state, trade, snapshot)
+        counts = state['last_admissions']
+        counts[decision] = counts.get(decision, 0) + 1
         if decision == 'accepted':
             state['trades'].append(trade)
     settle(study, generated, study_bar)

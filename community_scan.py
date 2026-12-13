@@ -51,5 +51,11 @@ def snapshot(scanner=scan_universe, whale_scanner=None):
             'successful_assets':sum('error' not in r for r in results),
             'results':results, 'binance_whales':whale_scanner()}
 if __name__=='__main__':
+    from datetime import datetime, timezone
+    from cross_asset import monitor
+    data = snapshot()
+    now = datetime.now(timezone.utc)
+    data['cross_asset'] = monitor(now)
+    data['generated_at'] = datetime.now(timezone.utc).isoformat()
     with open('scan-results.json','w') as f:
-        json.dump(snapshot(),f,default=str,indent=2,allow_nan=False)
+        json.dump(data,f,default=str,indent=2,allow_nan=False)

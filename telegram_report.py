@@ -42,6 +42,14 @@ def readable_phase4(data, rows, directional):
     return '\n'.join(lines)
 
 def report(data):
+    message = research_report(data)
+    if data.get('cross_asset'):
+        from cross_asset import summary
+        return summary(data['cross_asset']) + '\n' + message
+    return message
+
+
+def research_report(data):
     if data.get("mode") != "research_only" or data.get("order_execution") is not False:
         raise ValueError("Unexpected research mode")
     rows = data["results"]

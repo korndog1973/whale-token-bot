@@ -50,7 +50,7 @@ def enter(ledger, t, o, start, bar_end):
         t['status']='expired'
         return
     reserved=sum(x.get('remaining',0)*x.get('entry',0) for x in ledger['trades'] if x['status']=='open')
-    qty=min(max(0,ledger['cash'])*.01/(risk+FEE*(o+t['stop'])),
+    qty=min(max(0,ledger['cash'])*min(.01, max(0., t.get('risk_fraction', .01)))/(risk+FEE*(o+t['stop'])),
             max(0,ledger['cash']-reserved)/(o*(1+FEE)))
     if qty<=0:
         t['status']='expired'

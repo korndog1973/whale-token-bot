@@ -150,6 +150,16 @@ elif page == 'Paper portfolio':
         st.error('Could not load the persistent paper ledger: ' + type(exc).__name__)
         st.caption('The dashboard reads the scheduled GitHub Actions ledger. It refreshes every two minutes.')
     else:
+        if snapshot.get('cross_asset'):
+            from cross_asset import summary
+            monitor = snapshot['cross_asset']
+            st.subheader('Cross-asset risk')
+            st.write(summary(monitor))
+            st.caption('Signal-time limits for both directions. Existing commitments keep their original terms.')
+            with st.expander('Indicator readings and admissions'):
+                st.write(monitor['groups'])
+                st.dataframe(pd.DataFrame(monitor['indicators']), hide_index=True)
+                st.write(ledger.get('last_admissions', {}))
         trades = ledger.get('trades', [])
         active = [t for t in trades if t.get('status') in ('open', 'pending')]
         open_count = sum(t.get('status') == 'open' for t in active)
@@ -162,7 +172,7 @@ elif page == 'Paper portfolio':
         c4.metric('Closed trades', str(metrics.get('closed', 0)))
         st.caption(f"Last market scan: {snapshot.get('generated_at', 'unknown')} · $10,000 virtual starting balance")
         if active:
-            columns = ['asset', 'side', 'score', 'status', 'entry', 'stop', 'targets', 'remaining', 'net']
+            columns = ['asset', 'side', 'score', 'appetite_score', 'risk_fraction', 'status', 'entry', 'stop', 'targets', 'remaining', 'net']
             rows = [{key: trade.get(key) for key in columns} for trade in active]
             st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
         else:
