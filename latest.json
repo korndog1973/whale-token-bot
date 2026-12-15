@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T11:36:52.893189+00:00",
-  "sessions": "XNYS, XTSE",
+  "generated_at": "2026-12-15T17:12:32.212856+00:00",
+  "sessions": "Crypto daily close, XKRX, XTKS",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 59,
@@ -6515,10 +6515,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3695.25,
+        "price": 3702.530029,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-15T11:36:03+00:00",
-        "age_seconds": 24.526382
+        "updated_at": "2026-12-15T17:12:03+00:00",
+        "age_seconds": 3.174663
       },
       "qualified": false
     },
@@ -6555,7 +6555,7 @@
     "source": "binance_public_spot",
     "research_only": true,
     "order_execution": false,
-    "generated_at": "2026-12-15T11:36:42.258814+00:00",
+    "generated_at": "2026-12-15T17:12:21.276484+00:00",
     "assets": [
       {
         "symbol": "BTCUSDT",
@@ -6572,13 +6572,13 @@
     ]
   },
   "cross_asset": {
-    "as_of": "2026-12-15T11:36:42.545736+00:00",
-    "score": 38.46,
+    "as_of": "2026-12-15T17:12:21.596347+00:00",
+    "score": 38.68,
     "coverage": 26,
     "groups": {
       "Policy": 57.25,
       "Volatility": 46.11,
-      "Credit": 26.41,
+      "Credit": 27.86,
       "Technology": 48.63,
       "Crypto": 7.22,
       "Dollar and commodities": 25.84
@@ -6641,14 +6641,14 @@
       {
         "name": "BAMLH0A0HYM2",
         "group": "Credit",
-        "day": "2026-12-11",
-        "score": 10.9
+        "day": "2026-12-14",
+        "score": 16.36
       },
       {
         "name": "BAMLC0A0CM",
         "group": "Credit",
-        "day": "2026-12-11",
-        "score": 11.93
+        "day": "2026-12-14",
+        "score": 12.31
       },
       {
         "name": "HYG",
