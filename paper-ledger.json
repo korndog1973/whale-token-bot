@@ -43,7 +43,7 @@
         635.6985648018973
       ],
       "status": "open",
-      "last_bar": "2026-12-14T21:00:00+00:00",
+      "last_bar": "2026-12-15T21:00:00+00:00",
       "hits": [
         0
       ],
@@ -1799,17 +1799,178 @@
         "net": 0.0,
         "provider": "kraken",
         "decision": "asset active"
+      },
+      {
+        "asset": "etf:NYSEARCA:SPY:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1797292800,
+        "signal_time": "2026-12-16T18:49:38.959373+00:00",
+        "zone": [
+          685.6183973039899,
+          691.5216173444476
+        ],
+        "stop": 712.1828874860491,
+        "original_stop": 712.1828874860491,
+        "targets": [
+          664.9571271623884,
+          641.3442470005581,
+          617.7313668387277
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-16T18:49:38.959373+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "asset active"
+      },
+      {
+        "asset": "etf:NASDAQ:QQQ:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1797292800,
+        "signal_time": "2026-12-16T18:49:38.959373+00:00",
+        "zone": [
+          622.6450304303851,
+          630.4150281633649
+        ],
+        "stop": 657.6100202287946,
+        "original_stop": 657.6100202287946,
+        "targets": [
+          595.4500383649554,
+          564.3700474330357,
+          533.290056501116
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-16T18:49:38.959373+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
+      },
+      {
+        "asset": "etf:NYSEARCA:EWJ:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1797292800,
+        "signal_time": "2026-12-16T18:49:38.959373+00:00",
+        "zone": [
+          84.65160683223179,
+          85.34839316776821
+        ],
+        "stop": 87.78714534214565,
+        "original_stop": 87.78714534214565,
+        "targets": [
+          82.21285465785435,
+          79.4257093157087,
+          76.63856397356307
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-16T18:49:38.959373+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
+      },
+      {
+        "asset": "equity:NASDAQ:GOOGL:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1797292800,
+        "signal_time": "2026-12-16T18:49:38.959373+00:00",
+        "zone": [
+          260.1410778590611,
+          264.9989367893764
+        ],
+        "stop": 282.0014430454799,
+        "original_stop": 282.0014430454799,
+        "targets": [
+          243.1385716029576,
+          223.70713588169644,
+          204.27570016043526
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-16T18:49:38.959373+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
+      },
+      {
+        "asset": "equity:NASDAQ:AMD:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1797292800,
+        "signal_time": "2026-12-16T18:49:38.959373+00:00",
+        "zone": [
+          408.30268696376254,
+          423.2773301260812
+        ],
+        "stop": 475.68858119419644,
+        "original_stop": 475.68858119419644,
+        "targets": [
+          355.8914358956473,
+          295.99286324637274,
+          236.09429059709822
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-16T18:49:38.959373+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
+      },
+      {
+        "asset": "equity:NASDAQ:NVDA:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1797292800,
+        "signal_time": "2026-12-16T18:49:38.959373+00:00",
+        "zone": [
+          117.28910854884556,
+          121.15089389256069
+        ],
+        "stop": 134.6671425955636,
+        "original_stop": 134.6671425955636,
+        "targets": [
+          103.77285984584263,
+          88.32571847098214,
+          72.87857709612166
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-16T18:49:38.959373+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
+      },
+      {
+        "asset": "equity:NASDAQ:AMZN:USD",
+        "side": "SHORT",
+        "score": 80,
+        "signal_bar": 1797292800,
+        "signal_time": "2026-12-16T18:49:38.959373+00:00",
+        "zone": [
+          248.8492818559919,
+          252.8907083783831
+        ],
+        "stop": 267.0357012067522,
+        "original_stop": 267.0357012067522,
+        "targets": [
+          234.70428902762276,
+          218.53858293805803,
+          202.37287684849332
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-16T18:49:38.959373+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
       }
     ],
     "waiting": [
-      "equity:NASDAQ:AMD:USD",
-      "equity:NASDAQ:GOOGL:USD",
-      "equity:NASDAQ:META:USD",
-      "equity:NASDAQ:NVDA:USD",
-      "etf:NASDAQ:QQQ:USD",
-      "etf:NYSEARCA:EWG:USD",
-      "etf:NYSEARCA:EWJ:USD",
-      "etf:NYSEARCA:SPY:USD"
+      "etf:NYSEARCA:EWG:USD"
     ],
     "reserved": {
       "initial": 10000.0,
@@ -4264,7 +4425,7 @@
     }
   },
   "last_admissions": {
-    "asset active": 2,
-    "risk cap": 5
+    "asset active": 1,
+    "risk cap": 6
   }
 }
