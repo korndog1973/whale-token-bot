@@ -201,7 +201,7 @@
         0.3533700000000001
       ],
       "status": "open",
-      "last_bar": "2026-12-15T00:00:00+00:00",
+      "last_bar": "2026-12-16T00:00:00+00:00",
       "hits": [],
       "net": -0.8677869608180868,
       "provider": "kraken",
@@ -302,7 +302,7 @@
         3.666251428571427
       ],
       "status": "open",
-      "last_bar": "2026-12-15T00:00:00+00:00",
+      "last_bar": "2026-12-16T00:00:00+00:00",
       "hits": [],
       "net": -0.7871951394088109,
       "provider": "kraken",
@@ -1801,7 +1801,16 @@
         "decision": "asset active"
       }
     ],
-    "waiting": [],
+    "waiting": [
+      "equity:NASDAQ:AMD:USD",
+      "equity:NASDAQ:GOOGL:USD",
+      "equity:NASDAQ:META:USD",
+      "equity:NASDAQ:NVDA:USD",
+      "etf:NASDAQ:QQQ:USD",
+      "etf:NYSEARCA:EWG:USD",
+      "etf:NYSEARCA:EWJ:USD",
+      "etf:NYSEARCA:SPY:USD"
+    ],
     "reserved": {
       "initial": 10000.0,
       "cash": 9776.976313157513,
@@ -4255,7 +4264,7 @@
     }
   },
   "last_admissions": {
-    "asset active": 3,
-    "risk cap": 7
+    "asset active": 2,
+    "risk cap": 5
   }
 }
