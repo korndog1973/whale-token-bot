@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-16T10:24:15.787726+00:00",
-  "sessions": "Crypto daily close, XKRX, XTKS",
+  "generated_at": "2026-12-16T12:47:12.516383+00:00",
+  "sessions": "XHKG",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 60,
@@ -6539,8 +6539,8 @@
         },
         {
           "provider": "dukascopy_spot_bid",
-          "error": "HTTPError",
-          "http_status": 429,
+          "error": "ConnectTimeout",
+          "http_status": null,
           "reason": null
         },
         {
@@ -6559,10 +6559,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3654.429932,
+        "price": 3660.929932,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-16T10:23:35+00:00",
-        "age_seconds": 18.018838
+        "updated_at": "2026-12-16T12:46:35+00:00",
+        "age_seconds": 11.018302
       },
       "qualified": false
     },
@@ -6585,7 +6585,7 @@
     "source": "binance_public_spot",
     "research_only": true,
     "order_execution": false,
-    "generated_at": "2026-12-16T10:24:05.851304+00:00",
+    "generated_at": "2026-12-16T12:47:02.020461+00:00",
     "assets": [
       {
         "symbol": "BTCUSDT",
@@ -6602,7 +6602,7 @@
     ]
   },
   "cross_asset": {
-    "as_of": "2026-12-16T10:24:06.282695+00:00",
+    "as_of": "2026-12-16T12:47:02.309810+00:00",
     "score": 41.77,
     "coverage": 26,
     "groups": {
