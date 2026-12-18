@@ -43,7 +43,7 @@
         635.6985648018973
       ],
       "status": "open",
-      "last_bar": "2026-12-16T21:00:00+00:00",
+      "last_bar": "2026-12-17T21:00:00+00:00",
       "hits": [
         0
       ],
@@ -100,7 +100,7 @@
         36.002859933035715
       ],
       "status": "open",
-      "last_bar": "2026-12-16T21:00:00+00:00",
+      "last_bar": "2026-12-17T21:00:00+00:00",
       "hits": [
         0
       ],
@@ -203,7 +203,7 @@
         0.3533700000000001
       ],
       "status": "open",
-      "last_bar": "2026-12-17T00:00:00+00:00",
+      "last_bar": "2026-12-18T00:00:00+00:00",
       "hits": [],
       "net": -0.8677869608180868,
       "provider": "kraken",
@@ -304,7 +304,7 @@
         3.666251428571427
       ],
       "status": "open",
-      "last_bar": "2026-12-17T00:00:00+00:00",
+      "last_bar": "2026-12-18T00:00:00+00:00",
       "hits": [],
       "net": -0.7871951394088109,
       "provider": "kraken",
@@ -2170,9 +2170,107 @@
         "net": 0.0,
         "provider": "kraken",
         "decision": "asset active"
+      },
+      {
+        "asset": "etf:NYSEARCA:SPY:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1797465600,
+        "signal_time": "2026-12-18T02:52:59.427052+00:00",
+        "zone": [
+          716.2210845947266,
+          722.0589447021484
+        ],
+        "stop": 742.491455078125,
+        "original_stop": 742.491455078125,
+        "targets": [
+          695.78857421875,
+          672.4371337890625,
+          649.085693359375
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-18T02:52:59.427052+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "asset active"
+      },
+      {
+        "asset": "equity:NASDAQ:GOOGL:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1797465600,
+        "signal_time": "2026-12-18T02:52:59.427052+00:00",
+        "zone": [
+          277.5492973327637,
+          282.2907295227051
+        ],
+        "stop": 298.8857421875,
+        "original_stop": 298.8857421875,
+        "targets": [
+          260.95428466796875,
+          241.98855590820312,
+          223.0228271484375
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-18T02:52:59.427052+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
+      },
+      {
+        "asset": "etf:NYSEARCA:EWJ:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1797465600,
+        "signal_time": "2026-12-18T02:52:59.427052+00:00",
+        "zone": [
+          88.0207166671753,
+          88.71928882598877
+        ],
+        "stop": 91.16429138183594,
+        "original_stop": 91.16429138183594,
+        "targets": [
+          85.57571411132812,
+          82.78142547607422,
+          79.98713684082031
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-18T02:52:59.427052+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
+      },
+      {
+        "asset": "etf:NYSEARCA:EWG:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1797465600,
+        "signal_time": "2026-12-18T02:52:59.427052+00:00",
+        "zone": [
+          39.11785895483835,
+          39.36214440209525
+        ],
+        "stop": 40.21714346749442,
+        "original_stop": 40.21714346749442,
+        "targets": [
+          38.26285988943918,
+          37.28571810041155,
+          36.30857631138393
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-18T02:52:59.427052+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "asset active"
       }
     ],
-    "waiting": [],
+    "waiting": [
+      "equity:NASDAQ:META:USD"
+    ],
     "reserved": {
       "initial": 10000.0,
       "cash": 9776.976313157513,
@@ -4970,7 +5068,7 @@
     }
   },
   "last_admissions": {
-    "asset active": 3,
-    "risk cap": 5
+    "risk cap": 3,
+    "asset active": 2
   }
 }
