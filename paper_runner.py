@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from paper_phase5 import new_ledger, candidate, admission, advance, metrics
+from paper_exit_study import update_research
 from slot_study import new_study, observe, settle
 import exchange_calendars as calendars
 
@@ -144,6 +145,7 @@ if __name__=='__main__':
     assert snapshot['order_execution'] is False
     events=run(state,snapshot)
     state['metrics']=metrics(state)
+    update_research(state, snapshot['generated_at'])
     tmp=p.with_suffix('.tmp')
     tmp.write_text(json.dumps(state,indent=2,allow_nan=False))
     tmp.replace(p)

@@ -39,3 +39,20 @@ USDT-quoted notional is not guaranteed to equal USD. These observations
 are kept separate from the bot's existing daily scoring and paper ledger.
 The script must be invoked separately or added to the scan schedule to
 refresh the JSON file; dashboard publishing is not yet wired.
+
+
+## Paper exit study and stop audit
+
+The scheduled paper ledger includes an `exit_study`: 25% versus 50% at TP1,
+another 25% at TP2, and the remainder at TP3 or the stop. Both use the same
+paper entries, initial quantities, simulated fill prices, and per-unit fees.
+The first run sets the study start. Only signals from then on are included,
+and only matched closed trades contribute to P&L and drawdown. This isolates
+exit sizing: no compounding or unrealized P&L. The simulated portfolio also
+omits funding, borrow, and market impact. No trades means no result.
+
+The `stop_audit` shows each recorded stop trigger, simulated fill, and extra
+loss caused by the price gap. The Dec 7 TSLA paper trade was stopped at a
+$370.81 fill against a $385.40 stop: about $99.89 planned loss at the trigger
+(including modeled fees), plus $40.57 from the opening gap. The fill logic is
+unchanged, and no order execution is enabled.
