@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T15:40:10.540861+00:00",
-  "sessions": "XLON, XETR",
+  "generated_at": "2026-12-23T20:04:35.516513+00:00",
+  "sessions": "XNYS, XTSE",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 59,
@@ -878,39 +878,39 @@
     },
     {
       "asset": "equity:ASX:BHP.AX:AUD",
-      "timestamp": 1797811200,
-      "regime": "range",
+      "timestamp": 1797897600,
+      "regime": "compression",
       "candidates": [],
       "ranking_score": 45,
       "provider": "yahoo",
       "attempts": [],
       "technical": {
-        "close": 57.54999923706055,
-        "sma50": 56.85980010986328,
-        "sma200": 58.70569999694824,
-        "ema9": 56.93615065626334,
-        "ema21": 56.65457374350689,
-        "ema55": 57.4306902295377,
-        "rsi": 54.25808086278009,
-        "macd": 0.13874472743825805,
-        "macd_signal": -0.0526709281314133,
-        "bb_upper": 59.40305701340944,
-        "bb_lower": 53.39694298659056,
-        "atr": 1.279603943416663,
-        "adx": 12.155752362274328,
-        "obv": 193452179.0,
-        "relative_volume": 0.5266617231978694,
-        "anchored_vwap": 48.663174494314546,
+        "close": 57.810001373291016,
+        "sma50": 56.79880012512207,
+        "sma200": 58.7457500076294,
+        "ema9": 57.110920799668875,
+        "ema21": 56.7596126189418,
+        "ema55": 57.44423705610032,
+        "rsi": 55.41059352073223,
+        "macd": 0.20750106685856196,
+        "macd_signal": -0.0006365291334182524,
+        "bb_upper": 59.047835546416145,
+        "bb_lower": 54.31116446884264,
+        "atr": 1.2453464643912262,
+        "adx": 12.122304199306068,
+        "obv": 199432353.0,
+        "relative_volume": 0.6143211137667,
+        "anchored_vwap": 48.67589106003556,
         "support": 51.47999954223633,
         "resistance": 59.22999954223633,
-        "daily_change_pct": -0.3117968241868592,
-        "daily_volume": 5253724.0,
-        "volume_vs_prior_20": 0.5266617231978694,
+        "daily_change_pct": 0.4517847778928116,
+        "daily_volume": 5980174.0,
+        "volume_vs_prior_20": 0.6143211137667,
         "high_volume": false,
-        "macd_histogram": 0.19141565556967136
+        "macd_histogram": 0.2081375959919802
       },
       "volume_available": true,
-      "bars": 507,
+      "bars": 508,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -941,14 +941,14 @@
       },
       "weekly_confirmation": null,
       "risk": {
-        "atr_pct": 2.2234647443620377,
-        "drawdown_60_bar_pct": 8.447345405237849,
+        "atr_pct": 2.154205906949853,
+        "drawdown_60_bar_pct": 8.033724448021928,
         "elevated_volatility": false
       },
       "historical_validation": {
         "status": "evaluated",
         "holdout_start_index": 338,
-        "holdout_bars": 169,
+        "holdout_bars": 170,
         "threshold": 60,
         "holding_bars": 5,
         "cost_per_side": 0.005,
@@ -6389,10 +6389,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3578.439941,
+        "price": 3610.719971,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-23T15:39:38+00:00",
-        "age_seconds": 10.624418
+        "updated_at": "2026-12-23T20:04:09+00:00",
+        "age_seconds": 9.552564
       },
       "qualified": false
     },
@@ -6429,7 +6429,7 @@
     "source": "binance_public_spot",
     "research_only": true,
     "order_execution": false,
-    "generated_at": "2026-12-23T15:40:06.104603+00:00",
+    "generated_at": "2026-12-23T20:04:32.082042+00:00",
     "assets": [
       {
         "symbol": "BTCUSDT",
@@ -6446,13 +6446,13 @@
     ]
   },
   "cross_asset": {
-    "as_of": "2026-12-23T15:40:06.329914+00:00",
-    "score": 73.69,
+    "as_of": "2026-12-23T20:04:32.233913+00:00",
+    "score": 74.25,
     "coverage": 26,
     "groups": {
       "Policy": 37.02,
       "Volatility": 88.8,
-      "Credit": 87.65,
+      "Credit": 91.39,
       "Technology": 100,
       "Crypto": 81.22,
       "Dollar and commodities": 63.4
@@ -6515,14 +6515,14 @@
       {
         "name": "BAMLH0A0HYM2",
         "group": "Credit",
-        "day": "2026-12-21",
-        "score": 90.9
+        "day": "2026-12-22",
+        "score": 98.58
       },
       {
         "name": "BAMLC0A0CM",
         "group": "Credit",
-        "day": "2026-12-21",
-        "score": 85.38
+        "day": "2026-12-22",
+        "score": 92.65
       },
       {
         "name": "HYG",
