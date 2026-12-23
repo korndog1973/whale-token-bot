@@ -203,7 +203,7 @@
         0.3533700000000001
       ],
       "status": "open",
-      "last_bar": "2026-12-22T00:00:00+00:00",
+      "last_bar": "2026-12-23T00:00:00+00:00",
       "hits": [],
       "net": -0.8677869608180868,
       "provider": "kraken",
@@ -304,7 +304,7 @@
         3.666251428571427
       ],
       "status": "open",
-      "last_bar": "2026-12-22T00:00:00+00:00",
+      "last_bar": "2026-12-23T00:00:00+00:00",
       "hits": [],
       "net": -0.7871951394088109,
       "provider": "kraken",
@@ -2388,7 +2388,13 @@
         "decision": "asset active"
       }
     ],
-    "waiting": [],
+    "waiting": [
+      "equity:NASDAQ:GOOGL:USD",
+      "equity:NASDAQ:META:USD",
+      "equity:NASDAQ:NVDA:USD",
+      "equity:NASDAQ:TSLA:USD",
+      "etf:NYSEARCA:EWG:USD"
+    ],
     "reserved": {
       "initial": 10000.0,
       "cash": 9677.187341394927,
