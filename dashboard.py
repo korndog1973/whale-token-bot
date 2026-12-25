@@ -33,10 +33,10 @@ def bars(a, source):
 
 
 @st.cache_data(ttl=120, show_spinner=False)
-def research_data(name):
+def research_data(name, branch="research-data"):
     base = os.getenv(
-        'WHALE_RESEARCH_DATA_BASE',
-        'https://raw.githubusercontent.com/korndog1973/whale-token-bot/research-data',
+        'WHALE_RESEARCH_DATA_BASE' if branch == 'research-data' else 'ROACH_RESEARCH_DATA_BASE',
+        f'https://raw.githubusercontent.com/korndog1973/whale-token-bot/{branch}',
     ).rstrip('/')
     request = urllib.request.Request(
         f'{base}/{name}',
@@ -178,7 +178,10 @@ elif page == 'Paper portfolio':
         else:
             st.info('No open or pending paper positions in the latest ledger.')
         st.subheader('Roach Bot | paper research challenger')
-        roach = ledger.get('roach_bot') or {}
+        try:
+            roach = research_data('roach-ledger.json', 'roach-research-data')
+        except Exception:
+            roach = {}
         report = roach.get('report')
         if report:
             st.caption(f"Forward study since {roach['started']} · {report['matched_closed']} matched closed trades · {report['active']} active · {report['verdict']}")
