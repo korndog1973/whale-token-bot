@@ -56,3 +56,34 @@ loss caused by the price gap. The Dec 7 TSLA paper trade was stopped at a
 $370.81 fill against a $385.40 stop: about $99.89 planned loss at the trigger
 (including modeled fees), plus $40.57 from the opening gap. The fill logic is
 unchanged, and no order execution is enabled.
+
+
+## Roach Bot | forward paper challenger
+
+Roach Bot is a separate **research-only** comparison within the Whale Bot
+scheduled snapshot. Its data is stored in the `roach_bot` field without changing
+the original cash, positions, fills, signals, settings or alert destinations.
+The paper portfolio dashboard displays the comparison when the first scheduled
+snapshot is published. It records context on accepted baseline signals from
+the first run onwards, never using later prices to decide which trades qualify.
+
+Four paired arms compare identical original fills and modeled fees:
+
+- Whale baseline: unchanged 25% at target 1, 25% at target 2 and remainder.
+- Take half at target 1: 50% at TP1, 25% at TP2, remaining at TP3 or stop.
+- Half equity gap exposure: halve the original dollar position in stocks
+  and ETFs, leaving crypto unchanged. This is a size sensitivity, not a
+  forecast of earnings or opening gaps; keep the stop-gap audit separate.
+- Strict short trend: require close below SMA200, EMA21 below EMA55, negative
+  MACD histogram on the signal snapshot. Missing inputs do not pass; long
+  trades are unchanged. Skipped positions have zero P&L, no slot replacements.
+
+Only matched fully closed baseline trades are included. All arms avoid
+compounding, assumed replacement fills, hindsight, and automatic promotions.
+Track executed trades, wins/losses, dollar P&L and bar-end realized drawdown.
+Review at 30 matched closed trades, prefer 50 or more with sufficiently many
+eligible trades per arm and out-of-sample confirmation. No automatic switch or
+live order. An earnings-specific test needs a point-in-time earnings calendar.
+Insider buys stay inactive until Muse provides verified SEC Form 4 transaction
+data with filing timestamps, transaction code P, amount, and deduplication;
+a reported purchase is not necessarily an open-market purchase or a buy signal.
