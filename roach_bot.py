@@ -1,9 +1,11 @@
 """Roach Bot: forward-only, paired paper research. No order or alert execution."""
 from math import isclose, isfinite
 from collections import defaultdict
+from paper_phase5 import FEE
 
 MIN_CLOSED = 30
 PREFERRED_CLOSED = 50
+PRIMARY_ARM = 'take_half_at_tp1'
 ARMS = ("whale_baseline", "take_half_at_tp1", "half_equity_gap_exposure", "strict_short_trend")
 
 
@@ -102,6 +104,8 @@ def refresh(study, ledger, generated):
     flows = {a: defaultdict(float) for a in ARMS}
     per_trade = {a: [] for a in ARMS}
     matched = excluded = active = skipped = unknown = 0
+    risk_ratios = {a: [] for a in ARMS}
+    paired = []
     for t in ledger["trades"]:
         context = study["signals"].get(key(t))
         if not context:
@@ -112,6 +116,11 @@ def refresh(study, ledger, generated):
             continue
         replayed = replay(t, grouped[key(t)])
         if replayed is None:
+            excluded += 1
+            continue
+        size = grouped[key(t)][0]["quantity"]
+        base_risk = size * (abs(t["entry"] - t["original_stop"]) + FEE * (t["entry"] + t["original_stop"]))
+        if not isfinite(base_risk) or base_risk <= 0:
             excluded += 1
             continue
         matched += 1
@@ -128,10 +137,25 @@ def refresh(study, ledger, generated):
         for arm in ARMS:
             if arm != "strict_short_trend" or trend_ok:
                 per_trade[arm].append(totals[arm])
+                risk = base_risk * (context["session_gap_exposure_scale"] if arm == "half_equity_gap_exposure" else 1.)
+                risk_ratios[arm].append(totals[arm] / risk)
+        paired.append((t.get("exit_time", ""), key(t),
+                       (totals[PRIMARY_ARM]-totals["whale_baseline"])/base_risk))
+    paired.sort()
+    def delta(points):
+        return sum(x[2] for x in points)/len(points) if points else None
+    arms = {a: summarize(flows[a], per_trade[a]) for a in ARMS}
+    for a, stats in arms.items():
+        stats["avg_R_per_executed_trade"] = sum(risk_ratios[a])/len(risk_ratios[a]) if risk_ratios[a] else None
+        stats["avg_R_per_matched_signal"] = sum(risk_ratios[a])/matched if matched else None
     study["as_of"] = generated
     study["report"] = dict(matched_closed=matched, active=active, excluded=excluded,
         short_filter_skipped=skipped, short_filter_unknown=unknown,
         minimum_closed=MIN_CLOSED, preferred_closed=PREFERRED_CLOSED,
-        verdict="collecting; no promotion" if matched < MIN_CLOSED else "review only; no automatic promotion",
-        arms={a: summarize(flows[a], per_trade[a]) for a in ARMS})
+        verdict="collecting; no promotion" if matched < PREFERRED_CLOSED else "review only; no automatic promotion",
+        primary_arm=PRIMARY_ARM, validation_n=min(matched, MIN_CLOSED),
+        confirmation_n=max(0,matched-MIN_CLOSED),
+        validation_avg_paired_delta_R=delta(paired[:MIN_CLOSED]),
+        confirmation_avg_paired_delta_R=delta(paired[MIN_CLOSED:]),
+        arms=arms)
     return study["report"]
