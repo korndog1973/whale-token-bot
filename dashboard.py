@@ -177,6 +177,17 @@ elif page == 'Paper portfolio':
             st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
         else:
             st.info('No open or pending paper positions in the latest ledger.')
+        st.subheader('Roach Bot | paper research challenger')
+        roach = ledger.get('roach_bot') or {}
+        report = roach.get('report')
+        if report:
+            st.caption(f"Forward study since {roach['started']} · {report['matched_closed']} matched closed trades · {report['active']} active · {report['verdict']}")
+            table = [{'Paper scenario': name, **values}
+                     for name, values in report['arms'].items()]
+            st.dataframe(pd.DataFrame(table), use_container_width=True, hide_index=True)
+            st.caption('Same baseline fills and fixed signal-time quantities; not an independent compounded account. Half-equity exposure is a gap-risk sensitivity, not an earnings calendar. Insider filter inactive pending verified data. No real-money trades.')
+        else:
+            st.info('Awaiting the first scheduled Roach Bot paper research snapshot.')
         with st.expander('Recent simulated trade events'):
             events = pd.DataFrame(ledger.get('events', []))
             if events.empty:
