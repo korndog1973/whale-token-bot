@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from paper_phase5 import new_ledger, candidate, admission, advance, metrics
 from paper_exit_study import update_research
+from roach_bot import start as start_roach, remember as remember_roach, refresh as refresh_roach
 from slot_study import new_study, observe, settle
 import exchange_calendars as calendars
 
@@ -62,6 +63,7 @@ def run(state, snapshot, fetch=fetch_with_fallback):
     position_feeds = {a.key: (a, s) for a, s in RETIRED_CRYPTO}
     position_feeds.update(assets)
     generated = snapshot['generated_at']
+    roach = start_roach(state, generated)
     if 'slot_study' not in state:
         state['slot_study'] = new_study(generated)
     study = state['slot_study']
@@ -135,6 +137,8 @@ def run(state, snapshot, fetch=fetch_with_fallback):
         counts[decision] = counts.get(decision, 0) + 1
         if decision == 'accepted':
             state['trades'].append(trade)
+            remember_roach(roach, trade, r)
+    refresh_roach(roach, state, generated)
     settle(study, generated, study_bar)
     return state['events'][before:]
 
