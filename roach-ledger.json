@@ -1,0 +1,130 @@
+{
+  "name": "Roach Bot",
+  "mode": "paper_research_only",
+  "started": "2026-12-25T03:34:18.687567+00:00",
+  "signals": {
+    "equity:NASDAQ:TSLA:USD|2026-12-25T03:34:18.687567+00:00": {
+      "asset": "equity:NASDAQ:TSLA:USD",
+      "side": "LONG",
+      "signal_time": "2026-12-25T03:34:18.687567+00:00",
+      "short_trend_aligned": false,
+      "session_gap_exposure_scale": 0.5
+    }
+  },
+  "insider_filter": "not active; verified timestamped Form 4 source feed required",
+  "as_of": "2026-12-25T03:34:18.687567+00:00",
+  "report": {
+    "matched_closed": 0,
+    "active": 1,
+    "excluded": 0,
+    "short_filter_skipped": 0,
+    "short_filter_unknown": 0,
+    "minimum_closed": 30,
+    "preferred_closed": 50,
+    "verdict": "collecting; no promotion",
+    "primary_arm": "take_half_at_tp1",
+    "validation_n": 0,
+    "confirmation_n": 0,
+    "validation_avg_paired_delta_R": null,
+    "confirmation_avg_paired_delta_R": null,
+    "arms": {
+      "whale_baseline": {
+        "net": 0.0,
+        "realized_drawdown_dollars": 0.0,
+        "executed_closed": 0,
+        "avg_net_per_executed": null,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": null,
+        "avg_R_per_executed_trade": null,
+        "avg_R_per_matched_signal": null
+      },
+      "take_half_at_tp1": {
+        "net": 0.0,
+        "realized_drawdown_dollars": 0.0,
+        "executed_closed": 0,
+        "avg_net_per_executed": null,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": null,
+        "avg_R_per_executed_trade": null,
+        "avg_R_per_matched_signal": null
+      },
+      "half_equity_gap_exposure": {
+        "net": 0.0,
+        "realized_drawdown_dollars": 0.0,
+        "executed_closed": 0,
+        "avg_net_per_executed": null,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": null,
+        "avg_R_per_executed_trade": null,
+        "avg_R_per_matched_signal": null
+      },
+      "strict_short_trend": {
+        "net": 0.0,
+        "realized_drawdown_dollars": 0.0,
+        "executed_closed": 0,
+        "avg_net_per_executed": null,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": null,
+        "avg_R_per_executed_trade": null,
+        "avg_R_per_matched_signal": null
+      }
+    }
+  },
+  "stop_audit": [
+    {
+      "asset": "equity:NASDAQ:TSLA:USD",
+      "bar_end": "2026-12-07T21:00:00+00:00",
+      "stop": 385.4028625488281,
+      "fill": 370.80999755859375,
+      "adverse_gap_per_unit": 14.592864990234375,
+      "additional_loss_after_fees": 40.572211369200964,
+      "trade_net": -140.4654840901988
+    },
+    {
+      "asset": "etf:NYSEARCA:GLD:USD",
+      "bar_end": "2026-12-09T21:00:00+00:00",
+      "stop": 349.5257088797433,
+      "fill": 349.5257088797433,
+      "adverse_gap_per_unit": 0.0,
+      "additional_loss_after_fees": 0.0,
+      "trade_net": -99.96558527741159
+    },
+    {
+      "asset": "crypto:Kraken:LTC:USD",
+      "bar_end": "2026-12-12T00:00:00+00:00",
+      "stop": 40.63714285714286,
+      "fill": 40.63714285714286,
+      "adverse_gap_per_unit": 0.0,
+      "additional_loss_after_fees": 0.0,
+      "trade_net": -97.50902929766175
+    },
+    {
+      "asset": "etf:NYSEARCA:EWG:USD",
+      "bar_end": "2026-12-23T21:00:00+00:00",
+      "stop": 40.36000061035156,
+      "fill": 40.619998931884766,
+      "adverse_gap_per_unit": 0.2599983215332031,
+      "additional_loss_after_fees": 14.054071067594577,
+      "trade_net": 5.08334657727848
+    },
+    {
+      "asset": "etf:NYSEARCA:SPY:USD",
+      "bar_end": "2026-12-24T18:00:00+00:00",
+      "stop": 735.52001953125,
+      "fill": 736.6199951171875,
+      "adverse_gap_per_unit": 1.0999755859375,
+      "additional_loss_after_fees": 2.577233567359057,
+      "trade_net": 17.880328442144855
+    }
+  ],
+  "notification_fingerprint": [
+    1,
+    0,
+    1,
+    0
+  ]
+}
