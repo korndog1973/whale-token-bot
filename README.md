@@ -60,11 +60,15 @@ unchanged, and no order execution is enabled.
 
 ## Roach Bot | forward paper challenger
 
-Roach Bot is a separate **research-only** comparison within the Whale Bot
-scheduled snapshot. Its data is stored in the `roach_bot` field without changing
+Roach Bot is a separate **research-only** comparison run AFTER the scheduled Whale Bot
+snapshot by a separate workflow, `roach-paper.yml`. Its data is stored in an independent
+`roach-research-data` branch without changing
 the original cash, positions, fills, signals, settings or alert destinations.
 The paper portfolio dashboard displays the comparison when the first scheduled
-snapshot is published. It records context on accepted baseline signals from
+snapshot is published. The existing Telegram connection delivers one clearly
+labeled Roach message on first report or change to matched/active counts. No
+new credentials or order permissions. A failed Roach run cannot interrupt Whale's
+existing workflow. It records context on accepted baseline signals from
 the first run onwards, never using later prices to decide which trades qualify.
 
 Four paired arms compare identical original fills and modeled fees:
@@ -80,9 +84,12 @@ Four paired arms compare identical original fills and modeled fees:
 
 Only matched fully closed baseline trades are included. All arms avoid
 compounding, assumed replacement fills, hindsight, and automatic promotions.
-Track executed trades, wins/losses, dollar P&L and bar-end realized drawdown.
-Review at 30 matched closed trades, prefer 50 or more with sufficiently many
-eligible trades per arm and out-of-sample confirmation. No automatic switch or
+Track dollar P&L, realized drawdown and average R per executed trade and per
+matched signal; R denominator is modeled original stop risk including fees.
+The pre-registered primary arm is 50% TP1; other arms are exploratory.
+First 30 matched closes are validation, next 20+ confirmation, ordered by
+recorded exit time and trade identity, with rules frozen. Review only after 50.
+Realized drawdown omits unrealized P&L; no claim of statistical significance. No automatic switch or
 live order. An earnings-specific test needs a point-in-time earnings calendar.
 Insider buys stay inactive until Muse provides verified SEC Form 4 transaction
 data with filing timestamps, transaction code P, amount, and deduplication;
