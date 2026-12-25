@@ -39,3 +39,58 @@ USDT-quoted notional is not guaranteed to equal USD. These observations
 are kept separate from the bot's existing daily scoring and paper ledger.
 The script must be invoked separately or added to the scan schedule to
 refresh the JSON file; dashboard publishing is not yet wired.
+
+
+## Paper exit study and stop audit
+
+The scheduled paper ledger includes an `exit_study`: 25% versus 50% at TP1,
+another 25% at TP2, and the remainder at TP3 or the stop. Both use the same
+paper entries, initial quantities, simulated fill prices, and per-unit fees.
+The first run sets the study start. Only signals from then on are included,
+and only matched closed trades contribute to P&L and drawdown. This isolates
+exit sizing: no compounding or unrealized P&L. The simulated portfolio also
+omits funding, borrow, and market impact. No trades means no result.
+
+The `stop_audit` shows each recorded stop trigger, simulated fill, and extra
+loss caused by the price gap. The Dec 7 TSLA paper trade was stopped at a
+$370.81 fill against a $385.40 stop: about $99.89 planned loss at the trigger
+(including modeled fees), plus $40.57 from the opening gap. The fill logic is
+unchanged, and no order execution is enabled.
+
+
+## Roach Bot | forward paper challenger
+
+Roach Bot is a separate **research-only** comparison run AFTER the scheduled Whale Bot
+snapshot by a separate workflow, `roach-paper.yml`. Its data is stored in an independent
+`roach-research-data` branch without changing
+the original cash, positions, fills, signals, settings or alert destinations.
+The paper portfolio dashboard displays the comparison when the first scheduled
+snapshot is published. The existing Telegram connection delivers one clearly
+labeled Roach message on first report or change to matched/active counts. No
+new credentials or order permissions. A failed Roach run cannot interrupt Whale's
+existing workflow. It records context on accepted baseline signals from
+the first run onwards, never using later prices to decide which trades qualify.
+
+Four paired arms compare identical original fills and modeled fees:
+
+- Whale baseline: unchanged 25% at target 1, 25% at target 2 and remainder.
+- Take half at target 1: 50% at TP1, 25% at TP2, remaining at TP3 or stop.
+- Half equity gap exposure: halve the original dollar position in stocks
+  and ETFs, leaving crypto unchanged. This is a size sensitivity, not a
+  forecast of earnings or opening gaps; keep the stop-gap audit separate.
+- Strict short trend: require close below SMA200, EMA21 below EMA55, negative
+  MACD histogram on the signal snapshot. Missing inputs do not pass; long
+  trades are unchanged. Skipped positions have zero P&L, no slot replacements.
+
+Only matched fully closed baseline trades are included. All arms avoid
+compounding, assumed replacement fills, hindsight, and automatic promotions.
+Track dollar P&L, realized drawdown and average R per executed trade and per
+matched signal; R denominator is modeled original stop risk including fees.
+The pre-registered primary arm is 50% TP1; other arms are exploratory.
+First 30 matched closes are validation, next 20+ confirmation, ordered by
+recorded exit time and trade identity, with rules frozen. Review only after 50.
+Realized drawdown omits unrealized P&L; no claim of statistical significance. No automatic switch or
+live order. An earnings-specific test needs a point-in-time earnings calendar.
+Insider buys stay inactive until Muse provides verified SEC Form 4 transaction
+data with filing timestamps, transaction code P, amount, and deduplication;
+a reported purchase is not necessarily an open-market purchase or a buy signal.

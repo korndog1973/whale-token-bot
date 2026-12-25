@@ -1,0 +1,72 @@
+name: Roach Bot paper research
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Community market scan"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/roach-paper.yml']
+permissions:
+  contents: write
+concurrency:
+  group: roach-paper-research
+  cancel-in-progress: false
+jobs:
+  roach:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read published Whale ledger and snapshot
+        run: |
+          git fetch origin refs/heads/research-data
+          git show FETCH_HEAD:latest.json > scan-results.json
+          git show FETCH_HEAD:paper-ledger.json > paper-ledger.json
+      - name: Restore isolated Roach ledger
+        run: |
+          data_dir="$RUNNER_TEMP/roach-data"
+          if git ls-remote --exit-code --heads origin roach-research-data; then
+            git fetch origin refs/heads/roach-research-data
+            git worktree add --detach "$data_dir" FETCH_HEAD
+            if [ -f "$data_dir/roach-ledger.json" ]; then
+              cp "$data_dir/roach-ledger.json" roach-ledger.json
+            fi
+          elif [ "$?" -eq 2 ]; then
+            git worktree add --orphan -b roach-research-data "$data_dir"
+          else
+            exit 1
+          fi
+      - name: Run isolated paper study
+        run: |
+          sha256sum paper-ledger.json scan-results.json > whale-checksums.txt
+          python roach_runner.py
+          sha256sum -c whale-checksums.txt
+      - name: Persist Roach only
+        run: |
+          data_dir="$RUNNER_TEMP/roach-data"
+          cp roach-ledger.json "$data_dir/roach-ledger.json"
+          git -C "$data_dir" add roach-ledger.json
+          if ! git -C "$data_dir" diff --cached --quiet; then
+            git -C "$data_dir" -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Publish Roach paper study"
+            git -C "$data_dir" push origin HEAD:refs/heads/roach-research-data
+          fi
+      - name: Send Roach status when changed
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -f roach-message.txt ]; then
+            python -c 'from pathlib import Path; from telegram_report import send; send(Path("roach-message.txt").read_text())'
+          else
+            echo "Roach status unchanged; no Telegram message"
+          fi

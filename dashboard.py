@@ -33,10 +33,10 @@ def bars(a, source):
 
 
 @st.cache_data(ttl=120, show_spinner=False)
-def research_data(name):
+def research_data(name, branch="research-data"):
     base = os.getenv(
-        'WHALE_RESEARCH_DATA_BASE',
-        'https://raw.githubusercontent.com/korndog1973/whale-token-bot/research-data',
+        'WHALE_RESEARCH_DATA_BASE' if branch == 'research-data' else 'ROACH_RESEARCH_DATA_BASE',
+        f'https://raw.githubusercontent.com/korndog1973/whale-token-bot/{branch}',
     ).rstrip('/')
     request = urllib.request.Request(
         f'{base}/{name}',
@@ -177,6 +177,20 @@ elif page == 'Paper portfolio':
             st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
         else:
             st.info('No open or pending paper positions in the latest ledger.')
+        st.subheader('Roach Bot | paper research challenger')
+        try:
+            roach = research_data('roach-ledger.json', 'roach-research-data')
+        except Exception:
+            roach = {}
+        report = roach.get('report')
+        if report:
+            st.caption(f"Forward study since {roach['started']} · {report['matched_closed']} matched closed trades · {report['active']} active · {report['verdict']}")
+            table = [{'Paper scenario': name, **values}
+                     for name, values in report['arms'].items()]
+            st.dataframe(pd.DataFrame(table), use_container_width=True, hide_index=True)
+            st.caption('Same baseline fills and fixed signal-time quantities; not an independent compounded account. Half-equity exposure is a gap-risk sensitivity, not an earnings calendar. Insider filter inactive pending verified data. No real-money trades.')
+        else:
+            st.info('Awaiting the first scheduled Roach Bot paper research snapshot.')
         with st.expander('Recent simulated trade events'):
             events = pd.DataFrame(ledger.get('events', []))
             if events.empty:
