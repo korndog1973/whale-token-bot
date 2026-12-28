@@ -1,0 +1,66 @@
+name: Roach Tide paper direction gate
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Community market scan"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/roach-tide-paper.yml']
+permissions:
+  contents: write
+concurrency:
+  group: roach-tide-paper-gate
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read immutable paper inputs
+        run: |
+          git fetch origin refs/heads/research-data
+          git show FETCH_HEAD:latest.json > scan-results.json
+          git show FETCH_HEAD:paper-ledger.json > paper-ledger.json
+          if git fetch origin refs/heads/roach-tide-data && git show FETCH_HEAD:tide-latest.json > tide-latest.json; then
+            echo "Read verified Tide snapshot"
+          else
+            rm -f tide-latest.json
+          fi
+          sha256sum paper-ledger.json scan-results.json > inputs.sha256
+      - name: Restore separate Tide gate study
+        run: |
+          dest="$RUNNER_TEMP/roach-tide-study"
+          if git ls-remote --exit-code --heads origin roach-tide-study-data; then
+            git fetch origin refs/heads/roach-tide-study-data
+            git worktree add --detach "$dest" FETCH_HEAD
+            if [ -f "$dest/roach-tide-study.json" ]; then
+              cp "$dest/roach-tide-study.json" roach-tide-study.json
+            fi
+          elif [ "$?" -eq 2 ]; then
+            git worktree add --orphan -b roach-tide-study-data "$dest"
+          else
+            exit 1
+          fi
+      - name: Test the paper direction gate and compare new signals
+        run: |
+          python test_roach_tide_gate.py
+          python roach_tide_gate.py
+          sha256sum -c inputs.sha256
+      - name: Publish only separate Tide study
+        run: |
+          dest="$RUNNER_TEMP/roach-tide-study"
+          cp roach-tide-study.json "$dest/roach-tide-study.json"
+          git -C "$dest" add roach-tide-study.json
+          if ! git -C "$dest" diff --cached --quiet; then
+            git -C "$dest" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish Roach Tide paper direction comparison"
+            git -C "$dest" push origin HEAD:refs/heads/roach-tide-study-data
+          fi

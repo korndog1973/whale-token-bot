@@ -1,0 +1,63 @@
+//@version=6
+indicator("Roach Tide | 1D → 4H → 1H (paper only)", overlay=true, max_bars_back=200)
+if timeframe.in_seconds() > 3600
+    runtime.error("Use a standard 1-hour chart or lower for closed 1D/4H/1H context.")
+// Strict neighboring daily swings; replay the same 90 completed bars as the paper feed.
+// All references in the higher timeframe expression are at least one bar back.
+dailyTide() =>
+    float newestH = na
+    float priorH = na
+    float newestL = na
+    float priorL = na
+    int direction = 0
+    bool invalid = false
+    for i = 90 to 1
+        bool changed = false
+        if i <= 88
+            if high[i+1] > high[i+2] and high[i+1] > high[i]
+                priorH := newestH
+                newestH := high[i+1]
+                changed := true
+            if low[i+1] < low[i+2] and low[i+1] < low[i]
+                priorL := newestL
+                newestL := low[i+1]
+                changed := true
+        if not na(priorH) and not na(priorL) and not na(close[i])
+            if changed
+                direction := newestH > priorH and newestL > priorL ? 1 : newestH < priorH and newestL < priorL ? -1 : 0
+                invalid := false
+            if (direction == 1 and close[i] <= newestL) or (direction == -1 and close[i] >= newestH)
+                invalid := true
+    int state = invalid or na(close[90]) ? 0 : direction
+    [state, open[1], close[1], time_close[1]]
+
+[dir, dO, dC, dEnd] = request.security(syminfo.tickerid, "D", dailyTide(), lookahead=barmerge.lookahead_on)
+[h4O, h4C, h4End] = request.security(syminfo.tickerid, "240", [open[1], close[1], time_close[1]], lookahead=barmerge.lookahead_on)
+[h1O, h1C, h1End] = request.security(syminfo.tickerid, "60", [open[1], close[1], time_close[1]], lookahead=barmerge.lookahead_on)
+
+bool supported = syminfo.prefix == "BINANCE" and (syminfo.ticker == "BTCUSDT" or syminfo.ticker == "ETHUSDT" or syminfo.ticker == "SOLUSDT")
+bool ready = supported and not na(dEnd) and not na(h4End) and not na(h1End)
+int direction = ready ? dir : 0
+string tide = direction == 1 ? "rising" : direction == -1 ? "falling" : "unclear"
+string gate = direction == 1 ? "long_only" : direction == -1 ? "short_only" : "stay_out"
+barColor(float o, float c) => na(o) or na(c) ? "unavailable" : c > o ? "green" : c < o ? "red" : "neutral"
+colorCell(float o, float c) => na(o) or na(c) ? color.gray : c > o ? color.green : c < o ? color.red : color.gray
+
+var table dash = table.new(position.top_right, 2, 5, border_width=1)
+if barstate.islast
+    table.cell(dash,0,0,"ROACH TIDE",text_color=color.white,bgcolor=color.black)
+    table.cell(dash,1,0,ready ? tide : "Use BINANCE spot BTC/ETH/SOL",text_color=color.white,bgcolor=direction==1?color.green:direction==-1?color.red:color.gray)
+    table.cell(dash,0,1,"1D closed")
+    table.cell(dash,1,1,barColor(dO,dC),bgcolor=colorCell(dO,dC),text_color=color.white)
+    table.cell(dash,0,2,"4H closed")
+    table.cell(dash,1,2,barColor(h4O,h4C),bgcolor=colorCell(h4O,h4C),text_color=color.white)
+    table.cell(dash,0,3,"1H closed")
+    table.cell(dash,1,3,barColor(h1O,h1C),bgcolor=colorCell(h1O,h1C),text_color=color.white)
+    table.cell(dash,0,4,"Paper direction")
+    table.cell(dash,1,4,gate)
+bgcolor(direction==1?color.new(color.green,92):direction==-1?color.new(color.red,92):na)
+// Alert on a newly available confirmed 1H context, not an entry or an order.
+bool newHour = ta.change(h1End) != 0
+if ready and barstate.isrealtime and newHour
+    string payload = '{"schema":1,"mode":"paper_research_only","order_execution":false,"symbol":"' + syminfo.ticker + '","venue":"Binance Spot","d_end_ms":' + str.tostring(dEnd) + ',"h4_end_ms":' + str.tostring(h4End) + ',"h1_end_ms":' + str.tostring(h1End) + ',"tide":"' + tide + '","direction_filter":"' + gate + '","d_color":"' + barColor(dO,dC) + '","h4_color":"' + barColor(h4O,h4C) + '","h1_color":"' + barColor(h1O,h1C) + '"}'
+    alert(payload, alert.freq_once_per_bar)
