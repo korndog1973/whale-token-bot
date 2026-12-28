@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "rule_version": "tide-v1-paper-direction",
+  "mode": "paper_research_only",
+  "order_execution": false,
+  "venue": "Binance Spot",
+  "source": "https://data-api.binance.vision/api/v3/klines",
+  "as_of": "2026-12-28T01:34:51.107000+00:00",
+  "hour_close": "2026-12-28T01:00:00+00:00",
+  "daily_close": "2026-12-28T00:00:00+00:00",
+  "symbols": [
+    {
+      "symbol": "BTCUSDT",
+      "status": "fresh",
+      "daily_count": 90,
+      "hourly_count": 48,
+      "latest_closed": {
+        "1D": {
+          "start": "2026-12-27T00:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "49346.40000000",
+          "high": "50419.29000000",
+          "low": "48915.44000000",
+          "close": "49282.20000000",
+          "color": "red"
+        },
+        "4H": {
+          "start": "2026-12-27T20:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "50198.69000000",
+          "high": "50317.25000000",
+          "low": "48915.44000000",
+          "close": "49282.20000000",
+          "color": "red"
+        },
+        "1H": {
+          "start": "2026-12-28T00:00:00+00:00",
+          "end": "2026-12-28T01:00:00+00:00",
+          "open": "49282.20000000",
+          "high": "49298.00000000",
+          "low": "49029.14000000",
+          "close": "49212.70000000",
+          "color": "red"
+        }
+      },
+      "tide": "rising",
+      "direction_filter": "long_only",
+      "reason": "confirmed_daily_structure",
+      "last_two_swing_highs": [
+        {
+          "start": "2026-12-22T00:00:00+00:00",
+          "price": "49588.00000000",
+          "confirmed_at": "2026-12-24T00:00:00+00:00"
+        },
+        {
+          "start": "2026-12-25T00:00:00+00:00",
+          "price": "50704.68000000",
+          "confirmed_at": "2026-12-27T00:00:00+00:00"
+        }
+      ],
+      "last_two_swing_lows": [
+        {
+          "start": "2026-12-21T00:00:00+00:00",
+          "price": "44468.00000000",
+          "confirmed_at": "2026-12-23T00:00:00+00:00"
+        },
+        {
+          "start": "2026-12-26T00:00:00+00:00",
+          "price": "48688.00000000",
+          "confirmed_at": "2026-12-28T00:00:00+00:00"
+        }
+      ],
+      "latch_invalidated": false,
+      "candidate_signal": null
+    },
+    {
+      "symbol": "ETHUSDT",
+      "status": "fresh",
+      "daily_count": 90,
+      "hourly_count": 48,
+      "latest_closed": {
+        "1D": {
+          "start": "2026-12-27T00:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "1579.51000000",
+          "high": "1617.99000000",
+          "low": "1566.92000000",
+          "close": "1578.97000000",
+          "color": "red"
+        },
+        "4H": {
+          "start": "2026-12-27T20:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "1607.55000000",
+          "high": "1610.00000000",
+          "low": "1567.49000000",
+          "close": "1578.97000000",
+          "color": "red"
+        },
+        "1H": {
+          "start": "2026-12-28T00:00:00+00:00",
+          "end": "2026-12-28T01:00:00+00:00",
+          "open": "1578.97000000",
+          "high": "1581.19000000",
+          "low": "1571.79000000",
+          "close": "1576.51000000",
+          "color": "red"
+        }
+      },
+      "tide": "rising",
+      "direction_filter": "long_only",
+      "reason": "confirmed_daily_structure",
+      "last_two_swing_highs": [
+        {
+          "start": "2026-12-22T00:00:00+00:00",
+          "price": "1584.57000000",
+          "confirmed_at": "2026-12-24T00:00:00+00:00"
+        },
+        {
+          "start": "2026-12-25T00:00:00+00:00",
+          "price": "1625.73000000",
+          "confirmed_at": "2026-12-27T00:00:00+00:00"
+        }
+      ],
+      "last_two_swing_lows": [
+        {
+          "start": "2026-12-22T00:00:00+00:00",
+          "price": "1446.31000000",
+          "confirmed_at": "2026-12-24T00:00:00+00:00"
+        },
+        {
+          "start": "2026-12-26T00:00:00+00:00",
+          "price": "1552.07000000",
+          "confirmed_at": "2026-12-28T00:00:00+00:00"
+        }
+      ],
+      "latch_invalidated": false,
+      "candidate_signal": null
+    },
+    {
+      "symbol": "SOLUSDT",
+      "status": "fresh",
+      "daily_count": 90,
+      "hourly_count": 48,
+      "latest_closed": {
+        "1D": {
+          "start": "2026-12-27T00:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "59.97000000",
+          "high": "61.34000000",
+          "low": "59.22000000",
+          "close": "59.79000000",
+          "color": "red"
+        },
+        "4H": {
+          "start": "2026-12-27T20:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "61.10000000",
+          "high": "61.14000000",
+          "low": "59.22000000",
+          "close": "59.79000000",
+          "color": "red"
+        },
+        "1H": {
+          "start": "2026-12-28T00:00:00+00:00",
+          "end": "2026-12-28T01:00:00+00:00",
+          "open": "59.79000000",
+          "high": "59.83000000",
+          "low": "59.49000000",
+          "close": "59.79000000",
+          "color": "neutral"
+        }
+      },
+      "tide": "rising",
+      "direction_filter": "long_only",
+      "reason": "confirmed_daily_structure",
+      "last_two_swing_highs": [
+        {
+          "start": "2026-12-22T00:00:00+00:00",
+          "price": "62.49000000",
+          "confirmed_at": "2026-12-24T00:00:00+00:00"
+        },
+        {
+          "start": "2026-12-25T00:00:00+00:00",
+          "price": "62.69000000",
+          "confirmed_at": "2026-12-27T00:00:00+00:00"
+        }
+      ],
+      "last_two_swing_lows": [
+        {
+          "start": "2026-12-16T00:00:00+00:00",
+          "price": "52.97000000",
+          "confirmed_at": "2026-12-18T00:00:00+00:00"
+        },
+        {
+          "start": "2026-12-21T00:00:00+00:00",
+          "price": "56.29000000",
+          "confirmed_at": "2026-12-23T00:00:00+00:00"
+        }
+      ],
+      "latch_invalidated": false,
+      "candidate_signal": null
+    }
+  ],
+  "note": "Classification only; no entries, orders, positions, sizing or profitability claim. 4H and 1H context is not an entry rule."
+}
