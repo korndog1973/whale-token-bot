@@ -1,0 +1,139 @@
+{
+  "version": "roach-tide-gate-v1",
+  "mode": "paper_research_only",
+  "order_execution": false,
+  "started": "2026-12-28T02:11:10.305013+00:00",
+  "signals": {},
+  "report": {
+    "counts": {},
+    "fixed_fill_net": {
+      "baseline": 0.0,
+      "tide": 0.0
+    },
+    "realized_drawdown": {
+      "baseline": 0.0,
+      "tide": 0.0
+    },
+    "note": "Only prospectively recorded accepted BTC/ETH/SOL Whale paper signals, same fills and fees; no replacement trades or live orders. 4H/1H context, not a new entry trigger."
+  },
+  "current_context": {
+    "crypto:Kraken:BTC:USD": {
+      "state": "long_only",
+      "symbol": "BTCUSDT",
+      "tide": "rising",
+      "observed_at": "2026-12-28T01:34:51.107000+00:00",
+      "hour_close": "2026-12-28T01:00:00+00:00",
+      "closed_context": {
+        "1D": {
+          "start": "2026-12-27T00:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "49346.40000000",
+          "high": "50419.29000000",
+          "low": "48915.44000000",
+          "close": "49282.20000000",
+          "color": "red"
+        },
+        "4H": {
+          "start": "2026-12-27T20:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "50198.69000000",
+          "high": "50317.25000000",
+          "low": "48915.44000000",
+          "close": "49282.20000000",
+          "color": "red"
+        },
+        "1H": {
+          "start": "2026-12-28T00:00:00+00:00",
+          "end": "2026-12-28T01:00:00+00:00",
+          "open": "49282.20000000",
+          "high": "49298.00000000",
+          "low": "49029.14000000",
+          "close": "49212.70000000",
+          "color": "red"
+        }
+      },
+      "reason": "confirmed_daily_structure",
+      "venue": "Binance Spot",
+      "comparison_asset": "crypto:Kraken:BTC:USD"
+    },
+    "crypto:Kraken:ETH:USD": {
+      "state": "long_only",
+      "symbol": "ETHUSDT",
+      "tide": "rising",
+      "observed_at": "2026-12-28T01:34:51.107000+00:00",
+      "hour_close": "2026-12-28T01:00:00+00:00",
+      "closed_context": {
+        "1D": {
+          "start": "2026-12-27T00:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "1579.51000000",
+          "high": "1617.99000000",
+          "low": "1566.92000000",
+          "close": "1578.97000000",
+          "color": "red"
+        },
+        "4H": {
+          "start": "2026-12-27T20:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "1607.55000000",
+          "high": "1610.00000000",
+          "low": "1567.49000000",
+          "close": "1578.97000000",
+          "color": "red"
+        },
+        "1H": {
+          "start": "2026-12-28T00:00:00+00:00",
+          "end": "2026-12-28T01:00:00+00:00",
+          "open": "1578.97000000",
+          "high": "1581.19000000",
+          "low": "1571.79000000",
+          "close": "1576.51000000",
+          "color": "red"
+        }
+      },
+      "reason": "confirmed_daily_structure",
+      "venue": "Binance Spot",
+      "comparison_asset": "crypto:Kraken:ETH:USD"
+    },
+    "crypto:Kraken:SOL:USD": {
+      "state": "long_only",
+      "symbol": "SOLUSDT",
+      "tide": "rising",
+      "observed_at": "2026-12-28T01:34:51.107000+00:00",
+      "hour_close": "2026-12-28T01:00:00+00:00",
+      "closed_context": {
+        "1D": {
+          "start": "2026-12-27T00:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "59.97000000",
+          "high": "61.34000000",
+          "low": "59.22000000",
+          "close": "59.79000000",
+          "color": "red"
+        },
+        "4H": {
+          "start": "2026-12-27T20:00:00+00:00",
+          "end": "2026-12-28T00:00:00+00:00",
+          "open": "61.10000000",
+          "high": "61.14000000",
+          "low": "59.22000000",
+          "close": "59.79000000",
+          "color": "red"
+        },
+        "1H": {
+          "start": "2026-12-28T00:00:00+00:00",
+          "end": "2026-12-28T01:00:00+00:00",
+          "open": "59.79000000",
+          "high": "59.83000000",
+          "low": "59.49000000",
+          "close": "59.79000000",
+          "color": "neutral"
+        }
+      },
+      "reason": "confirmed_daily_structure",
+      "venue": "Binance Spot",
+      "comparison_asset": "crypto:Kraken:SOL:USD"
+    }
+  },
+  "as_of": "2026-12-28T02:11:10.305013+00:00"
+}
