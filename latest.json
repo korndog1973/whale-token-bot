@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T18:51:24.689360+00:00",
-  "sessions": "XETR",
+  "generated_at": "2026-12-28T23:55:25.570137+00:00",
+  "sessions": "XNYS",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 60,
@@ -1083,7 +1083,7 @@
     },
     {
       "asset": "equity:ASX:BHP.AX:AUD",
-      "timestamp": 1798070400,
+      "timestamp": 1797984000,
       "regime": "compression",
       "candidates": [],
       "ranking_score": 45,
@@ -1091,31 +1091,31 @@
       "attempts": [],
       "technical": {
         "close": 58.65999984741211,
-        "sma50": 56.78460014343262,
-        "sma200": 58.83775001525879,
-        "ema9": 57.66858925685645,
-        "ema21": 57.08943188999863,
-        "ema55": 57.52952653608069,
-        "rsi": 59.04369865101714,
-        "macd": 0.41656390832024925,
-        "macd_signal": 0.13519523586921156,
-        "bb_upper": 59.219687688958146,
-        "bb_lower": 54.96631199060728,
-        "atr": 1.1883345526456277,
-        "adx": 12.774831393655878,
-        "obv": 205554136.0,
-        "relative_volume": 0.38433343038275886,
-        "anchored_vwap": 48.7014099102674,
-        "support": 53.279998779296875,
+        "sma50": 56.812000122070316,
+        "sma200": 58.79310001373291,
+        "ema9": 57.42073660921753,
+        "ema21": 56.93237509425728,
+        "ema55": 57.48765715528568,
+        "rsi": 59.04369865101713,
+        "macd": 0.3268114553159336,
+        "macd_signal": 0.06485306775645212,
+        "bb_upper": 59.08756195608912,
+        "bb_lower": 54.7384378760642,
+        "atr": 1.23782167333817,
+        "adx": 12.460651633413372,
+        "obv": 197866248.0,
+        "relative_volume": 0.3753528265475554,
+        "anchored_vwap": 48.70781904610608,
+        "support": 53.060001373291016,
         "resistance": 59.22999954223633,
-        "daily_change_pct": 0.0,
+        "daily_change_pct": 1.4703311778743604,
         "daily_volume": 3603370.0,
-        "volume_vs_prior_20": 0.38433343038275886,
+        "volume_vs_prior_20": 0.3753528265475554,
         "high_volume": false,
-        "macd_histogram": 0.2813686724510377
+        "macd_histogram": 0.2619583875594815
       },
       "volume_available": true,
-      "bars": 509,
+      "bars": 506,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -1146,14 +1146,14 @@
       },
       "weekly_confirmation": null,
       "risk": {
-        "atr_pct": 2.0258004700592465,
+        "atr_pct": 2.1101631035765824,
         "drawdown_60_bar_pct": 6.68151562545135,
         "elevated_volatility": false
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 339,
-        "holdout_bars": 170,
+        "holdout_start_index": 337,
+        "holdout_bars": 169,
         "threshold": 60,
         "holding_bars": 5,
         "cost_per_side": 0.005,
@@ -1172,8 +1172,8 @@
         "weekly_bear": true,
         "historical_long": {
           "trades": 19,
-          "mean_net_return": 0.007374013812606279,
-          "win_rate": 0.5263157894736842,
+          "mean_net_return": 0.004669986248312195,
+          "win_rate": 0.47368421052631576,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
         },
@@ -6451,10 +6451,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3585.179932,
+        "price": 3602.76001,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-28T18:50:52+00:00",
-        "age_seconds": 16.427722
+        "updated_at": "2026-12-28T23:54:52+00:00",
+        "age_seconds": 14.264472
       },
       "qualified": false
     },
@@ -6477,7 +6477,7 @@
     "source": "binance_public_spot",
     "research_only": true,
     "order_execution": false,
-    "generated_at": "2026-12-28T18:51:21.017303+00:00",
+    "generated_at": "2026-12-28T23:55:22.926970+00:00",
     "assets": [
       {
         "symbol": "BTCUSDT",
@@ -6494,11 +6494,11 @@
     ]
   },
   "cross_asset": {
-    "as_of": "2026-12-28T18:51:21.291547+00:00",
-    "score": 59.79,
-    "coverage": 25,
+    "as_of": "2026-12-28T23:55:23.303596+00:00",
+    "score": 59.87,
+    "coverage": 26,
     "groups": {
-      "Policy": 38.23,
+      "Policy": 38.57,
       "Volatility": 82.34,
       "Credit": 83.7,
       "Technology": 51.38,
@@ -6509,14 +6509,14 @@
       {
         "name": "WALCL",
         "group": "Policy",
-        "day": "2026-12-16",
-        "score": 59.74
+        "day": "2026-12-23",
+        "score": 81.07
       },
       {
         "name": "DGS2",
         "group": "Policy",
-        "score": null,
-        "reason": "stale or insufficient"
+        "day": "2026-12-24",
+        "score": 18.61
       },
       {
         "name": "^TNX",
