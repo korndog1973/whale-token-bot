@@ -18,122 +18,21 @@
   },
   "current_context": {
     "crypto:Kraken:BTC:USD": {
-      "state": "long_only",
-      "symbol": "BTCUSDT",
-      "tide": "rising",
-      "observed_at": "2026-12-28T01:34:51.107000+00:00",
-      "hour_close": "2026-12-28T01:00:00+00:00",
-      "closed_context": {
-        "1D": {
-          "start": "2026-12-27T00:00:00+00:00",
-          "end": "2026-12-28T00:00:00+00:00",
-          "open": "49346.40000000",
-          "high": "50419.29000000",
-          "low": "48915.44000000",
-          "close": "49282.20000000",
-          "color": "red"
-        },
-        "4H": {
-          "start": "2026-12-27T20:00:00+00:00",
-          "end": "2026-12-28T00:00:00+00:00",
-          "open": "50198.69000000",
-          "high": "50317.25000000",
-          "low": "48915.44000000",
-          "close": "49282.20000000",
-          "color": "red"
-        },
-        "1H": {
-          "start": "2026-12-28T00:00:00+00:00",
-          "end": "2026-12-28T01:00:00+00:00",
-          "open": "49282.20000000",
-          "high": "49298.00000000",
-          "low": "49029.14000000",
-          "close": "49212.70000000",
-          "color": "red"
-        }
-      },
-      "reason": "confirmed_daily_structure",
-      "venue": "Binance Spot",
-      "comparison_asset": "crypto:Kraken:BTC:USD"
+      "state": "stay_out",
+      "reason": "unavailable_or_stale",
+      "symbol": "BTCUSDT"
     },
     "crypto:Kraken:ETH:USD": {
-      "state": "long_only",
-      "symbol": "ETHUSDT",
-      "tide": "rising",
-      "observed_at": "2026-12-28T01:34:51.107000+00:00",
-      "hour_close": "2026-12-28T01:00:00+00:00",
-      "closed_context": {
-        "1D": {
-          "start": "2026-12-27T00:00:00+00:00",
-          "end": "2026-12-28T00:00:00+00:00",
-          "open": "1579.51000000",
-          "high": "1617.99000000",
-          "low": "1566.92000000",
-          "close": "1578.97000000",
-          "color": "red"
-        },
-        "4H": {
-          "start": "2026-12-27T20:00:00+00:00",
-          "end": "2026-12-28T00:00:00+00:00",
-          "open": "1607.55000000",
-          "high": "1610.00000000",
-          "low": "1567.49000000",
-          "close": "1578.97000000",
-          "color": "red"
-        },
-        "1H": {
-          "start": "2026-12-28T00:00:00+00:00",
-          "end": "2026-12-28T01:00:00+00:00",
-          "open": "1578.97000000",
-          "high": "1581.19000000",
-          "low": "1571.79000000",
-          "close": "1576.51000000",
-          "color": "red"
-        }
-      },
-      "reason": "confirmed_daily_structure",
-      "venue": "Binance Spot",
-      "comparison_asset": "crypto:Kraken:ETH:USD"
+      "state": "stay_out",
+      "reason": "unavailable_or_stale",
+      "symbol": "ETHUSDT"
     },
     "crypto:Kraken:SOL:USD": {
-      "state": "long_only",
-      "symbol": "SOLUSDT",
-      "tide": "rising",
-      "observed_at": "2026-12-28T01:34:51.107000+00:00",
-      "hour_close": "2026-12-28T01:00:00+00:00",
-      "closed_context": {
-        "1D": {
-          "start": "2026-12-27T00:00:00+00:00",
-          "end": "2026-12-28T00:00:00+00:00",
-          "open": "59.97000000",
-          "high": "61.34000000",
-          "low": "59.22000000",
-          "close": "59.79000000",
-          "color": "red"
-        },
-        "4H": {
-          "start": "2026-12-27T20:00:00+00:00",
-          "end": "2026-12-28T00:00:00+00:00",
-          "open": "61.10000000",
-          "high": "61.14000000",
-          "low": "59.22000000",
-          "close": "59.79000000",
-          "color": "red"
-        },
-        "1H": {
-          "start": "2026-12-28T00:00:00+00:00",
-          "end": "2026-12-28T01:00:00+00:00",
-          "open": "59.79000000",
-          "high": "59.83000000",
-          "low": "59.49000000",
-          "close": "59.79000000",
-          "color": "neutral"
-        }
-      },
-      "reason": "confirmed_daily_structure",
-      "venue": "Binance Spot",
-      "comparison_asset": "crypto:Kraken:SOL:USD"
+      "state": "stay_out",
+      "reason": "unavailable_or_stale",
+      "symbol": "SOLUSDT"
     }
   },
-  "as_of": "2026-12-28T02:11:10.305013+00:00"
+  "as_of": "2026-12-28T03:33:55.466403+00:00",
+  "last_scan": "2026-12-28T03:33:22.890805+00:00"
 }
