@@ -205,7 +205,7 @@
         0.3533700000000001
       ],
       "status": "open",
-      "last_bar": "2026-12-28T00:00:00+00:00",
+      "last_bar": "2026-12-29T00:00:00+00:00",
       "hits": [],
       "net": -0.8677869608180868,
       "provider": "kraken",
@@ -306,7 +306,7 @@
         3.666251428571427
       ],
       "status": "open",
-      "last_bar": "2026-12-28T00:00:00+00:00",
+      "last_bar": "2026-12-29T00:00:00+00:00",
       "hits": [],
       "net": -0.7871951394088109,
       "provider": "kraken",
@@ -357,13 +357,38 @@
         462.345707484654,
         496.7585667201451
       ],
-      "status": "pending",
-      "last_bar": "2026-12-25T03:34:18.687567+00:00",
+      "status": "expired",
+      "last_bar": "2026-12-28T21:00:00+00:00",
       "hits": [],
       "net": 0.0,
       "provider": "yahoo",
       "risk_fraction": 0.005,
       "appetite_score": 61.64
+    },
+    {
+      "asset": "equity:NASDAQ:TSLA:USD",
+      "side": "LONG",
+      "score": 85,
+      "signal_bar": 1798416000,
+      "signal_time": "2026-12-29T05:03:08.739239+00:00",
+      "zone": [
+        382.2285575866699,
+        389.4314155578613
+      ],
+      "stop": 357.0185546875,
+      "original_stop": 357.0185546875,
+      "targets": [
+        414.64141845703125,
+        443.4528503417969,
+        472.2642822265625
+      ],
+      "status": "pending",
+      "last_bar": "2026-12-29T05:03:08.739239+00:00",
+      "hits": [],
+      "net": 0.0,
+      "provider": "yahoo",
+      "risk_fraction": 0.005,
+      "appetite_score": 54.18
     }
   ],
   "events": [
@@ -2648,9 +2673,59 @@
         "net": 0.0,
         "provider": "yahoo",
         "decision": "accepted"
+      },
+      {
+        "asset": "equity:NASDAQ:TSLA:USD",
+        "side": "LONG",
+        "score": 85,
+        "signal_bar": 1798416000,
+        "signal_time": "2026-12-29T05:03:08.739239+00:00",
+        "zone": [
+          382.2285575866699,
+          389.4314155578613
+        ],
+        "stop": 357.0185546875,
+        "original_stop": 357.0185546875,
+        "targets": [
+          414.64141845703125,
+          443.4528503417969,
+          472.2642822265625
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-29T05:03:08.739239+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
+      },
+      {
+        "asset": "equity:NASDAQ:AAPL:USD",
+        "side": "LONG",
+        "score": 85,
+        "signal_bar": 1798416000,
+        "signal_time": "2026-12-29T05:03:08.739239+00:00",
+        "zone": [
+          342.1778684343611,
+          345.3421510968889
+        ],
+        "stop": 331.1028791155134,
+        "original_stop": 331.1028791155134,
+        "targets": [
+          356.4171404157366,
+          369.0742710658482,
+          381.7314017159598
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-29T05:03:08.739239+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
       }
     ],
-    "waiting": [],
+    "waiting": [
+      "crypto:Yahoo:BP:USD"
+    ],
     "reserved": {
       "initial": 10000.0,
       "cash": 9673.786266909136,
@@ -5984,7 +6059,7 @@
     }
   },
   "last_admissions": {
-    "duplicate": 1,
+    "accepted": 1,
     "risk cap": 1
   }
 }
