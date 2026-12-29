@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T05:03:08.739239+00:00",
-  "sessions": "Crypto daily close, XKRX, XTKS",
+  "generated_at": "2026-12-29T08:44:27.781382+00:00",
+  "sessions": "XHKG",
   "mode": "research_only",
   "order_execution": false,
   "successful_assets": 60,
@@ -233,14 +233,14 @@
         "sma200": 10585.67048828125,
         "ema9": 10800.081943394813,
         "ema21": 10770.394714568869,
-        "ema55": 10736.099227142395,
+        "ema55": 10736.099226968508,
         "rsi": 59.27237200455454,
         "macd": 25.870398416980606,
         "macd_signal": 13.54631781663862,
-        "bb_upper": 11087.104252158286,
-        "bb_lower": 10525.175825966715,
+        "bb_upper": 11087.104252158279,
+        "bb_lower": 10525.175825966722,
         "atr": 111.1027147812039,
-        "adx": 17.34678996216503,
+        "adx": 17.34678996216504,
         "obv": null,
         "relative_volume": null,
         "anchored_vwap": null,
@@ -253,7 +253,7 @@
         "macd_histogram": 12.324080600341986
       },
       "volume_available": false,
-      "bars": 507,
+      "bars": 505,
       "analysis_scope": "price_only",
       "score_components": {
         "trend": {
@@ -300,7 +300,7 @@
         "weekly_bear": false,
         "historical_long": {
           "trades": 16,
-          "mean_net_return": -0.0014353252488597962,
+          "mean_net_return": -0.001420842877453913,
           "win_rate": 0.5625,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
@@ -1470,14 +1470,14 @@
         "bb_lower": 180.21234998182985,
         "atr": 4.680237645242915,
         "adx": 20.927871852794578,
-        "obv": -20907638.0,
-        "relative_volume": 0.3957681682227738,
-        "anchored_vwap": 195.8496977198965,
+        "obv": -20907166.0,
+        "relative_volume": 0.3959707813048051,
+        "anchored_vwap": 195.8496958187904,
         "support": 178.22000122070312,
         "resistance": 195.8000030517578,
         "daily_change_pct": 1.0120167386630785,
-        "daily_volume": 921967.0,
-        "volume_vs_prior_20": 0.3957681682227738,
+        "daily_volume": 922439.0,
+        "volume_vs_prior_20": 0.3959707813048051,
         "high_volume": false,
         "macd_histogram": 1.0677197031941663
       },
@@ -3283,114 +3283,6 @@
       "qualified": false
     },
     {
-      "asset": "crypto:Yahoo:BP:USD",
-      "timestamp": 1798329600,
-      "regime": "compression",
-      "candidates": [],
-      "ranking_score": 30,
-      "provider": "yahoo",
-      "attempts": [],
-      "technical": {
-        "close": 0.679502010345459,
-        "sma50": 0.7369386208057404,
-        "sma200": 0.6847418294847012,
-        "ema9": 0.6553663626180728,
-        "ema21": 0.6544523869050061,
-        "ema55": 0.7282566761266832,
-        "rsi": 51.983367653277746,
-        "macd": -0.015089540365412879,
-        "macd_signal": -0.034696655531933254,
-        "bb_upper": 0.7008286257788396,
-        "bb_lower": 0.5430174688294673,
-        "atr": 0.04787777859470178,
-        "adx": 15.029942612583133,
-        "obv": 88029181.0,
-        "relative_volume": 1.062841779661177,
-        "anchored_vwap": 0.7048176875564862,
-        "support": 0.5359399914741516,
-        "resistance": 0.7020459771156311,
-        "daily_change_pct": 0.5268240789925724,
-        "daily_volume": 2561240.0,
-        "volume_vs_prior_20": 1.062841779661177,
-        "high_volume": false,
-        "macd_histogram": 0.019607115166520375
-      },
-      "volume_available": true,
-      "bars": 280,
-      "analysis_scope": "ohlcv",
-      "score_components": {
-        "trend": {
-          "earned": 10,
-          "maximum": 25
-        },
-        "momentum": {
-          "earned": 20,
-          "maximum": 20
-        },
-        "reversal": {
-          "earned": 0,
-          "maximum": 25
-        },
-        "weekly": {
-          "earned": 0,
-          "maximum": 20
-        },
-        "risk": {
-          "earned": 0,
-          "maximum": 10
-        }
-      },
-      "reversal": {
-        "support_sweep_confirmed": false,
-        "rsi_divergence_confirmed": false,
-        "rsi_oversold_recovery": false
-      },
-      "weekly_confirmation": false,
-      "risk": {
-        "atr_pct": 7.046009852179938,
-        "drawdown_60_bar_pct": 34.504943834142075,
-        "elevated_volatility": true
-      },
-      "historical_validation": {
-        "status": "evaluated",
-        "holdout_start_index": 200,
-        "holdout_bars": 80,
-        "threshold": 60,
-        "holding_bars": 5,
-        "cost_per_side": 0.005,
-        "trades": 0,
-        "net_return": null,
-        "win_rate": null
-      },
-      "directional": {
-        "long_score": 45,
-        "short_score": 40,
-        "direction": "NO TRADE",
-        "plan": null,
-        "bullish_reversal": false,
-        "bearish_reversal": false,
-        "weekly_bull": true,
-        "weekly_bear": false,
-        "historical_long": {
-          "trades": 1,
-          "mean_net_return": -0.19238829773618574,
-          "win_rate": 0.0,
-          "round_trip_cost": 0.003,
-          "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
-        },
-        "historical_short": {
-          "trades": 0,
-          "mean_net_return": null,
-          "win_rate": null,
-          "round_trip_cost": 0.003,
-          "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
-        },
-        "short_access_verified": false,
-        "qualified": false
-      },
-      "qualified": false
-    },
-    {
       "asset": "crypto:Kraken:ETH:USD",
       "timestamp": 1798416000,
       "regime": "unknown",
@@ -4326,17 +4218,17 @@
         "sma200": 1384.5779998779296,
         "ema9": 1210.8769691853909,
         "ema21": 1230.4811022878127,
-        "ema55": 1293.561168325115,
-        "rsi": 47.27578709928777,
+        "ema55": 1293.5611684294017,
+        "rsi": 47.275787099287754,
         "macd": -25.70284883456452,
         "macd_signal": -29.78566903258537,
-        "bb_upper": 1312.6196641215936,
-        "bb_lower": 1153.1803358784066,
+        "bb_upper": 1312.6196641215934,
+        "bb_lower": 1153.1803358784068,
         "atr": 26.648875442607633,
         "adx": 32.450636687708055,
-        "obv": 1468171564.0,
+        "obv": 1443536457.0,
         "relative_volume": 0.19838722339861284,
-        "anchored_vwap": 1133.5209912506768,
+        "anchored_vwap": 1134.0219356839034,
         "support": 1138.5999755859375,
         "resistance": 1304.5999755859375,
         "daily_change_pct": 1.0344807541820606,
@@ -4346,7 +4238,7 @@
         "macd_histogram": 4.082820198020851
       },
       "volume_available": true,
-      "bars": 506,
+      "bars": 504,
       "analysis_scope": "ohlcv",
       "score_components": {
         "trend": {
@@ -4383,8 +4275,8 @@
       },
       "historical_validation": {
         "status": "evaluated",
-        "holdout_start_index": 337,
-        "holdout_bars": 169,
+        "holdout_start_index": 336,
+        "holdout_bars": 168,
         "threshold": 60,
         "holding_bars": 5,
         "cost_per_side": 0.005,
@@ -4912,6 +4804,132 @@
           "trades": 10,
           "mean_net_return": -0.0037916583854821343,
           "win_rate": 0.5,
+          "round_trip_cost": 0.003,
+          "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
+        },
+        "short_access_verified": false,
+        "qualified": false
+      },
+      "qualified": false
+    },
+    {
+      "asset": "crypto:Yahoo:BP:USD",
+      "timestamp": 1798416000,
+      "regime": "compression",
+      "candidates": [],
+      "ranking_score": 20,
+      "provider": "yahoo",
+      "attempts": [],
+      "technical": {
+        "close": 0.6583979725837708,
+        "sma50": 0.7329861605167389,
+        "sma200": 0.6866876444220543,
+        "ema9": 0.6559726846112124,
+        "ema21": 0.6548110765121664,
+        "ema55": 0.7257617224287221,
+        "rsi": 48.69205501236288,
+        "macd": -0.013275675394697983,
+        "macd_signal": -0.030412459504486202,
+        "bb_upper": 0.7045000343300374,
+        "bb_lower": 0.5437215597651928,
+        "atr": 0.046631220536935955,
+        "adx": 14.256693833295925,
+        "obv": 85513985.0,
+        "relative_volume": 1.06212086770582,
+        "anchored_vwap": 0.704735577592678,
+        "support": 0.5359399914741516,
+        "resistance": 0.7020459771156311,
+        "daily_change_pct": -3.105809466400097,
+        "daily_volume": 2515196.0,
+        "volume_vs_prior_20": 1.06212086770582,
+        "high_volume": false,
+        "macd_histogram": 0.01713678410978822
+      },
+      "volume_available": true,
+      "bars": 281,
+      "analysis_scope": "ohlcv",
+      "score_components": {
+        "trend": {
+          "earned": 10,
+          "maximum": 25
+        },
+        "momentum": {
+          "earned": 10,
+          "maximum": 20
+        },
+        "reversal": {
+          "earned": 0,
+          "maximum": 25
+        },
+        "weekly": {
+          "earned": 0,
+          "maximum": 20
+        },
+        "risk": {
+          "earned": 0,
+          "maximum": 10
+        }
+      },
+      "reversal": {
+        "support_sweep_confirmed": false,
+        "rsi_divergence_confirmed": false,
+        "rsi_oversold_recovery": false
+      },
+      "weekly_confirmation": false,
+      "risk": {
+        "atr_pct": 7.0825279661691045,
+        "drawdown_60_bar_pct": 36.539095488565344,
+        "elevated_volatility": true
+      },
+      "historical_validation": {
+        "status": "evaluated",
+        "holdout_start_index": 200,
+        "holdout_bars": 81,
+        "threshold": 60,
+        "holding_bars": 5,
+        "cost_per_side": 0.005,
+        "trades": 0,
+        "net_return": null,
+        "win_rate": null
+      },
+      "directional": {
+        "long_score": 15,
+        "short_score": 85,
+        "direction": "SHORT",
+        "plan": {
+          "reference": 0.6583979725837708,
+          "entry_zone": [
+            0.6502589008637837,
+            0.6665370443037578
+          ],
+          "stop": 0.7235105463436672,
+          "targets": [
+            0.5932853988238743,
+            0.5281728250639779,
+            0.4630602513040815
+          ],
+          "reference_reward_risk": [
+            1,
+            2,
+            3
+          ],
+          "currency_note": "native quote currency; hypothetical"
+        },
+        "bullish_reversal": false,
+        "bearish_reversal": true,
+        "weekly_bull": false,
+        "weekly_bear": true,
+        "historical_long": {
+          "trades": 1,
+          "mean_net_return": -0.19238829773618574,
+          "win_rate": 0.0,
+          "round_trip_cost": 0.003,
+          "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
+        },
+        "historical_short": {
+          "trades": 0,
+          "mean_net_return": null,
+          "win_rate": null,
           "round_trip_cost": 0.003,
           "method": "historical fixed rules; not out-of-sample; borrow/funding excluded"
         },
@@ -6431,8 +6449,8 @@
         },
         {
           "provider": "dukascopy_spot_bid",
-          "error": "HTTPError",
-          "http_status": 404,
+          "error": "ConnectTimeout",
+          "http_status": null,
           "reason": null
         },
         {
@@ -6451,10 +6469,10 @@
       "analysis_scope": "quote_only",
       "spot_quote": {
         "provider": "gold-api.com",
-        "price": 3607.76001,
+        "price": 3621.879883,
         "unit": "USD/troy oz",
-        "updated_at": "2026-12-29T05:02:23+00:00",
-        "age_seconds": 29.549953
+        "updated_at": "2026-12-29T08:43:53+00:00",
+        "age_seconds": 15.020875
       },
       "qualified": false
     },
@@ -6477,7 +6495,7 @@
     "source": "binance_public_spot",
     "research_only": true,
     "order_execution": false,
-    "generated_at": "2026-12-29T05:03:05.438630+00:00",
+    "generated_at": "2026-12-29T08:44:24.036753+00:00",
     "assets": [
       {
         "symbol": "BTCUSDT",
@@ -6494,15 +6512,15 @@
     ]
   },
   "cross_asset": {
-    "as_of": "2026-12-29T05:03:05.890970+00:00",
-    "score": 54.18,
+    "as_of": "2026-12-29T08:44:24.267363+00:00",
+    "score": 55.22,
     "coverage": 26,
     "groups": {
       "Policy": 41.33,
       "Volatility": 62.65,
       "Credit": 73.56,
       "Technology": 47.38,
-      "Crypto": 54.95,
+      "Crypto": 61.9,
       "Dollar and commodities": 49.32
     },
     "indicators": [
@@ -6617,20 +6635,20 @@
       {
         "name": "BTC-USD",
         "group": "Crypto",
-        "day": "2026-12-27",
-        "score": 60.53
+        "day": "2026-12-28",
+        "score": 66.76
       },
       {
         "name": "ETH-USD",
         "group": "Crypto",
-        "day": "2026-12-27",
-        "score": 58.66
+        "day": "2026-12-28",
+        "score": 63.12
       },
       {
         "name": "SOL-USD",
         "group": "Crypto",
-        "day": "2026-12-27",
-        "score": 45.67
+        "day": "2026-12-28",
+        "score": 55.81
       },
       {
         "name": "BTC_FLOW",
