@@ -6296,7 +6296,7 @@
     }
   },
   "last_admissions": {
-    "risk cap": 5,
+    "risk cap": 4,
     "asset active": 1
   }
 }
