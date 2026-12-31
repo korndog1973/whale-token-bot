@@ -205,7 +205,7 @@
         0.3533700000000001
       ],
       "status": "open",
-      "last_bar": "2026-12-30T00:00:00+00:00",
+      "last_bar": "2026-12-31T00:00:00+00:00",
       "hits": [],
       "net": -0.8677869608180868,
       "provider": "kraken",
@@ -306,7 +306,7 @@
         3.666251428571427
       ],
       "status": "open",
-      "last_bar": "2026-12-30T00:00:00+00:00",
+      "last_bar": "2026-12-31T00:00:00+00:00",
       "hits": [],
       "net": -0.7871951394088109,
       "provider": "kraken",
@@ -383,7 +383,7 @@
         472.2642822265625
       ],
       "status": "open",
-      "last_bar": "2026-12-29T21:00:00+00:00",
+      "last_bar": "2026-12-30T21:00:00+00:00",
       "hits": [],
       "net": -0.9433465070373453,
       "provider": "yahoo",
@@ -2878,9 +2878,131 @@
         "net": 0.0,
         "provider": "kraken",
         "decision": "accepted"
+      },
+      {
+        "asset": "etf:NYSEARCA:GLD:USD",
+        "side": "SHORT",
+        "score": 100,
+        "signal_bar": 1798588800,
+        "signal_time": "2026-12-31T03:59:10.267096+00:00",
+        "zone": [
+          320.8076880318778,
+          323.6523339407785
+        ],
+        "stop": 333.6085946219308,
+        "original_stop": 333.6085946219308,
+        "targets": [
+          310.85142735072543,
+          299.4728437151228,
+          288.0942600795201
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-31T03:59:10.267096+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
+      },
+      {
+        "asset": "crypto:Kraken:XLM:USD",
+        "side": "SHORT",
+        "score": 100,
+        "signal_bar": 1798588800,
+        "signal_time": "2026-12-31T03:59:10.267096+00:00",
+        "zone": [
+          0.10685253571428571,
+          0.10969746428571428
+        ],
+        "stop": 0.11965471428571428,
+        "original_stop": 0.11965471428571428,
+        "targets": [
+          0.09689528571428571,
+          0.08551557142857143,
+          0.07413585714285714
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-31T03:59:10.267096+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "kraken",
+        "decision": "accepted"
+      },
+      {
+        "asset": "equity:NASDAQ:TSLA:USD",
+        "side": "LONG",
+        "score": 85,
+        "signal_bar": 1798588800,
+        "signal_time": "2026-12-31T03:59:10.267096+00:00",
+        "zone": [
+          384.2585792541504,
+          390.82143783569336
+        ],
+        "stop": 361.28857421875,
+        "original_stop": 361.28857421875,
+        "targets": [
+          413.79144287109375,
+          440.0428771972656,
+          466.2943115234375
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-31T03:59:10.267096+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "asset active"
+      },
+      {
+        "asset": "etf:NYSEARCA:SLV:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1798588800,
+        "signal_time": "2026-12-31T03:59:10.267096+00:00",
+        "zone": [
+          36.105355398995535,
+          36.73464093889509
+        ],
+        "stop": 38.93714032854353,
+        "original_stop": 38.93714032854353,
+        "targets": [
+          33.9028560093471,
+          31.385713849748882,
+          28.86857169015067
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-31T03:59:10.267096+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "yahoo",
+        "decision": "accepted"
+      },
+      {
+        "asset": "crypto:Kraken:LTC:USD",
+        "side": "SHORT",
+        "score": 85,
+        "signal_bar": 1798588800,
+        "signal_time": "2026-12-31T03:59:10.267096+00:00",
+        "zone": [
+          39.68071428571428,
+          40.63928571428571
+        ],
+        "stop": 43.99428571428571,
+        "original_stop": 43.99428571428571,
+        "targets": [
+          36.325714285714284,
+          32.49142857142857,
+          28.657142857142855
+        ],
+        "status": "pending",
+        "last_bar": "2026-12-31T03:59:10.267096+00:00",
+        "hits": [],
+        "net": 0.0,
+        "provider": "kraken",
+        "decision": "accepted"
       }
     ],
-    "waiting": [],
+    "waiting": [
+      "crypto:Yahoo:BP:USD"
+    ],
     "reserved": {
       "initial": 10000.0,
       "cash": 9670.462742152977,
