@@ -69,12 +69,16 @@ def evaluate(rows,start,end,fee):
         results[arm]={"return_pct":round((equity-1)*100,3),"daily_mark_drawdown_pct":round(dd*100,3),"one_way_fills":trades,"in_market_days":days}
     return results
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--input");p.add_argument("--out",default="ensemble-result.json")
-    a=p.parse_args();rows=json.loads(Path(a.input).read_text()) if a.input else fetch()
+    p=argparse.ArgumentParser();p.add_argument("--input");p.add_argument("--out",default="ensemble-result.json");p.add_argument("--forward",action="store_true")
+    a=p.parse_args();rows=json.loads(Path(a.input).read_text()) if a.input else fetch(end=datetime.now(timezone.utc).date().isoformat() if a.forward else "2027-01-01")
     validate(rows);result={"mode":"paper_research_only","order_execution":False,"source":"Binance Spot BTCUSDT completed daily candles; no live signals","history":len(rows),
       "rules":WINDOWS,"assumptions":"Long/cash, votes >=2/3, prior-day close determines next-open position, no leverage, fees each change and final settlement, no tax/spread/market-impact model beyond cost stress. Daily marks understate intraday drawdown. Not independent holdout; no retuning from results. CARM and Tide tested separately prospectively.",
       "windows":{}}
     for start,end in (("2023-01-01","2025-01-01"),("2025-01-01","2026-12-31")):
         result["windows"][start+" to "+end]={str(bps):evaluate(rows,start,end,bps/10000) for bps in (20,40,487)}
+    if a.forward:
+        # Frozen before Jan 1. Evaluate completed days only, using modeled next-open fills rather than real orders.
+        start="2027-01-01";end=datetime.now(timezone.utc).date().isoformat()
+        result["forward_research"]={"start":start,"end_exclusive":end,"note":"Frozen-rule forward simulation, not executable fills or live trades.","results":{str(bps):evaluate(rows,start,end,bps/10000) for bps in (20,40,487)} if end>start else {}}
     Path(a.out).write_text(json.dumps(result,indent=2,allow_nan=False));print(json.dumps(result,indent=2))
 if __name__=="__main__":main()
